@@ -1,0 +1,66 @@
+/* Helpers globais da marca (preservados do dump: grain e texto em gradiente). */
+
+/*
+ * Aliases por escopo de tema. Como são variáveis, valem pelo escopo .dark/.light MAIS PRÓXIMO
+ * (um GlowBackground escuro dentro da página clara continua escuro). No escuro, o visual é o do dump.
+ */
+:root,
+.dark {
+  --display-fill: var(--grad-display);
+  --link-underline: var(--cream-alpha-35);
+  --link-hover: var(--white);
+}
+
+.light {
+  /* O gradiente creme some sobre areia: no claro o título display é tinta lisa. */
+  --display-fill: linear-gradient(var(--text-display), var(--text-display));
+  --link-underline: var(--black-alpha-20);
+  --link-hover: var(--ink-900);
+}
+
+.mr-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.mr-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../assets/grain.png');
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: .45;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.mr-display-grad {
+  background: var(--display-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Em camada para que classes utilitárias (text-*, no-underline) possam sobrescrever. */
+@layer base {
+  a {
+    color: var(--text-display);
+    text-decoration-color: var(--link-underline);
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--link-hover);
+    text-decoration-color: var(--cobalt-300);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

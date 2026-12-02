@@ -1,0 +1,259 @@
+/*
+ * Ponte tokens → Tailwind v4. Importar DEPOIS de `@import "tailwindcss"`.
+ *
+ * - Os namespaces padrão do Tailwind (cores, espaçamento, raios, fontes...) são zerados:
+ *   só existem utilitários que apontam para tokens do sistema. `bg-red-500` ou `p-7` não geram nada.
+ * - `inline reference`: o utilitário recebe `var(--token)` direto e o Tailwind não reemite
+ *   as variáveis — quem define o valor é sempre design-system/tokens/*.css.
+ * - Espaçamento: p-1 … p-10 seguem a escala da marca (4, 8, 12, 16, 24, 32, 48, 64, 96, 140),
+ *   não a escala padrão do Tailwind.
+ */
+@import './styles.css';
+
+@theme inline reference {
+  --color-*: initial;
+  --spacing-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+
+  /* Paleta */
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream-300: var(--cream-300);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  --color-cobalt-500: var(--cobalt-500);
+  --color-cobalt-400: var(--cobalt-400);
+  --color-cobalt-300: var(--cobalt-300);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+  --color-haze-400: var(--haze-400);
+  --color-haze-300: var(--haze-300);
+  --color-heart-500: var(--heart-500);
+  --color-success-500: var(--success-500);
+  --color-white: var(--white);
+  --color-cursor: var(--cursor-fill);
+
+  /* Semânticas da marca (mudam com o tema) */
+  --color-page: var(--bg-page);
+  --color-page-light: var(--bg-page-light);
+  --color-card: var(--surface-card);
+  --color-card-raised: var(--surface-card-raised);
+  --color-card-light: var(--surface-card-light);
+  --color-tab: var(--surface-tab);
+  --color-glass: var(--surface-glass);
+  --color-pill: var(--surface-pill);
+  --color-fg-display: var(--text-display);
+  --color-fg-body: var(--text-body);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-on-light: var(--text-on-light);
+  --color-fg-on-light-muted: var(--text-on-light-muted);
+  --color-fg-on-pill: var(--text-on-pill);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-selection: var(--selection);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-glass: var(--border-glass);
+  --color-border-light: var(--border-light);
+  --color-dot-empty: var(--dot-empty);
+  --color-outline-strong: var(--outline-strong);
+  --color-outline-soft: var(--outline-soft);
+  --color-placeholder: var(--placeholder-text);
+  --color-nav-glass: var(--nav-glass);
+  --color-cream-alpha-50: var(--cream-alpha-50);
+  --color-cream-alpha-28: var(--cream-alpha-28);
+  --color-cream-alpha-22: var(--cream-alpha-22);
+  --color-cobalt-alpha-18: var(--cobalt-alpha-18);
+  --color-cobalt-alpha-35: var(--cobalt-alpha-35);
+  --color-black-alpha-12: var(--black-alpha-12);
+  --color-black-alpha-20: var(--black-alpha-20);
+  --color-white-alpha-08: var(--white-alpha-08);
+  --color-white-alpha-18: var(--white-alpha-18);
+  --color-white-alpha-35: var(--white-alpha-35);
+  --color-white-alpha-40: var(--white-alpha-40);
+  --color-white-alpha-85: var(--white-alpha-85);
+
+  /* Contrato shadcn/ui (para componentes do registry adicionados no futuro) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Espaçamento */
+  --spacing-0: var(--space-0);
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-gutter: var(--page-gutter);
+  --spacing-content: var(--content-max);
+
+  /* Raios */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+
+  /* Fontes */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-weight-light: var(--fw-light);
+  --font-weight-regular: var(--fw-regular);
+  --font-weight-medium: var(--fw-medium);
+  --font-weight-semibold: var(--fw-semibold);
+  --font-weight-bold: var(--fw-bold);
+
+  /* Tamanhos (classe text-<nome>; cores de texto usam text-fg-*) */
+  --text-hero: var(--fs-hero);
+  --text-display: var(--fs-display);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-lead: var(--fs-lead);
+  --text-body: var(--fs-body);
+  --text-small: var(--fs-small);
+  --text-caption: var(--fs-caption);
+  --text-micro: var(--fs-micro);
+  --text-label: var(--fs-label);
+  --text-ui: var(--fs-ui);
+  --text-ui-lg: var(--fs-ui-lg);
+  --text-title: var(--fs-title);
+  --text-title-lg: var(--fs-title-lg);
+
+  --tracking-display: var(--ls-display);
+  --tracking-heading: var(--ls-heading);
+  --tracking-body: var(--ls-body);
+  --tracking-mono: var(--ls-mono);
+  --tracking-ui: var(--ls-ui);
+  --tracking-title: var(--ls-title);
+  --tracking-kicker: var(--ls-kicker);
+
+  --leading-tight: var(--lh-tight);
+  --leading-snug: var(--lh-snug);
+  --leading-body: var(--lh-body);
+  --leading-none: var(--lh-none);
+  --leading-relaxed: var(--lh-relaxed);
+  --leading-loose: var(--lh-loose);
+
+  /* Sombras, blur, movimento */
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-pill: var(--shadow-pill);
+  --blur-glass: var(--blur-glass);
+  --blur-glow: var(--blur-glow);
+  --ease-out: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+}
+
+/* Contrato shadcn/ui → tokens da marca. Atenção: aqui `accent` é o cobalto da marca. */
+:root,
+.dark,
+.light {
+  --background: var(--bg-page);
+  --foreground: var(--text-body);
+  --card-foreground: var(--text-body);
+  --popover: var(--surface-card-raised);
+  --popover-foreground: var(--text-body);
+  --primary: var(--cobalt-500);
+  --primary-foreground: var(--cream-100);
+  --secondary: var(--surface-pill);
+  --secondary-foreground: var(--text-on-pill);
+  --muted: var(--surface-card-raised);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--cream-100);
+  --destructive: var(--heart-500);
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--selection);
+  --radius: var(--radius-md);
+}
+
+/* Variantes de tema e de estado. `data-preview-state` força um estado para showcase e testes. */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+@custom-variant ds-hover {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    @slot;
+  }
+  &[data-preview-state~="hover"] {
+    @slot;
+  }
+}
+
+@custom-variant ds-active {
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    @slot;
+  }
+  &[data-preview-state~="active"] {
+    @slot;
+  }
+}
+
+@custom-variant ds-focus {
+  &:focus-visible {
+    @slot;
+  }
+  &[data-preview-state~="focus"] {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg-page);
+    color: var(--text-body);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}

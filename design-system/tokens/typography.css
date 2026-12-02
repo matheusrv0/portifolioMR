@@ -1,0 +1,59 @@
+/*
+ * Tipografia — espelha o front matter `typography` do DESIGN.md.
+ * Tamanhos fluidos (clamp) têm no DESIGN.md o valor máximo; o clamp completo vive aqui.
+ */
+:root {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-hero: clamp(72px, 11vw, 200px);
+  --fs-display: clamp(56px, 7vw, 128px);
+  --fs-h1: 72px;
+  --fs-h2: 48px;
+  --fs-h3: 32px;
+  --fs-lead: 28px;
+  --fs-body: 20px;
+  --fs-small: 16px;
+  --fs-caption: 13px;
+
+  /* Escala intermediária usada pelos componentes (valores do dump, agora nomeados). */
+  --fs-micro: 12px;
+  --fs-label: 15px;
+  --fs-ui: 17px;
+  --fs-ui-lg: 22px;
+  --fs-title: 24px;
+  --fs-title-lg: 26px;
+  --fs-kicker: clamp(20px, 2.4vw, 44px);
+  --fs-frame-title: clamp(48px, 5.5vw, 92px);
+  --fs-frame-label: clamp(18px, 1.7vw, 30px);
+  --fs-sticker: clamp(22px, 3vw, 52px);
+  --fs-about: clamp(18px, 1.5vw, 26px);
+  --fs-about-title: clamp(72px, 9vw, 160px);
+  --fs-sticker-note: clamp(18px, 2vw, 34px);
+
+  --fw-light: 400;
+  --fw-regular: 450;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: .95;
+  --lh-snug: 1.15;
+  --lh-body: 1.5;
+  --lh-none: 1;
+  --lh-frame: 1.1;
+  --lh-relaxed: 1.55;
+  --lh-loose: 1.65;
+
+  --ls-display: -.035em;
+  --ls-heading: -.02em;
+  --ls-body: -.005em;
+  --ls-mono: 0;
+  --ls-ui: -.01em;
+  --ls-title: -.015em;
+  --ls-kicker: -.025em;
+  --ls-about-title: -.04em;
+
+  --type-hero: var(--fw-semibold) var(--fs-hero)/var(--lh-tight) var(--font-sans);
+  --type-body: var(--fw-light) var(--fs-body)/var(--lh-body) var(--font-sans);
+}

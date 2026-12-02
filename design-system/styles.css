@@ -1,0 +1,11 @@
+/*
+ * Entrada CSS pura do design system (sem Tailwind): só tokens + helpers da marca.
+ * As fontes NÃO entram aqui — @import remoto no meio do bundle é ignorado pelo navegador.
+ *   - App: <link> do Google Fonts no index.html.
+ *   - HTMLs de referência: reference/styles.css importa tokens/fonts.css primeiro.
+ */
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/components.css';
+@import './tokens/base.css';

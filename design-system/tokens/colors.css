@@ -1,0 +1,114 @@
+/*
+ * Cores — Matheus Rondon Design System.
+ * Fonte da verdade: DESIGN.md (raiz). Este arquivo espelha o front matter `colors`;
+ * o teste design-system/tokens/tokens.test.ts falha se os dois divergirem.
+ * Nomes preservados do dump original para os HTMLs de referência continuarem funcionando.
+ */
+
+/* Paleta primitiva — não muda com o tema. */
+:root {
+  --ink-900: #1A1A1A;
+  --ink-800: #212121;
+  --ink-700: #2A2A2A;
+  --ink-600: #333333;
+  --ink-500: #4A4745;
+  --ink-400: #6A6561;
+  --ink-300: #8C8681;
+  --cream-50: #F5F1E8;
+  --cream-100: #F2EBDD;
+  --cream-200: #E9DDBE;
+  --cream-300: #E6D6AC;
+  --sand-100: #F1E4DA;
+  --sand-200: #E6D9CF;
+  --sand-300: #DDD3C9;
+  --sand-400: #C9BBB1;
+  --sand-500: #B5A79C;
+  --cobalt-500: #10309A;
+  --cobalt-400: #2A3DD0;
+  --cobalt-300: #4A5BE0;
+  --navy-700: #1B2647;
+  --navy-600: #26355F;
+  --navy-500: #3A4A7A;
+  --haze-400: #6E7488;
+  --haze-300: #8F95A8;
+  --heart-500: #E0443E;
+  --success-500: #3E9B6A;
+  --white: #FFFFFF;
+  --cursor-fill: #111111;
+
+  /* Gradientes (sem chave no schema do DESIGN.md: documentados em "Elevation & Depth"). */
+  --grad-display: linear-gradient(100deg, #F6F1E6 0%, #E9D9AE 35%, #F4EEE2 60%, #E6D3A6 100%);
+  --grad-light-page: linear-gradient(110deg, #F1E4DA 0%, #EFE2D7 30%, #DCCFC5 70%, #C6B7AC 100%);
+  --grad-card-dark: linear-gradient(110deg, #2A2A2A 0%, #353535 100%);
+  --grad-tab-light: linear-gradient(110deg, #5E5955 0%, #6E6965 100%);
+  --grad-placeholder: linear-gradient(135deg, var(--navy-600), var(--ink-600));
+  --grad-sticker: linear-gradient(135deg, rgba(90, 94, 110, .72), rgba(50, 54, 68, .72));
+
+  /* Glows do GlowBackground (gradientes radiais, não imagens). */
+  --glow-dusk: radial-gradient(ellipse 40% 65% at 30% 45%, rgba(38, 53, 95, .95), transparent 70%), radial-gradient(ellipse 28% 75% at 72% 25%, rgba(110, 116, 136, .75), transparent 70%), radial-gradient(ellipse 35% 35% at 40% 100%, rgba(120, 120, 130, .55), transparent 70%);
+  --glow-corner: radial-gradient(ellipse 40% 55% at 0% 100%, rgba(58, 74, 122, .8), transparent 70%), radial-gradient(ellipse 30% 40% at 5% 10%, rgba(38, 53, 95, .6), transparent 70%);
+  --glow-side: radial-gradient(ellipse 35% 60% at 15% 45%, rgba(140, 140, 150, .6), transparent 70%), radial-gradient(ellipse 30% 70% at 45% 90%, rgba(38, 53, 95, .8), transparent 70%);
+
+  /* Translúcidos usados por componentes (antes literais soltos no JSX). */
+  --cream-alpha-50: rgba(242, 235, 221, .5);
+  --cream-alpha-35: rgba(242, 235, 221, .35);
+  --cream-alpha-28: rgba(242, 235, 221, .28);
+  --cream-alpha-22: rgba(242, 235, 221, .22);
+  --cobalt-alpha-18: rgba(16, 48, 154, .18);
+  --cobalt-alpha-35: rgba(74, 91, 224, .35);
+  --black-alpha-12: rgba(0, 0, 0, .12);
+  --black-alpha-20: rgba(0, 0, 0, .2);
+  --white-alpha-08: rgba(255, 255, 255, .08);
+  --white-alpha-18: rgba(255, 255, 255, .18);
+  --white-alpha-35: rgba(255, 255, 255, .35);
+  --white-alpha-40: rgba(255, 255, 255, .4);
+  --nav-glass: rgba(40, 42, 52, .55);
+}
+
+/* Aliases semânticos — tema escuro (padrão da marca). Use estes nos componentes. */
+:root,
+.dark {
+  --bg-page: var(--ink-800);
+  --bg-page-light: var(--sand-100);
+  --surface-card: var(--ink-700);
+  --surface-card-raised: #303030;
+  --surface-card-light: var(--sand-200);
+  --surface-tab: var(--ink-400);
+  --surface-glass: rgba(60, 64, 80, .55);
+  --surface-pill: var(--sand-300);
+  --text-display: var(--cream-100);
+  --text-body: #E4DED6;
+  --text-muted: #A8A29C;
+  --text-on-light: #1E1E1E;
+  --text-on-light-muted: #5A5550;
+  --text-on-pill: #2A2725;
+  --accent: var(--cobalt-500);
+  --accent-hover: #1A3DB8;
+  --selection: var(--cobalt-400);
+  --border-subtle: rgba(255, 255, 255, .06);
+  --border-glass: rgba(140, 160, 255, .25);
+  --border-light: rgba(0, 0, 0, .06);
+  --dot-empty: var(--white-alpha-18);
+  --outline-strong: var(--cream-alpha-28);
+  --outline-soft: var(--cream-alpha-22);
+  --placeholder-text: var(--cream-alpha-50);
+  color-scheme: dark;
+}
+
+/* Tema claro — o "chão" areia da marca. Só os aliases mudam; a paleta é a mesma. */
+.light {
+  --bg-page: var(--sand-100);
+  --surface-card: var(--sand-200);
+  --surface-card-raised: var(--sand-300);
+  --surface-tab: var(--sand-500);
+  --surface-glass: rgba(255, 255, 255, .45);
+  --text-display: var(--ink-800);
+  --text-body: var(--text-on-light);
+  --text-muted: var(--text-on-light-muted);
+  --border-subtle: var(--border-light);
+  --border-glass: rgba(16, 48, 154, .25);
+  --dot-empty: var(--black-alpha-12);
+  --outline-strong: var(--black-alpha-20);
+  --outline-soft: var(--black-alpha-20);
+  color-scheme: light;
+}

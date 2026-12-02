@@ -1,0 +1,38 @@
+/*
+ * Espaçamento, raios, sombras e movimento — espelha `spacing`, `rounded` e `motion` do DESIGN.md.
+ */
+:root {
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 140px;
+  --page-gutter: clamp(24px, 7vw, 140px);
+  --content-max: 1640px;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 48px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 30px 60px -20px rgba(0, 0, 0, .45);
+  --shadow-float: 0 18px 40px -12px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .25);
+  --shadow-pill: 0 4px 14px rgba(0, 0, 0, .18);
+
+  --blur-glass: 14px;
+  --blur-glow: 120px;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+}

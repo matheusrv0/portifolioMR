@@ -1,0 +1,167 @@
+<!-- @dsCard group="Website" viewport="1440x900" name="Portfolio site" subtitle="Home → Sobre → Stack → Projetos → Case → Contato" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matheus Rondon — Portfólio</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../vendor/ds-bundle.js"></script>
+<script src="data.js"></script>
+<style>html{scroll-behavior:smooth}body{margin:0;background:var(--ink-800);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}</style>
+</head><body><div id="root"></div>
+<script type="text/babel" data-source="Shell.jsx">
+const MRS=window.MatheusRondonDesignSystem_eb69bf;
+
+function SiteNav({onNav,active}){
+  const links=[['sobre','Sobre'],['stack','Stack'],['projetos','Projetos'],['contato','Contato']];
+  return <header style={{position:'fixed',top:0,left:0,right:0,zIndex:50,display:'flex',alignItems:'center',justifyContent:'space-between',gap:24,padding:'22px var(--page-gutter)',fontFamily:'var(--font-sans)',pointerEvents:'none'}}>
+    <a onClick={()=>onNav('home')} style={{pointerEvents:'auto',cursor:'pointer',fontSize:20,color:'var(--cream-100)',textDecoration:'none',letterSpacing:'-.01em',padding:'10px 18px',borderRadius:999,background:'rgba(40,42,52,.55)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)'}}>Web Developer</a>
+    <nav style={{pointerEvents:'auto',display:'flex',gap:4,padding:5,borderRadius:999,background:'rgba(40,42,52,.55)',backdropFilter:'blur(14px)',WebkitBackdropFilter:'blur(14px)',boxShadow:'inset 0 0 0 1px rgba(255,255,255,.08)'}}>
+      {links.map(([id,l])=><button key={id} onClick={()=>onNav(id)} style={{border:'none',cursor:'pointer',padding:'10px 18px',borderRadius:999,fontFamily:'inherit',fontSize:15,background:active===id?'var(--sand-300)':'transparent',color:active===id?'var(--text-on-pill)':'var(--cream-100)',transition:'background var(--dur-fast)'}}>{l}</button>)}
+    </nav>
+  </header>;
+}
+
+function Closing(){
+  const {GlowBackground,DisplayHeading,Sticker,Button,Icon}=MRS;
+  return <GlowBackground preset="side" style={{minHeight:'100vh'}}>
+    <section id="contato" data-screen-label="Contato" style={{minHeight:'100vh',display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',gap:56,padding:'120px var(--page-gutter)',position:'relative',boxSizing:'border-box'}}>
+      <div style={{position:'relative'}}>
+        <div style={{position:'absolute',left:'50%',top:'-.2em',transform:'translateX(-50%)',zIndex:3}}><Sticker rotate={3} cursor={false} style={{}}><span style={{fontWeight:400,fontSize:'clamp(18px,2vw,34px)'}}>Se acompanhou até aqui</span></Sticker></div>
+        <DisplayHeading size="hero">Obrigado!</DisplayHeading>
+      </div>
+      <p style={{margin:0,maxWidth:560,textAlign:'center',fontSize:20,lineHeight:1.5,color:'var(--text-body)',textWrap:'pretty'}}>Tem um projeto em mente? Me conta o que você precisa e eu respondo em até 24 horas.</p>
+      <div style={{display:'flex',gap:12,flexWrap:'wrap',justifyContent:'center'}}>
+        <Button variant="accent" href="mailto:contato@matheusrondon.dev" iconRight={<Icon name="arrow-up-right" size={20}/>}>Iniciar projeto</Button>
+        <Button variant="pill" icon={<Icon name="message-circle" size={20}/>}>WhatsApp</Button>
+        <Button variant="ghost" icon={<Icon name="github" size={20}/>}>GitHub</Button>
+      </div>
+      <div style={{position:'absolute',right:'var(--page-gutter)',bottom:48,fontSize:22,color:'var(--cream-100)'}}>Matheus Rondon</div>
+    </section>
+  </GlowBackground>;
+}
+Object.assign(window,{SiteNav,Closing});
+
+</script>
+<script type="text/babel" data-source="Sections.jsx">
+function Hero(){
+  const {GlowBackground,DisplayHeading,Sticker}=window.MatheusRondonDesignSystem_eb69bf;
+  return <GlowBackground preset="dusk" style={{minHeight:'100vh'}}>
+    <section id="home" data-screen-label="Home" style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',position:'relative',padding:'120px var(--page-gutter)',boxSizing:'border-box'}}>
+      <DisplayHeading kicker="Bem-vindo ao meu" sticker={<Sticker rotate={-7}>2026</Sticker>}>Portfólio</DisplayHeading>
+      <div style={{position:'absolute',right:'var(--page-gutter)',bottom:48,fontSize:22,color:'var(--cream-100)'}}>Matheus Rondon</div>
+    </section>
+  </GlowBackground>;
+}
+
+function About(){
+  const {GlowBackground,ProfileCard,Icon}=window.MatheusRondonDesignSystem_eb69bf;
+  const p={margin:0,fontSize:'clamp(18px,1.5vw,26px)',lineHeight:1.65,color:'var(--text-body)',textWrap:'pretty'};
+  return <GlowBackground preset="corner">
+    <section id="sobre" data-screen-label="Sobre" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,420px),1fr))',gap:'clamp(48px,8vw,140px)',alignItems:'center',maxWidth:'var(--content-max)',margin:'0 auto',padding:'160px var(--page-gutter) 140px',boxSizing:'border-box'}}>
+      <div style={{display:'flex',justifyContent:'center'}}><ProfileCard name="Matheus Rondon" role="Web Developer" contacts={[{icon:<Icon name="instagram" size={18}/>,label:'@matheusrondon'},{icon:<Icon name="github" size={18}/>,label:'github.com/matheusrondon'},{icon:<Icon name="mail" size={18}/>,label:'contato@matheusrondon.dev'}]}/></div>
+      <div style={{display:'flex',flexDirection:'column',gap:32}}>
+        <h2 className="mr-display-grad" style={{margin:0,fontWeight:600,fontSize:'clamp(72px,9vw,160px)',lineHeight:.95,letterSpacing:'-.04em'}}>Opa!</h2>
+        <p style={p}>Prazer, meu nome é Matheus Rondon. Sou desenvolvedor web e crio sites sob medida para marcas que querem ser levadas a sério.</p>
+        <p style={p}>Trabalho do layout ao deploy: design de interface, front-end e performance, áreas que me permitem unir estratégia, estética e código limpo em cada projeto.</p>
+        <p style={p}>Além disso, construo e-commerces e landing pages de conversão, e venho me aprofundando cada vez mais em motion e interações, <b style={{fontWeight:600,color:'var(--cream-100)'}}>o detalhe que separa um site bom de um site memorável.</b></p>
+      </div>
+    </section>
+    <div aria-hidden="true" style={{height:28,borderTop:'1px solid rgba(255,255,255,.35)',borderBottom:'1px solid rgba(255,255,255,.35)',margin:'0 0 0',background:'repeating-linear-gradient(180deg,transparent 0 6px,rgba(255,255,255,.18) 6px 7px)'}}></div>
+  </GlowBackground>;
+}
+
+function Stack(){
+  const {GlowBackground,FolderTab,Card,InfoList,Icon,ProjectCard}=window.MatheusRondonDesignSystem_eb69bf;
+  const block=(label,items,icon)=> <div style={{display:'flex',flexDirection:'column',gap:44}}><FolderTab icon={icon}>{label}</FolderTab><Card tone="light" padding="44px 52px" style={{borderRadius:36}}>{items}</Card></div>;
+  const tools=[['Next.js','Avançado'],['React','Avançado'],['Figma','Intermediário']];
+  return <GlowBackground light grain={false}>
+    <section id="stack" data-screen-label="Stack" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,560px),1fr))',gap:64,alignItems:'center',maxWidth:'var(--content-max)',margin:'0 auto',padding:'140px var(--page-gutter)',boxSizing:'border-box'}}>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'64px 56px',alignItems:'start'}}>
+        {block('Experiência',<InfoList items={[{label:'Studio Norte',meta:'2022'},{label:'Agência Pixel',meta:'2023 (Freelance)'},{label:'Lume Digital',meta:'2024–2025'},{label:'Freelance',meta:'2025–'}]}/>)}
+        {block('Stack',<InfoList items={tools.map(([l,m])=>({label:l,meta:m,icon:<span style={{width:44,height:44,borderRadius:10,background:'var(--ink-800)',color:'var(--cream-100)',display:'grid',placeItems:'center',font:'500 14px var(--font-mono)'}}>{l.slice(0,2)}</span>}))}/>)}
+        {block('Especialidades',<InfoList items={[{label:'Front-end',level:5},{label:'Landing Pages'},{label:'E-commerce'},{label:'Performance / SEO'},{label:'UX/UI'}]} style={{rowGap:18}}/>,<Icon name="heart" size={16}/>)}
+        {block('Formação',<div style={{fontSize:22,fontWeight:500,color:'var(--text-on-light)',lineHeight:1.4}}>Ciência da Computação <span style={{fontSize:15,fontWeight:400}}>— Cursando</span></div>)}
+      </div>
+      <div style={{position:'relative',minHeight:620}}>
+        {window.MR_PROJECTS.slice(0,3).map((p,i)=><ProjectCard key={p.id} title={p.name} tilt={[-8,10,-14][i]} style={{position:'absolute',width:'58%',left:['22%','40%','6%'][i],top:[0,120,300][i],boxShadow:'var(--shadow-card)'}}/>)}
+      </div>
+    </section>
+  </GlowBackground>;
+}
+Object.assign(window,{Hero,About,Stack});
+
+</script>
+<script type="text/babel" data-source="Work.jsx">
+function ProjectsDivider({label='Sites',light=true}){
+  const {GlowBackground,SelectionFrame}=window.MatheusRondonDesignSystem_eb69bf;
+  return <GlowBackground light={light} preset="corner" grain={!light}>
+    <section id="projetos" data-screen-label="Projetos" style={{display:'flex',justifyContent:'center',padding:'110px var(--page-gutter) 110px calc(var(--page-gutter) + 110px)'}}>
+      <SelectionFrame title="Projetos" label={label} labelVariant={light?'cobalt':'sand'} tone={light?'light':'dark'}/>
+    </section>
+  </GlowBackground>;
+}
+
+function ProjectsGrid({onOpen}){
+  const {GlowBackground,Card,Button,Tag}=window.MatheusRondonDesignSystem_eb69bf;
+  const [filter,setFilter]=React.useState(null);
+  const list=window.MR_PROJECTS.filter(p=>!filter||p.id===filter);
+  return <GlowBackground preset="corner">
+    <section data-screen-label="Direcionamento" style={{maxWidth:'var(--content-max)',margin:'0 auto',padding:'100px var(--page-gutter) 140px',display:'flex',flexDirection:'column',gap:52,boxSizing:'border-box'}}>
+      <div style={{display:'flex',gap:28,flexWrap:'wrap',alignItems:'center'}}>
+        <div style={{padding:'20px 22px',borderRadius:12,background:'var(--ink-600)',fontSize:22,color:'var(--cream-100)',letterSpacing:'-.01em'}}>Direcionamento <b style={{fontWeight:700}}>de Projetos</b></div>
+        {window.MR_PROJECTS.map(p=><Button key={p.id} variant={filter===p.id?'accent':'pill'} onClick={()=>setFilter(filter===p.id?null:p.id)} style={{minWidth:150,justifyContent:'center'}}>{p.name.split(' ')[0]}</Button>)}
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,520px),1fr))',gap:30}}>
+        {list.map(p=><Card key={p.id} padding="60px 24px 24px 62px" style={{display:'flex',flexDirection:'column',gap:24}}>
+          <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{p.stack.map(s=><Tag key={s} variant="code" size="sm">{s}</Tag>)}</div>
+          <p style={{margin:0,paddingRight:40,fontSize:20,lineHeight:1.55,color:'var(--text-body)',textWrap:'pretty'}}>{p.text} <b style={{fontWeight:600,color:'var(--cream-100)'}}>{p.bold}</b></p>
+          <div style={{alignSelf:'flex-end'}}><Button onClick={()=>onOpen(p.id)} style={{minWidth:175,justifyContent:'center'}}>{p.name.split(' ')[0]}</Button></div>
+        </Card>)}
+      </div>
+    </section>
+  </GlowBackground>;
+}
+
+function CaseView({id,onBack}){
+  const {GlowBackground,Button,Tag,Icon,DisplayHeading}=window.MatheusRondonDesignSystem_eb69bf;
+  const p=window.MR_PROJECTS.find(x=>x.id===id);
+  const ph=(label,extra)=><div style={{borderRadius:20,background:'linear-gradient(135deg,var(--navy-600),var(--ink-600))',display:'grid',placeItems:'center',color:'rgba(242,235,221,.55)',font:'13px var(--font-mono)',minHeight:200,...extra}}>{label}</div>;
+  return <GlowBackground preset="corner" style={{minHeight:'100vh'}}>
+    <section data-screen-label={'Case '+p.name} style={{maxWidth:'var(--content-max)',margin:'0 auto',padding:'130px var(--page-gutter) 120px',display:'flex',flexDirection:'column',gap:40,boxSizing:'border-box'}}>
+      <div style={{display:'flex',alignItems:'flex-end',justifyContent:'space-between',gap:24,flexWrap:'wrap'}}>
+        <div style={{display:'flex',flexDirection:'column',gap:18}}>
+          <Button variant="ghost" size="sm" onClick={onBack} icon={<Icon name="arrow-left" size={16}/>} style={{alignSelf:'flex-start'}}>Projetos</Button>
+          <DisplayHeading size="display" align="left">{p.name}</DisplayHeading>
+        </div>
+        <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><Tag variant="cobalt">{p.type}</Tag><Tag variant="glass">{p.year}</Tag>{p.stack.map(s=><Tag key={s} variant="code" size="sm">{s}</Tag>)}</div>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'1.7fr 1fr 1.8fr',gridTemplateRows:'auto auto',gap:30}}>
+        {ph('screenshot · home desktop',{gridRow:'span 1',aspectRatio:'1/1'})}
+        {ph('screenshot · mobile',{})}
+        <div style={{display:'grid',gridTemplateRows:'1fr 1fr',gap:30}}>{ph('detalhe de componente',{})}{ph('animação / interação',{})}</div>
+        <div style={{position:'relative',borderRadius:20,border:'1px solid rgba(255,255,255,.4)',overflow:'hidden',minHeight:220,background:'var(--ink-800)'}}>
+          {p.palette.map((c,i)=><div key={c} style={{position:'absolute',left:(8+i*30)+'%',top:(30-i*8)+'%',width:'60%',height:'120%',borderRadius:24,background:c,transform:'rotate('+[-8,-6,-10][i]+'deg)',padding:'22px 24px',boxSizing:'border-box',font:'500 16px var(--font-mono)',color:i===0?'#333':'rgba(255,255,255,.85)'}}>{c}</div>)}
+        </div>
+        {ph('screenshot · checkout',{})}
+        <div style={{borderRadius:20,background:'var(--ink-700)',padding:'36px 40px',display:'flex',flexDirection:'column',gap:16,justifyContent:'center'}}>
+          {[['Lighthouse','98'],['LCP','0.9s'],['Prazo','6 semanas']].map(([k,v])=><div key={k} style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',borderBottom:'1px solid var(--border-subtle)',paddingBottom:12}}><span style={{fontSize:16,color:'var(--text-muted)'}}>{k}</span><span style={{fontSize:32,fontWeight:500,color:'var(--cream-100)',letterSpacing:'-.02em'}}>{v}</span></div>)}
+        </div>
+      </div>
+      <div style={{alignSelf:'center',padding:'12px 120px',borderRadius:999,background:'rgba(255,255,255,.08)',fontSize:16,color:'var(--text-body)'}}>Desenvolvimento de <b style={{fontStyle:'italic',fontWeight:600}}>Site e Interface</b></div>
+    </section>
+  </GlowBackground>;
+}
+Object.assign(window,{ProjectsDivider,ProjectsGrid,CaseView});
+
+</script>
+<script type="text/babel">
+function App(){
+  const [view,setView]=React.useState(()=>localStorage.getItem('mr-view')||'home');
+  const [active,setActive]=React.useState('home');
+  React.useEffect(()=>{localStorage.setItem('mr-view',view)},[view]);
+  const nav=(id)=>{setView('home');setActive(id);setTimeout(()=>{const el=document.getElementById(id);window.scrollTo({top:el?el.getBoundingClientRect().top+window.scrollY:0,behavior:'smooth'})},30)};
+  if(view.startsWith('case:'))return <><SiteNav onNav={nav} active="projetos"/><CaseView id={view.slice(5)} onBack={()=>nav('projetos')}/><Closing/></>;
+  return <><SiteNav onNav={nav} active={active}/><Hero/><About/><Stack/><ProjectsDivider/><ProjectsGrid onOpen={(id)=>{setView('case:'+id);window.scrollTo(0,0)}}/><Closing/></>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

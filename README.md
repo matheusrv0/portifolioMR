@@ -12,3 +12,19 @@ Portfólio pessoal. Ainda em construção.
 ## Status
 
 O projeto ainda não tem código. Este README é o primeiro commit do repositório.
+
+## Design system
+
+A interface sai de uma biblioteca própria, em [`design-system/`](design-system/README.md).
+
+- **[`DESIGN.md`](DESIGN.md)** é o contrato visual e a fonte da verdade dos tokens (cores, tipografia,
+  espaçamento, raios).
+- **`/design-system`** é a rota que mostra a biblioteca inteira, com todos os estados e os dois temas.
+- O mapa da biblioteca, como criar componentes e onde ficam as referências visuais originais estão em
+  [`design-system/README.md`](design-system/README.md).
+
+```bash
+npm install
+npm run dev     # http://localhost:5173/design-system
+npm run check   # typecheck + lint + testes + build
+```

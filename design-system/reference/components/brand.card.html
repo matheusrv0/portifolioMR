@@ -1,0 +1,14 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Brand" subtitle="GlowBackground, DisplayHeading, Sticker, SelectionFrame" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../vendor/ds-bundle.js"></script>
+<style>body{margin:0;background:var(--ink-800);font-family:var(--font-sans)}</style></head><body><div id="r"></div>
+<script type="text/babel">
+const {GlowBackground,DisplayHeading,Sticker,SelectionFrame}=window.MatheusRondonDesignSystem_eb69bf;
+ReactDOM.createRoot(document.getElementById('r')).render(<div>
+<GlowBackground style={{height:230,display:'flex',alignItems:'center',justifyContent:'center'}}><div style={{display:'flex',height:230,alignItems:'center',justifyContent:'center'}}><DisplayHeading size="h1" kicker={<span style={{fontSize:20}}>Bem-vindo ao meu</span>} sticker={<Sticker rotate={-6} style={{fontSize:14}}>2026</Sticker>} style={{fontSize:'.9em'}}><span style={{fontSize:96}}>Portfólio</span></DisplayHeading></div></GlowBackground>
+<div style={{height:170,display:'flex',alignItems:'center',justifyContent:'center',paddingLeft:80,transform:'scale(.7)'}}><SelectionFrame title="Projetos" label="Landing Pages" labelVariant="sand"/></div>
+</div>);
+</script></body></html>

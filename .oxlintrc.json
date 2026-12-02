@@ -1,0 +1,183 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc",
+    "import"
+  ],
+  "jsPlugins": [
+    "./design-system/lint/ds-adherence.js"
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    "design-system/reference/**",
+    "design-system/lint/**"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "@ds/**",
+              "**/design-system/**"
+            ],
+            "message": "Importe componentes do design system por '@ds' (design-system/index.ts), não pelos arquivos internos."
+          }
+        ]
+      }
+    ],
+    "ds/restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Cor hex crua — use um token de cor (classe do tema ou var(--token))."
+      },
+      {
+        "selector": "Literal[value=/\\b(?:rgba?|hsla?|oklch|oklab)\\(/]",
+        "message": "Cor funcional crua — use um token de cor (classe do tema ou var(--token))."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Valor em px cru — use um token de espaçamento/raio/tamanho via var() ou classe do tema."
+      },
+      {
+        "selector": "TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|\\b\\d+px\\b/]",
+        "message": "Valor cru (hex ou px) em template string — use um token."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\x22]?(?:Instrument Sans|JetBrains Mono))/i]",
+        "message": "Fonte fora do design system. Disponíveis: Instrument Sans, JetBrains Mono."
+      },
+      {
+        "selector": "Property[key.name='fontFamily'] > Literal",
+        "message": "fontFamily cru — use var(--font-sans) / var(--font-mono) ou as classes font-sans / font-mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|icon|iconRight|disabled|loading|selected|href|target|rel|download|type|name|value|form|autoFocus|tabIndex|title|onClick|onFocus|onBlur|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<Button> não aceita essa prop. Props declaradas: variant, size, icon, iconRight, disabled, loading, selected, href, onClick (+ atributos nativos de button/a)."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:pill|accent|dark|ghost)$/]",
+        "message": "<Button> variant deve ser um de: 'pill' | 'accent' | 'dark' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size deve ser um de: 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|padding|radius|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<Card> não aceita essa prop. Props declaradas: tone, padding, radius."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:dark|light|glass)$/]",
+        "message": "<Card> tone deve ser um de: 'dark' | 'light' | 'glass'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DisplayHeading'] > JSXAttribute > JSXIdentifier[name!=/^(?:kicker|size|align|sticker|as|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<DisplayHeading> não aceita essa prop. Props declaradas: kicker, size, align, sticker, as."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DisplayHeading'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:hero|display|h1)$/]",
+        "message": "<DisplayHeading> size deve ser um de: 'hero' | 'display' | 'h1'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DisplayHeading'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:center|left)$/]",
+        "message": "<DisplayHeading> align deve ser um de: 'center' | 'left'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DisplayHeading'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:h1|h2|p)$/]",
+        "message": "<DisplayHeading> as deve ser um de: 'h1' | 'h2' | 'p'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FolderTab'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|icon|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<FolderTab> não aceita essa prop. Props declaradas: tone, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FolderTab'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:light|dark)$/]",
+        "message": "<FolderTab> tone deve ser um de: 'light' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlowBackground'] > JSXAttribute > JSXIdentifier[name!=/^(?:preset|light|grain|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<GlowBackground> não aceita essa prop. Props declaradas: preset, light, grain."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlowBackground'] > JSXAttribute[name.name='preset'] > Literal[value!=/^(?:dusk|corner|side)$/]",
+        "message": "<GlowBackground> preset deve ser um de: 'dusk' | 'corner' | 'side'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|color|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<Icon> não aceita essa prop. Props declaradas: name, size, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InfoList'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|tone|emptyLabel|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<InfoList> não aceita essa prop. Props declaradas: items, tone, emptyLabel."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InfoList'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:light|dark)$/]",
+        "message": "<InfoList> tone deve ser um de: 'light' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProfileCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|role|photo|contacts|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<ProfileCard> não aceita essa prop. Props declaradas: name, role, photo, contacts."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProjectCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|image|tags|tilt|cta|onClick|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<ProjectCard> não aceita essa prop. Props declaradas: title, description, image, tags, tilt, cta, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectionFrame'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|label|labelVariant|tone|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<SelectionFrame> não aceita essa prop. Props declaradas: title, label, labelVariant, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectionFrame'] > JSXAttribute[name.name='labelVariant'] > Literal[value!=/^(?:cobalt|sand)$/]",
+        "message": "<SelectionFrame> labelVariant deve ser um de: 'cobalt' | 'sand'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectionFrame'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:dark|light)$/]",
+        "message": "<SelectionFrame> tone deve ser um de: 'dark' | 'light'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Sticker'] > JSXAttribute > JSXIdentifier[name!=/^(?:rotate|cursor|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<Sticker> não aceita essa prop. Props declaradas: rotate, cursor."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|key|ref|className|style|children|id|(?:aria|data)-[a-zA-Z-]+)$/]",
+        "message": "<Tag> não aceita essa prop. Props declaradas: variant, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:cobalt|sand|glass|outline|code)$/]",
+        "message": "<Tag> variant deve ser um de: 'cobalt' | 'sand' | 'glass' | 'outline' | 'code'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Tag> size deve ser um de: 'sm' | 'md' | 'lg'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "design-system/**"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}

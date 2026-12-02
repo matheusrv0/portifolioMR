@@ -1,0 +1,56 @@
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  createLucideIcon,
+  Heart,
+  LoaderCircle,
+  Mail,
+  MessageCircle,
+  Moon,
+  MousePointer2,
+  Phone,
+  Sun,
+  type LucideIcon,
+} from 'lucide-react'
+
+/*
+ * GitHub e Instagram saíram do lucide-react 1.x (ícones de marca removidos).
+ * Desenhos copiados de lucide-static@0.460.0 — a mesma versão que o dump usava via CDN (licença ISC).
+ */
+const Github = createLucideIcon('github', [
+  [
+    'path',
+    {
+      d: 'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4',
+      key: 'gh-1',
+    },
+  ],
+  ['path', { d: 'M9 18c-4.51 2-5-2-7-2', key: 'gh-2' }],
+])
+
+const Instagram = createLucideIcon('instagram', [
+  ['rect', { width: '20', height: '20', x: '2', y: '2', rx: '5', ry: '5', key: 'ig-1' }],
+  ['path', { d: 'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z', key: 'ig-2' }],
+  ['line', { x1: '17.5', x2: '17.51', y1: '6.5', y2: '6.5', key: 'ig-3' }],
+])
+
+/**
+ * Registro de ícones do sistema. Para adicionar um ícone: importe do `lucide-react`
+ * e acrescente aqui com o nome kebab-case do Lucide. Só nomes registrados são aceitos pelo <Icon>.
+ */
+export const ICONS = {
+  'arrow-left': ArrowLeft,
+  'arrow-up-right': ArrowUpRight,
+  github: Github,
+  heart: Heart,
+  instagram: Instagram,
+  'loader-circle': LoaderCircle,
+  mail: Mail,
+  'message-circle': MessageCircle,
+  moon: Moon,
+  'mouse-pointer-2': MousePointer2,
+  phone: Phone,
+  sun: Sun,
+} satisfies Record<string, LucideIcon>
+
+export type IconName = keyof typeof ICONS

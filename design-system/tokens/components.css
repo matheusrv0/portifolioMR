@@ -1,0 +1,143 @@
+/*
+ * Tokens de componente — medidas que eram literais no JSX do dump e agora têm nome.
+ * Regra: componente só lê var(); valor cru mora aqui (ou nos tokens base).
+ * Valores fora da escala base (ex.: 22px de padding) foram mantidos fiéis ao dump.
+ */
+:root {
+  /* Button */
+  --button-gap: 10px;
+  --button-pad-y-sm: 10px;
+  --button-pad-x-sm: 22px;
+  --button-pad-y-md: 14px;
+  --button-pad-x-md: 34px;
+  --button-pad-y-lg: 18px;
+  --button-pad-x-lg: 44px;
+  --button-fs-sm: var(--fs-small);
+  --button-fs-md: var(--fs-ui-lg);
+  --button-fs-lg: var(--fs-title-lg);
+  --button-lift: -2px;
+  --button-press-scale: .97;
+  --button-hover-brightness: 1.06;
+  --button-disabled-opacity: .4;
+
+  /* Tag */
+  --tag-gap: var(--space-2);
+  --tag-pad-y-sm: 6px;
+  --tag-pad-x-sm: 14px;
+  --tag-pad-y-md: 9px;
+  --tag-pad-x-md: 20px;
+  --tag-pad-y-lg: var(--space-4);
+  --tag-pad-x-lg: 30px;
+  --tag-fs-sm: var(--fs-caption);
+  --tag-fs-md: var(--fs-ui);
+  --tag-fs-lg: var(--fs-lead);
+
+  /* Icon */
+  --icon-size: 20px;
+
+  /* DisplayHeading */
+  --heading-kicker-gap: .2em;
+  --heading-pad-bottom: .08em;
+  --heading-sticker-offset: -.4em;
+
+  /* SelectionFrame */
+  --frame-pad: 20px;
+  --frame-title-pad: .28em 1.4em .32em 1.6em;
+  --frame-label-offset: -110px;
+  --frame-label-pad-y: 18px;
+  --frame-label-pad-x: 28px;
+  --frame-cursor-size: 36px;
+  --frame-cursor-right: -22px;
+  --frame-cursor-bottom: -26px;
+  --frame-reserve: 120px;
+  --cursor-halo: 0 0 1px var(--white);
+
+  /* Sticker */
+  --sticker-pad: .35em .9em;
+  --sticker-cursor-size: 1.1em;
+  --sticker-cursor-right: -.6em;
+  --sticker-cursor-bottom: -.55em;
+
+  /* Card */
+  --card-pad: 56px;
+
+  /* FolderTab */
+  --tab-offset: var(--space-4);
+  --tab-pad-y: var(--space-4);
+  --tab-pad-x: 26px;
+  --tab-badge-size: 40px;
+  --tab-badge-overlap: -6px;
+
+  /* InfoList */
+  --info-col-gap: 36px;
+  --info-row-gap: 22px;
+  --info-dot-size: 7px;
+
+  /* ProfileCard */
+  --profile-width: 420px;
+  --profile-back-top: -56px;
+  --profile-back-left: 90px;
+  --profile-back-right: -80px;
+  --profile-back-height: 480px;
+  --profile-back-rotate: 4deg;
+  --profile-body-pad: 22px 48px 40px;
+  --profile-name-gap: 22px;
+
+  /* ProjectCard */
+  --project-body-pad: 24px 28px 28px;
+  --project-lift: -6px;
+
+  /* Nav (template) */
+  --nav-pad-y: 22px;
+  --nav-item-pad-y: 10px;
+  --nav-item-pad-x: 18px;
+  --nav-pad: 5px;
+  --nav-hairline: var(--white-alpha-08);
+
+  /* Ruler triplo (fim de seção) */
+  --ruler-height: 28px;
+
+  /* Template "portfolio" (composição do ui_kit do dump) */
+  --tpl-section-pad-y: 120px;
+  --tpl-about-col: 420px;
+  --tpl-about-gap: clamp(48px, 8vw, 140px);
+  --tpl-about-pad-top: 160px;
+  --tpl-stack-col: 560px;
+  --tpl-stack-block: 280px;
+  --tpl-stack-gap-x: 56px;
+  --tpl-block-gap: 44px;
+  --tpl-stack-card-pad: 44px 52px;
+  --tpl-stack-card-radius: 36px;
+  --tpl-logo-size: 44px;
+  --tpl-specialties-gap: 18px;
+  --tpl-pile-height: 620px;
+  --tpl-pile-top-2: 120px;
+  --tpl-pile-top-3: 300px;
+  --tpl-divider-pad-y: 110px;
+  --tpl-grid-pad-top: 100px;
+  --tpl-grid-gap: 52px;
+  --tpl-filter-gap: 28px;
+  --tpl-label-pad: 20px 22px;
+  --tpl-label-radius: 12px;
+  --tpl-filter-min-w: 150px;
+  --tpl-grid-col: 520px;
+  --tpl-grid-gutter: 30px;
+  --tpl-project-card-pad: 60px 24px 24px 62px;
+  --tpl-text-pad-r: 40px;
+  --tpl-open-min-w: 175px;
+  --tpl-case-pad-top: 130px;
+  --tpl-case-gap: 40px;
+  --tpl-case-head-gap: 18px;
+  --tpl-ph-min-h: 200px;
+  --tpl-palette-min-h: 220px;
+  --tpl-swatch-radius: 24px;
+  --tpl-swatch-pad: 22px 24px;
+  --tpl-metrics-pad: 36px 40px;
+  --tpl-credit-pad: 12px 120px;
+  --tpl-closing-gap: 56px;
+  --tpl-closing-text-w: 560px;
+  --lh-formation: 1.4;
+  --fs-logo: 14px;
+  --grad-ruler: repeating-linear-gradient(180deg, transparent 0 6px, var(--white-alpha-18) 6px 7px);
+  --white-alpha-85: rgba(255, 255, 255, .85);
+}
