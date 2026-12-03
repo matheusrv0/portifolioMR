@@ -142,4 +142,167 @@
   --fs-logo: 14px;
   --grad-ruler: repeating-linear-gradient(180deg, transparent 0 6px, var(--white-alpha-18) 6px 7px);
   --white-alpha-85: rgba(255, 255, 255, .85);
+
+  /*
+   * Template do site (templates/site) — medidas do protótipo aprovado em 2026-12-03.
+   * clamp(): o mesmo valor do protótipo no desktop, menor no celular.
+   */
+  --site-gutter: clamp(16px, 4vw, 56px);
+  --site-max: 1440px;
+  --site-header-pad-y: 20px;
+  --site-top-row: 84px;
+  --site-pad-top: 92px;
+  --site-hairline: 1px;
+  --site-stroke-w: 1.5px;
+  --site-bar-h: 2px;
+  --site-control: 48px;
+  --site-control-sm: 44px;
+  --site-icon-lg: 30px;
+  --site-icon-md: 28px;
+  --site-icon-sm: 18px;
+  --site-menu-w: 230px;
+  --site-menu-pad: 14px;
+  --site-menu-item-pad: 6px 8px;
+  --site-switch-w: 64px;
+  --site-switch-h: 32px;
+  --site-knob: 24px;
+  --site-knob-inset: 4px;
+  --site-cursor: 28px;
+  --site-cursor-open: 96px;
+  --site-btn-pad-x: 22px;
+  --site-chip-pad: 5px 10px;
+  --site-eyebrow-gap: 6px;
+  --site-section-gap: clamp(20px, 5vh, 56px);
+  --site-col-gap: clamp(24px, 4vw, 72px);
+  --site-fact-pad: 14px;
+  --site-marquee-pad: 14px 0 18px;
+  --site-focus-w: 2px;
+  --site-focus-offset: 3px;
+  --site-reveal-blur: 12px;
+  --site-bob: 6px;
+  --site-rise: 24px;
+  --site-rise-lg: 60px;
+  --site-footer-h: 85px;
+
+  /* Início */
+  --site-photo-w: clamp(104px, 14vw, 216px);
+  --site-photo-ratio: 129 / 218;
+  --site-halo-w: clamp(130px, 17vw, 260px);
+  --site-halo-blur: 40px;
+  --site-tagline-bottom: clamp(88px, 15vh, 140px);
+
+  /* Sites (pilha 3D) */
+  --site-sites-pad-top: 150px;
+  --site-sites-pad-bottom: 40px;
+  --site-sites-gap: clamp(16px, 3vw, 48px);
+  --site-tick-w: 32px;
+  --site-tick-h: 3px;
+  --site-tick-off: 12px;
+  --site-tick-on: 28px;
+  --site-perspective: 1700px;
+  --site-stage-pad-bottom: 16vh;
+  --site-deck-w: min(50vw, 860px);
+  --site-deck-w-sm: 86vw;
+  --site-deck-radius: 14px;
+  --site-deck-bg: var(--cursor-fill);
+  --site-deck-shade: #0B0B0B;
+
+  /* Sistemas e aplicativos */
+  --site-phone-h: min(68vh, 640px);
+  --site-phone-h-sm: 50vh;
+  --site-screen-w-sm: 92vw;
+  --site-screen-pad-bottom: 6vh;
+  --site-phone-radius: 44px;
+  --site-phone-pad: 10px;
+  --site-phone-screen-radius: 34px;
+  --site-screen-w: min(70vw, 1080px);
+  --site-info-w: min(440px, 44vw);
+  --site-info-bottom: clamp(24px, 6vh, 64px);
+  --site-time-w: min(240px, 38vw);
+
+  /* Contato */
+  --site-contact-gap: clamp(32px, 5vw, 96px);
+  --site-contact-pad-y: clamp(32px, 7vh, 80px);
+  --site-contact-photo-gap: clamp(16px, 2vw, 32px);
+  --site-photo-sm: clamp(56px, 6vw, 96px);
+  --site-photo-sm-blur: 30px;
+  --site-row-pad: 20px 12px;
+  --site-footer-gap: 12px 24px;
+
+  /* Página do projeto */
+  --site-case-pad-top: clamp(40px, 8vh, 96px);
+  --site-case-text-gap: clamp(28px, 5vh, 56px);
+  --site-case-media-gap: clamp(48px, 9vh, 112px);
+  --site-case-media-right: clamp(48px, 10vw, 170px);
+  --site-case-media-bottom: clamp(48px, 8vw, 120px);
+  --site-case-phone-right: clamp(28px, 7vw, 120px);
+  --site-case-phone-w: clamp(110px, 17vw, 250px);
+  --site-case-phone-ratio: 390 / 844;
+  --site-case-phone-radius: 34px;
+  --site-case-phone-pad: 7px;
+  --site-case-phone-screen-radius: 27px;
+  --site-browser-radius: 16px;
+  --site-browser-bar: 40px;
+  --site-browser-dot: 10px;
+  --site-browser-host-pad: 51px;
+  --site-meta-pad: 12px 0;
+  --site-next-pad: 40px 0 72px;
+  --site-next-icon: 48px;
+
+  /*
+   * Painéis dos sistemas e aparelhos de demonstração. São CONTEÚDO provisório (até os vídeos
+   * chegarem), não cor de marca: por isso moram aqui e não no DESIGN.md. O verde é o da ROC.
+   */
+  --panel-cobalt: radial-gradient(ellipse 60% 70% at 50% 40%, var(--cobalt-400) 0%, var(--mock-cobalt-deep) 45%, #0E1330 100%);
+  --panel-green: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mock-roc-600) 0%, var(--mock-roc-800) 55%, var(--mock-roc-900) 100%);
+  --mock-cobalt-deep: #1B2A8A;
+  --mock-sand-deep: #8F7F5A;
+  --mock-phone-body: #0C0C0E;
+  --mock-phone-screen: #141416;
+  --mock-phone-card: #1E1E22;
+  --mock-phone-line: #33333A;
+  --mock-phone-divider: #26262C;
+  --mock-phone-icon: #3A3A42;
+  --mock-phone-ring: rgba(255, 255, 255, .12);
+  --mock-phone-fade: linear-gradient(var(--mock-phone-screen) 70%, rgba(20, 20, 22, 0));
+  --mock-phone-bar: 56px;
+  --mock-phone-tabbar: 54px;
+  --mock-phone-tab: 22px;
+  --mock-phone-tab-radius: 7px;
+  --mock-phone-dot: 26px;
+  --mock-phone-avatar: 28px;
+  --mock-phone-card-radius: 18px;
+  --mock-media-radius: 12px;
+  --mock-media-sm: 90px;
+  --mock-media-md: 130px;
+  --mock-media-lg: 150px;
+  --mock-line-h: 8px;
+  --mock-title-h: 14px;
+  --mock-feed-top: 60px;
+  --mock-roc-900: #0A2421;
+  --mock-roc-800: #0F3B36;
+  --mock-roc-600: #1C5A52;
+  --mock-roc-page: #F4F6F5;
+  --mock-roc-border: #E2E8E6;
+  --mock-roc-skeleton: #D7DEDC;
+  --mock-roc-skeleton-strong: #C9D3D0;
+  --mock-roc-text: #4B5E5A;
+  --mock-roc-mint: #E6F0EE;
+  --mock-roc-mint-35: rgba(230, 240, 238, .35);
+  --mock-roc-mint-80: rgba(230, 240, 238, .8);
+  --mock-roc-ok: #CFE3DF;
+  --mock-roc-wait: #EFE3C8;
+  --mock-roc-highlight: rgba(28, 90, 82, .14);
+  --mock-browser-bar: 34px;
+  --mock-browser-dot: 9px;
+  --mock-browser-side: 18%;
+  --mock-kpi-h: 54px;
+  --mock-radius: 8px;
+  --mock-bar-radius: 3px;
+  --mock-row-pad: 9px 8px;
+  --mock-row-line: 7px;
+  --mock-row-chip: 14px;
+  --mock-title-fs: clamp(11px, 1.1vw, 15px);
+  --mock-chip-w: 90px;
+  --mock-chip-h: 22px;
 }

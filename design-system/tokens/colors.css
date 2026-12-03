@@ -63,6 +63,22 @@
   --white-alpha-35: rgba(255, 255, 255, .35);
   --white-alpha-40: rgba(255, 255, 255, .4);
   --nav-glass: rgba(40, 42, 52, .55);
+
+  /* Site (templates/site): tons e translúcidos novos do protótipo aprovado. */
+  --ink-750: #262626;
+  --sand-50: #F7EFE8;
+  --sand-150: #E9DBCF;
+  --cream-alpha-90: rgba(242, 235, 221, .9);
+  --cream-alpha-12: rgba(242, 235, 221, .12);
+  --ink-alpha-12: rgba(33, 33, 33, .12);
+  --ink-alpha-28: rgba(33, 33, 33, .28);
+  --cobalt-alpha-28: rgba(16, 48, 154, .28);
+  --cobalt-alpha-55: rgba(42, 61, 208, .55);
+
+  /* Gradientes do site (documentados em "Elevation & Depth"). */
+  --glow-dawn: radial-gradient(ellipse 40% 65% at 30% 45%, rgba(16, 48, 154, .16), transparent 70%), radial-gradient(ellipse 30% 70% at 72% 25%, rgba(201, 187, 177, .9), transparent 70%);
+  --grad-photo: linear-gradient(170deg, var(--navy-500) 0%, var(--navy-600) 45%, var(--ink-900) 100%);
+  --grad-photo-tint: linear-gradient(180deg, rgba(42, 61, 208, .38) 0%, rgba(38, 53, 95, .15) 55%, rgba(233, 221, 190, .22) 100%);
 }
 
 /* Aliases semânticos — tema escuro (padrão da marca). Use estes nos componentes. */
@@ -92,6 +108,22 @@
   --outline-strong: var(--cream-alpha-28);
   --outline-soft: var(--cream-alpha-22);
   --placeholder-text: var(--cream-alpha-50);
+
+  /* Site (templates/site) — escuro. */
+  --site-bg: var(--ink-800);
+  --site-bg-alt: var(--ink-900);
+  --site-fg: var(--cream-100);
+  --site-muted: var(--haze-300);
+  --site-line: var(--cream-alpha-12);
+  --site-line-strong: var(--cream-alpha-28);
+  --site-accent: var(--cream-300);
+  --site-name: var(--cream-200);
+  --site-menu: var(--ink-700);
+  --site-card: var(--ink-750);
+  --site-halo: var(--cobalt-alpha-55);
+  --site-ring: var(--cream-alpha-35);
+  --site-stroke: var(--cream-alpha-90);
+  --site-track: var(--ink-600);
   color-scheme: dark;
 }
 
@@ -110,5 +142,20 @@
   --dot-empty: var(--black-alpha-12);
   --outline-strong: var(--black-alpha-20);
   --outline-soft: var(--black-alpha-20);
+
+  /* Site (templates/site) — claro. */
+  --site-bg: var(--sand-100);
+  --site-bg-alt: var(--sand-150);
+  --site-fg: var(--ink-800);
+  --site-muted: var(--ink-500);
+  --site-line: var(--ink-alpha-12);
+  --site-line-strong: var(--ink-alpha-28);
+  --site-accent: var(--cobalt-500);
+  --site-name: var(--ink-800);
+  --site-menu: var(--cream-50);
+  --site-card: var(--sand-50);
+  --site-halo: var(--cobalt-alpha-28);
+  --site-ring: var(--ink-alpha-28);
+  --site-track: var(--sand-300);
   color-scheme: light;
 }

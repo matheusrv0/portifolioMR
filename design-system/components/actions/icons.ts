@@ -1,15 +1,20 @@
 import {
   ArrowLeft,
+  ArrowRight,
+  ArrowUp,
   ArrowUpRight,
+  ChevronDown,
   createLucideIcon,
   Heart,
   LoaderCircle,
   Mail,
+  Menu,
   MessageCircle,
   Moon,
   MousePointer2,
   Phone,
   Sun,
+  X,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -46,18 +51,23 @@ const Linkedin = createLucideIcon('linkedin', [
  */
 export const ICONS = {
   'arrow-left': ArrowLeft,
+  'arrow-right': ArrowRight,
+  'arrow-up': ArrowUp,
   'arrow-up-right': ArrowUpRight,
+  'chevron-down': ChevronDown,
   github: Github,
   heart: Heart,
   instagram: Instagram,
   linkedin: Linkedin,
   'loader-circle': LoaderCircle,
   mail: Mail,
+  menu: Menu,
   'message-circle': MessageCircle,
   moon: Moon,
   'mouse-pointer-2': MousePointer2,
   phone: Phone,
   sun: Sun,
+  x: X,
 } satisfies Record<string, LucideIcon>
 
 export type IconName = keyof typeof ICONS

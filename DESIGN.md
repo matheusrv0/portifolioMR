@@ -46,6 +46,15 @@ colors:
   white-alpha-40: "rgba(255, 255, 255, .4)"
   white-alpha-85: "rgba(255, 255, 255, .85)"
   nav-glass: "rgba(40, 42, 52, .55)"
+  ink-750: "#262626"
+  sand-50: "#F7EFE8"
+  sand-150: "#E9DBCF"
+  cream-alpha-90: "rgba(242, 235, 221, .9)"
+  cream-alpha-12: "rgba(242, 235, 221, .12)"
+  ink-alpha-12: "rgba(33, 33, 33, .12)"
+  ink-alpha-28: "rgba(33, 33, 33, .28)"
+  cobalt-alpha-28: "rgba(16, 48, 154, .28)"
+  cobalt-alpha-55: "rgba(42, 61, 208, .55)"
   bg-page: "{colors.ink-800}"
   bg-page-light: "{colors.sand-100}"
   surface-card: "{colors.ink-700}"
@@ -70,6 +79,20 @@ colors:
   outline-strong: "{colors.cream-alpha-28}"
   outline-soft: "{colors.cream-alpha-22}"
   placeholder-text: "{colors.cream-alpha-50}"
+  site-bg: "{colors.ink-800}"
+  site-bg-alt: "{colors.ink-900}"
+  site-fg: "{colors.cream-100}"
+  site-muted: "{colors.haze-300}"
+  site-line: "{colors.cream-alpha-12}"
+  site-line-strong: "{colors.cream-alpha-28}"
+  site-accent: "{colors.cream-300}"
+  site-name: "{colors.cream-200}"
+  site-menu: "{colors.ink-700}"
+  site-card: "{colors.ink-750}"
+  site-halo: "{colors.cobalt-alpha-55}"
+  site-ring: "{colors.cream-alpha-35}"
+  site-stroke: "{colors.cream-alpha-90}"
+  site-track: "{colors.ink-600}"
   light:
     bg-page: "{colors.sand-100}"
     surface-card: "{colors.sand-200}"
@@ -84,6 +107,19 @@ colors:
     dot-empty: "{colors.black-alpha-12}"
     outline-strong: "{colors.black-alpha-20}"
     outline-soft: "{colors.black-alpha-20}"
+    site-bg: "{colors.sand-100}"
+    site-bg-alt: "{colors.sand-150}"
+    site-fg: "{colors.ink-800}"
+    site-muted: "{colors.ink-500}"
+    site-line: "{colors.ink-alpha-12}"
+    site-line-strong: "{colors.ink-alpha-28}"
+    site-accent: "{colors.cobalt-500}"
+    site-name: "{colors.ink-800}"
+    site-menu: "{colors.cream-50}"
+    site-card: "{colors.sand-50}"
+    site-halo: "{colors.cobalt-alpha-28}"
+    site-ring: "{colors.ink-alpha-28}"
+    site-track: "{colors.sand-300}"
 typography:
   hero:
     fontFamily: Instrument Sans
@@ -229,6 +265,102 @@ typography:
     fontWeight: 500
     lineHeight: 1
     letterSpacing: 0em
+  site-ghost:
+    fontFamily: Instrument Sans
+    fontSize: 640px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.06em
+  site-opa:
+    fontFamily: Instrument Sans
+    fontSize: 300px
+    fontWeight: 600
+    lineHeight: 0.82
+    letterSpacing: -0.06em
+  site-marquee-xl:
+    fontFamily: Instrument Sans
+    fontSize: 240px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-name:
+    fontFamily: Instrument Sans
+    fontSize: 232px
+    fontWeight: 700
+    lineHeight: 0.78
+    letterSpacing: -0.06em
+  site-case:
+    fontFamily: Instrument Sans
+    fontSize: 164px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-contact:
+    fontFamily: Instrument Sans
+    fontSize: 136px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-marquee:
+    fontFamily: Instrument Sans
+    fontSize: 112px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.04em
+  site-chapter:
+    fontFamily: Instrument Sans
+    fontSize: 104px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-project:
+    fontFamily: Instrument Sans
+    fontSize: 80px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-statement:
+    fontFamily: Instrument Sans
+    fontSize: 44px
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+  site-row:
+    fontFamily: Instrument Sans
+    fontSize: 36px
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+  site-mark:
+    fontFamily: Instrument Sans
+    fontSize: 30px
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: -0.05em
+  site-lead:
+    fontFamily: Instrument Sans
+    fontSize: 24px
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: -0.01em
+  site-tagline:
+    fontFamily: Instrument Sans
+    fontSize: 23px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: -0.01em
+  site-note:
+    fontFamily: Instrument Sans
+    fontSize: 20px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: -0.01em
+  site-text:
+    fontFamily: Instrument Sans
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: -0.005em
 rounded:
   xs: 6px
   sm: 10px
@@ -353,7 +485,14 @@ pages, e-commerce, SaaS). O visual nasceu de 15 slides de um portfólio de desig
 referência visual**: o visual foi mantido, e todo o conteúdo e a área do autor original foram descartados.
 Nenhum trabalho, foto ou nome do autor original é reutilizado.
 
-- **Produto:** site-portfólio de página única + página de case → template em `design-system/templates/portfolio/`.
+- **Produto:** site-portfólio de página única + página de projeto que sobe por cima do site →
+  `design-system/templates/site/` (`SiteTemplate`, o site no ar, vindo do protótipo aprovado em
+  2026-12-03). O template antigo, `design-system/templates/portfolio/`, fica só no `/design-system`.
+- **Site:** usa os aliases `site-*` (fundo, fundo alternado, texto, apagado, fios, acento, nome, menu,
+  cartão, halo, anel, contorno, trilho). No escuro o acento é **creme** (`cream-300`) e o nome é
+  `cream-200`; no claro o acento volta a ser o cobalto. Os painéis coloridos dos sistemas (`--panel-*`)
+  e os aparelhos de demonstração (`--mock-*`) vivem em `design-system/tokens/components.css`: são
+  conteúdo provisório até os vídeos chegarem, não cor de marca.
 - **Dois chãos.** Escuro: tinta `#212121` com brilhos grandes e muito desfocados (navy `#26355F`, haze
   `#6E7488`) e grão de filme. Claro: gradiente diagonal areia `#F1E4DA → #C6B7AC`. As seções alternam
   escuro → claro → escuro. Nunca preto ou branco puros.
@@ -412,6 +551,16 @@ Nenhum trabalho, foto ou nome do autor original é reutilizado.
   `design-system/assets/grain.png` (ruído de 256px em `mix-blend-mode: overlay`, opacidade .45).
 - Gradientes: `--grad-display`, `--grad-light-page`, `--grad-card-dark`, `--grad-tab-light`,
   `--grad-placeholder`, `--grad-sticker`.
+- Site:
+  - Brilho do Início: `--glow-dusk` no escuro e `--glow-dawn` no claro, trocados pelo alias
+    `--site-glow`.
+  - Pílula da foto: `--grad-photo` (navy → tinta) com o véu `--grad-photo-tint` em `soft-light`, que
+    some no hover.
+  - Sombras do site:
+    - `--shadow-photo`: `0 40px 80px -24px rgba(0,0,0,.7)`, para a foto e o celular do projeto;
+    - `--shadow-device`: `0 50px 100px -30px rgba(0,0,0,.8)`, para os aparelhos;
+    - `--shadow-deck`: `0 30px 60px -30px rgba(0,0,0,.8)`, para as telas da pilha;
+    - `--shadow-browser`: `0 50px 100px -40px rgba(0,0,0,.6)`, para a moldura de navegador.
 
 ## Shapes
 
@@ -443,11 +592,44 @@ Nenhum trabalho, foto ou nome do autor original é reutilizado.
 - Foco visível: contorno de 2px na cor `selection` (cobalto), afastado 2px.
 - `prefers-reduced-motion: reduce` zera transições e animações (`design-system/tokens/base.css`).
 
+### Site (`templates/site/`)
+
+O site é **movimento contínuo, ligado à rolagem e ao mouse**. Um laço único de animação suaviza o
+mouse e o progresso de cada seção e move os elementos sem renderizar o React. Os números de cada efeito
+ficam em `templates/site/motion/`, e os tokens extras abaixo ficam em `tokens/spacing.css`.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--ease-drawer` | `cubic-bezier(.76, 0, .24, 1)` | página do projeto subindo e descendo |
+| `--dur-hover` | `450ms` | preenchimento das linhas, setas |
+| `--dur-theme` | `500ms` | troca de tema (fundo e texto) |
+| `--dur-drawer` | `900ms` | página do projeto |
+
+- **Seções presas na tela** (sticky). Cada uma tem altura de várias telas, e o progresso de 0 a 1 dentro
+  dela comanda o efeito:
+  - Início: o nome abre para os lados e a foto cresce.
+  - Sobre: as palavras acendem.
+  - Sites: a pilha 3D tomba uma tela por vez.
+  - Sistemas: o painel abre e o vídeo segue a rolagem.
+- **Mouse:** deslocamentos e inclinações pequenos (até ~50px e ~9°), sempre com atraso (fator .07 por
+  quadro). Cursor em anel que vira "Abrir" sobre a tela da frente.
+- **Entrada:** letras saem do desfoque (12px → 0) com 70ms de intervalo. A página do projeto sobe
+  (`--ease-drawer`) e o título é revelado de baixo para cima.
+- **Menos movimento:** sem animação automática, sem mouse e sem suavização; a rolagem ainda avança as
+  seções.
+
 ## Voice & Content Strategy
 
-- **Idioma:** português do Brasil. Informal, caloroso, primeira pessoa ("eu"). Fala com o visitante como "você".
-- **Tom:** profissional amigável. Abre casual ("Opa!", "Bem-vindo ao meu Portfólio", "Se acompanhou até
-  aqui — Obrigado!") e depois explica o trabalho com clareza.
+- **Idioma:** português do Brasil.
+- **Tom (site no ar):** profissional, visual e afirmativo. O site **não conversa com quem lê**: nada de
+  "você", "bem-vindo", "aqui você encontra", "se acompanhou até aqui", "obrigado", "volte em breve". A
+  única saudação é o "Opa!" do Sobre. O site diz quem é o dono e a formação; não lista linguagens,
+  ferramentas nem especialidades.
+- **Caixa alta no site:** permitida em títulos grandes, nomes de projeto, rótulos pequenos ("02 — Sobre")
+  e no menu, **sempre via CSS** (`text-transform`). O texto fica em caixa normal no código e no
+  conteúdo, para leitores de tela.
+- As regras abaixo descrevem o template antigo (`templates/portfolio/`, só no `/design-system`), que
+  vem do dump original e ainda usa o tom informal.
 - **Parágrafo:** 2–4 frases simples e **uma frase final em negrito** com o valor ou o resultado
   ("…**Resultado: carregamento abaixo de 1s.**"). Negrito é a única ênfase; sem itálico no corpo, exceto
   rótulos curtos ("Desenvolvimento de ***Site e Interface***").
@@ -470,7 +652,7 @@ completo, com props e estados, está em `design-system/README.md`; tudo renderiz
 |---|---|---|
 | Button | pill, accent, dark, ghost · sm, md, lg · icon, iconRight, href | hover, active, focus, disabled, loading, selected |
 | Tag | cobalt, sand, glass, outline, code · sm, md, lg | estático |
-| Icon | 12 ícones registrados · size, color | nome ausente → vazio |
+| Icon | 18 ícones registrados · size, color | nome ausente → vazio |
 | DisplayHeading | hero, display, h1 · center, left · kicker, sticker | — |
 | GlowBackground | dusk, corner, side, light · grain | — |
 | SelectionFrame | dark, light · label cobalt, sand | sem label |

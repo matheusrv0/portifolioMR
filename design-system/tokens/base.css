@@ -9,6 +9,7 @@
   --display-fill: var(--grad-display);
   --link-underline: var(--cream-alpha-35);
   --link-hover: var(--white);
+  --site-glow: var(--glow-dusk);
 }
 
 .light {
@@ -16,6 +17,7 @@
   --display-fill: linear-gradient(var(--text-display), var(--text-display));
   --link-underline: var(--black-alpha-20);
   --link-hover: var(--ink-900);
+  --site-glow: var(--glow-dawn);
 }
 
 .mr-grain {
