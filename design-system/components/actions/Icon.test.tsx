@@ -6,8 +6,9 @@ import { ICONS, type IconName } from './icons'
 const NAMES = Object.keys(ICONS) as IconName[]
 
 describe('Icon', () => {
-  it('registra os 12 ícones usados pelo sistema', () => {
-    expect(NAMES).toHaveLength(12)
+  it('registra os 13 ícones usados pelo sistema', () => {
+    expect(NAMES).toHaveLength(13)
+    expect(NAMES).toContain('linkedin')
   })
 
   it.each(NAMES)('%s: desenha um SVG decorativo', (name) => {

@@ -1,12 +1,20 @@
 import { Icon } from '../../components/actions/Icon'
 import { GlowBackground } from '../../components/brand/GlowBackground'
 import { ProfileCard } from '../../components/surfaces/ProfileCard'
-import { CONTACTS } from './data'
+import { contactLinks, externalProps } from './contacts'
+import { EXAMPLE_CONTENT, type PortfolioContent } from './data'
 
 const paragraph = 'm-0 text-(length:--fs-about) leading-loose text-pretty text-fg-body'
 
-/** Seção "Sobre": crachá à esquerda, "Opa!" e três parágrafos com a frase final em negrito. */
-export function About() {
+export interface AboutProps {
+  content?: Pick<PortfolioContent, 'name' | 'role' | 'about' | 'contacts'>
+}
+
+/** Seção "Sobre": crachá à esquerda, título e parágrafos com a frase final em negrito. */
+export function About({ content = EXAMPLE_CONTENT }: AboutProps) {
+  const { name, role, about, contacts } = content
+  const last = about.paragraphs.length - 1
+
   return (
     <GlowBackground preset="corner">
       <section
@@ -15,32 +23,39 @@ export function About() {
       >
         <div className="flex justify-center">
           <ProfileCard
-            name="Matheus Rondon"
-            role="Web Developer"
-            contacts={[
-              { icon: <Icon name="instagram" size={18} />, label: CONTACTS.instagram },
-              { icon: <Icon name="github" size={18} />, label: CONTACTS.github },
-              { icon: <Icon name="mail" size={18} />, label: CONTACTS.email },
-            ]}
+            name={name}
+            role={role}
+            photo={about.photo}
+            className="max-w-full"
+            contacts={contactLinks(contacts).map((link) => ({
+              icon: <Icon name={link.icon} size={18} />,
+              label: (
+                <a
+                  href={link.href}
+                  {...externalProps(link.external)}
+                  className="min-w-0 wrap-anywhere text-fg-on-light no-underline ds-hover:underline"
+                >
+                  {link.label}
+                </a>
+              ),
+            }))}
           />
         </div>
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <h2 className="mr-display-grad m-0 text-(length:--fs-about-title) font-semibold leading-tight tracking-(--ls-about-title)">
-            Opa!
+            {about.title}
           </h2>
-          <p className={paragraph}>
-            Prazer, meu nome é Matheus Rondon. Sou desenvolvedor web e crio sites sob medida para marcas que querem ser
-            levadas a sério.
-          </p>
-          <p className={paragraph}>
-            Trabalho do layout ao deploy: design de interface, front-end e performance, áreas que me permitem unir
-            estratégia, estética e código limpo em cada projeto.
-          </p>
-          <p className={paragraph}>
-            Além disso, construo e-commerces e landing pages de conversão, e venho me aprofundando cada vez mais em
-            motion e interações,{' '}
-            <b className="font-semibold text-cream-100">o detalhe que separa um site bom de um site memorável.</b>
-          </p>
+          {about.paragraphs.map((text, index) => (
+            <p key={index} className={paragraph}>
+              {text}
+              {index === last && about.highlight ? (
+                <>
+                  {' '}
+                  <b className="font-semibold text-cream-100">{about.highlight}</b>
+                </>
+              ) : null}
+            </p>
+          ))}
         </div>
       </section>
       <div

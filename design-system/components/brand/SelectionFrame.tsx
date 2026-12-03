@@ -16,7 +16,8 @@ export interface SelectionFrameProps {
 
 /**
  * Abertura de seção no estilo "objeto selecionado numa ferramenta de design".
- * Reserve ≥120px de margem à esquerda para a pílula (token `--frame-reserve`; a pílula começa a 110px).
+ * Reserve margem à esquerda para a pílula: token `--frame-reserve` (120px no desktop, 80px no
+ * celular); a pílula começa 10px dentro dessa reserva (`--frame-label-offset`).
  */
 export function SelectionFrame({
   label,

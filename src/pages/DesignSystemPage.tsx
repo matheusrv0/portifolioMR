@@ -56,7 +56,7 @@ export function DesignSystemPage() {
         <SurfacesSection />
         <ShowcaseSection id="template" title="Template: portfólio" description="Composição completa (Home → Sobre → Stack → Projetos → Case → Contato), com a navegação estática.">
           <div className="overflow-hidden rounded-lg inset-ring inset-ring-border-subtle">
-            <PortfolioTemplate navPosition="static" />
+            <PortfolioTemplate navPosition="static" embedded />
           </div>
         </ShowcaseSection>
       </main>

@@ -1,20 +1,17 @@
-import { Button, DisplayHeading, GlowBackground, Icon, Sticker } from '@ds'
+import { PortfolioTemplate } from '@ds'
+import { SITE } from '../content/site'
 
-/**
- * Página inicial provisória. O site real ainda depende de SPEC aprovada (SDD); até lá esta página
- * só confirma que a base está de pé e aponta para a biblioteca.
- */
+/** O portfólio: o template do design system com o conteúdo de `src/content/site.ts`. */
 export function HomePage() {
   return (
-    <GlowBackground preset="dusk" className="min-h-screen">
-      <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-gutter">
-        <DisplayHeading kicker="Em construção" sticker={<Sticker rotate={-6}>2026</Sticker>}>
-          Portfólio
-        </DisplayHeading>
-        <Button variant="accent" href="/design-system" iconRight={<Icon name="arrow-up-right" />}>
-          Ver design system
-        </Button>
-      </main>
-    </GlowBackground>
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only z-100 rounded-pill bg-pill py-3 px-5 font-sans text-label text-fg-on-pill no-underline focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        Pular para o conteúdo
+      </a>
+      <PortfolioTemplate content={SITE} />
+    </>
   )
 }

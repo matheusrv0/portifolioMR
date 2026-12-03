@@ -382,8 +382,9 @@ Nenhum trabalho, foto ou nome do autor original é reutilizado.
 - Display peso 600, tracking bem fechado (−0.035em), entrelinha .95. Corpo 400, 20px/1.5, cinza claro
   sobre escuro. Negrito 600–700 para ênfase.
 - Tamanhos fluidos: o front matter guarda o **máximo**; o `clamp()` completo está em
-  `design-system/tokens/typography.css` (ex.: hero `clamp(72px, 11vw, 200px)`, display
-  `clamp(56px, 7vw, 128px)`, kicker `clamp(20px, 2.4vw, 44px)`).
+  `design-system/tokens/typography.css` (ex.: hero `clamp(56px, 11vw, 200px)`, display
+  `clamp(56px, 7vw, 128px)`, kicker `clamp(20px, 2.4vw, 44px)`). Os mínimos cabem numa tela de
+  360px: "Obrigado!" em hero e "Projetos" no quadro de seleção (`clamp(28px, 5.5vw, 92px)`).
 - Carregamento: Google Fonts. No app, `<link>` com `preconnect` no `index.html`; nos HTMLs de referência,
   `design-system/tokens/fonts.css`. As duas URLs devem ser a mesma.
 

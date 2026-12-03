@@ -13,7 +13,7 @@ export function ProjectsDivider({ label = 'Sites', light = true }: ProjectsDivid
     <GlowBackground light={light} preset="corner" grain={!light}>
       <section
         id="projetos"
-        className="flex justify-center py-(--tpl-divider-pad-y) pr-gutter pl-[calc(var(--page-gutter)+var(--frame-reserve))]"
+        className="flex justify-center overflow-hidden py-(--tpl-divider-pad-y) pr-gutter pl-[calc(var(--page-gutter)+var(--frame-reserve))]"
       >
         <SelectionFrame
           title="Projetos"

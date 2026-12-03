@@ -11,7 +11,9 @@ Portfólio pessoal. Ainda em construção.
 
 ## Status
 
-O projeto ainda não tem código. Este README é o primeiro commit do repositório.
+A base do site está pronta: a página inicial já é o portfólio, montado com o design system. Faltam os
+projetos e os contatos. Todo o conteúdo fica em [`src/content/site.ts`](src/content/site.ts); trechos
+marcados com `REVISAR` são provisórios.
 
 ## Design system
 

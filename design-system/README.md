@@ -73,7 +73,7 @@ variantes `ds-hover:`, `ds-active:` e `ds-focus:`, que também reagem a `data-pr
 |---|---|---|---|
 | `DisplayHeading` | Título do hero ou do fechamento ("Portfólio", "Obrigado!") em gradiente creme. **Um por tela.** | `hero` · `display` · `h1`; `center` · `left`; `kicker`, `sticker`; `as` h1/h2/p | — |
 | `GlowBackground` | Fundo de seção em largura total: tinta + brilhos + grão. Atrás do hero, sobre e fechamento. Define o escopo de tema dos filhos. | `dusk` (hero) · `corner` (conteúdo) · `side` (fechamento) · `light` (areia); `grain` | — |
-| `SelectionFrame` | Abertura de seção ("Projetos" + pílula de categoria) no estilo objeto selecionado numa ferramenta de design. Reserve `--frame-reserve` (≥120px) à esquerda para a pílula. | `tone` dark (páginas tinta) · light (páginas areia); `labelVariant` cobalt · sand | sem `label` → sem pílula e sem cursor |
+| `SelectionFrame` | Abertura de seção ("Projetos" + pílula de categoria) no estilo objeto selecionado numa ferramenta de design. Reserve `--frame-reserve` à esquerda para a pílula (120px no desktop, 80px no celular). | `tone` dark (páginas tinta) · light (páginas areia); `labelVariant` cobalt · sand | sem `label` → sem pílula e sem cursor |
 | `Sticker` | Chip de vidro inclinado sobre um título grande (ano, tagline). **Máximo um por tela.** | `rotate` (graus, padrão −6); `cursor` | — |
 
 ```tsx
@@ -110,9 +110,22 @@ aliases semânticos (bloco `.light` em `tokens/colors.css`, grupo `colors.light`
 
 `templates/portfolio/`: `PortfolioTemplate` (Home → Sobre → Stack → Projetos → Case → Contato) e as
 seções avulsas `SiteNav`, `Hero`, `About`, `StackSection`, `ProjectsDivider`, `ProjectsGrid`, `CaseView`
-(com estado de erro "Projeto não encontrado") e `Closing`. Os projetos e contatos de `data.ts` são
-**exemplos do dump**: troque-os pelos reais antes de publicar. As paletas de cliente em `data.ts` são a
-única exceção documentada à regra do hex (são conteúdo, não estilo).
+(com estado de erro "Projeto não encontrado") e `Closing`.
+
+**Conteúdo por prop.** Todas as seções recebem `content` do tipo `PortfolioContent` (`data.ts`). Sem
+`content`, usam o `EXAMPLE_CONTENT` (projetos e contatos fictícios do dump), e é assim que o showcase as
+mostra. O site real passa o próprio conteúdo: `src/content/site.ts`. Regras:
+
+- Lista vazia ou contato vazio = o bloco some (sem projetos, a seção mostra `projectsEmpty`; o filtro só
+  aparece a partir de 2 projetos; a pilha de cards da Stack só aparece com projetos). Com experiência,
+  stack, especialidades e formação todas vazias, a seção Stack e o item "Stack" do menu somem.
+- No case, imagens, paleta, métricas, link e crédito são opcionais; imagem sem `src` vira placeholder.
+- Contatos viram links por `contactLinks()` (`contacts.ts`): e-mail é o CTA `accent`, WhatsApp em pílula,
+  redes em `ghost`, abrindo em nova aba.
+- `PortfolioTemplate embedded` troca `<main>`/`<footer>` por `<div>`, para embutir em outra página.
+
+As paletas de cliente em `data.ts` são a única exceção documentada à regra do hex (são conteúdo, não
+estilo).
 
 ## Como criar um componente
 

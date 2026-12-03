@@ -30,15 +30,28 @@ export type { ResolvedTheme, Theme } from './theme/context'
 
 // Templates (página completa + seções avulsas para compor outras páginas)
 export { PortfolioTemplate, type PortfolioTemplateProps } from './templates/portfolio/PortfolioTemplate'
-export { About } from './templates/portfolio/About'
+export { About, type AboutProps } from './templates/portfolio/About'
 export { CaseView, type CaseViewProps } from './templates/portfolio/CaseView'
-export { Closing } from './templates/portfolio/Closing'
-export { Hero } from './templates/portfolio/Hero'
+export { Closing, type ClosingProps } from './templates/portfolio/Closing'
+export { Hero, type HeroProps } from './templates/portfolio/Hero'
 export { ProjectsDivider, type ProjectsDividerProps } from './templates/portfolio/ProjectsDivider'
 export { ProjectsGrid, type ProjectsGridProps } from './templates/portfolio/ProjectsGrid'
 export { SiteNav, type SiteNavProps } from './templates/portfolio/SiteNav'
-export { StackSection } from './templates/portfolio/StackSection'
-export { CONTACTS, NAV_LINKS, PROJECTS, type PortfolioProject, type SectionId } from './templates/portfolio/data'
+export { StackSection, type StackSectionProps } from './templates/portfolio/StackSection'
+export { contactLinks, type ContactLink } from './templates/portfolio/contacts'
+export {
+  CONTACTS,
+  EXAMPLE_CONTENT,
+  NAV_LINKS,
+  PROJECTS,
+  type PortfolioContacts,
+  type PortfolioContent,
+  type PortfolioImage,
+  type PortfolioListItem,
+  type PortfolioMetric,
+  type PortfolioProject,
+  type SectionId,
+} from './templates/portfolio/data'
 
 // Utilitários
 export { cn, type PreviewState } from './lib/utils'

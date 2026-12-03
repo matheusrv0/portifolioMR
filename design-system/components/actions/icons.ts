@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 
 /*
- * GitHub e Instagram saíram do lucide-react 1.x (ícones de marca removidos).
+ * GitHub, Instagram e LinkedIn saíram do lucide-react 1.x (ícones de marca removidos).
  * Desenhos copiados de lucide-static@0.460.0 — a mesma versão que o dump usava via CDN (licença ISC).
  */
 const Github = createLucideIcon('github', [
@@ -34,6 +34,12 @@ const Instagram = createLucideIcon('instagram', [
   ['line', { x1: '17.5', x2: '17.51', y1: '6.5', y2: '6.5', key: 'ig-3' }],
 ])
 
+const Linkedin = createLucideIcon('linkedin', [
+  ['path', { d: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z', key: 'in-1' }],
+  ['rect', { width: '4', height: '12', x: '2', y: '9', key: 'in-2' }],
+  ['circle', { cx: '4', cy: '4', r: '2', key: 'in-3' }],
+])
+
 /**
  * Registro de ícones do sistema. Para adicionar um ícone: importe do `lucide-react`
  * e acrescente aqui com o nome kebab-case do Lucide. Só nomes registrados são aceitos pelo <Icon>.
@@ -44,6 +50,7 @@ export const ICONS = {
   github: Github,
   heart: Heart,
   instagram: Instagram,
+  linkedin: Linkedin,
   'loader-circle': LoaderCircle,
   mail: Mail,
   'message-circle': MessageCircle,
