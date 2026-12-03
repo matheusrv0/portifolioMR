@@ -1,6 +1,7 @@
 # SPEC — Vitrine de projetos
 
-Status: **rascunho, aguardando aprovação** · Depende de: [`../portfolio-base/SPEC.md`](../portfolio-base/SPEC.md)
+Status: **substituída** em 2026-12-03 pela [`portfolio-site`](../portfolio-site/SPEC.md) (nunca foi aprovada nem
+implementada; fica só como histórico) · Depende de: [`../portfolio-base/SPEC.md`](../portfolio-base/SPEC.md)
 
 ## Objetivo
 

@@ -1,6 +1,6 @@
 # PLAN — Vitrine de projetos
 
-Status: **rascunho, aguardando aprovação** · SPEC: [`SPEC.md`](SPEC.md)
+Status: **substituído** em 2026-12-03 pelo [`portfolio-site`](../portfolio-site/PLAN.md) (não executado) · SPEC: [`SPEC.md`](SPEC.md)
 
 ## Tarefas (na ordem)
 

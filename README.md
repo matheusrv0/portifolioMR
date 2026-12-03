@@ -11,9 +11,10 @@ Portfólio pessoal. Ainda em construção.
 
 ## Status
 
-A base do site está pronta: a página inicial já é o portfólio, montado com o design system. Faltam os
-projetos e os contatos. Todo o conteúdo fica em [`src/content/site.ts`](src/content/site.ts); trechos
-marcados com `REVISAR` são provisórios.
+A página inicial é o site do protótipo aprovado (SPEC [`portfolio-site`](specs/portfolio-site/SPEC.md)):
+Início, Sobre, Sites, Sistemas e aplicativos e Contato. Faltam a foto, os vídeos dos sistemas, alguns
+contatos e o texto do Komune. Todo o conteúdo fica em [`src/content/site.ts`](src/content/site.ts);
+trechos marcados com `REVISAR` esperam esses dados.
 
 ## Design system
 

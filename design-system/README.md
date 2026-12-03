@@ -27,7 +27,8 @@ design-system/
 │   ├── colors.css         paleta, gradientes, brilhos, translúcidos, aliases semânticos (escuro + .light)
 │   ├── typography.css     famílias, tamanhos (clamp), pesos, entrelinhas, tracking
 │   ├── spacing.css        escala 0–10, calha, largura máxima, raios, sombras, blur, easing, durações
-│   ├── components.css     medidas por componente (--button-*, --tag-*…) e do template (--tpl-*)
+│   ├── components.css     medidas por componente (--button-*, --tag-*…), dos templates (--tpl-*, --site-*)
+│   │                      e das telas de demonstração (--mock-*, --panel-*)
 │   ├── base.css           .mr-grain, .mr-display-grad, links, prefers-reduced-motion
 │   ├── fonts.css          @import do Google Fonts — só para os HTMLs de referência
 │   └── tokens.test.ts     paridade DESIGN.md ↔ CSS
@@ -38,7 +39,8 @@ design-system/
 │   ├── brand/             DisplayHeading, GlowBackground, SelectionFrame, Sticker (+ Cursor interno)
 │   └── surfaces/          Card, FolderTab, InfoList, ProfileCard, ProjectCard
 ├── theme/                 ThemeProvider, ThemeToggle, useTheme (tema escuro padrão, claro opcional)
-├── templates/portfolio/   página completa (PortfolioTemplate) e suas seções
+├── templates/site/        o site publicado em / (SiteTemplate), suas seções e o motor de movimento
+├── templates/portfolio/   template antigo (PortfolioTemplate); segue só no showcase /design-system
 ├── lint/ds-adherence.js   regra ds/restricted-syntax do oxlint (seletores ficam no .oxlintrc.json)
 └── reference/             HTMLs originais do dump, congelados (ver "Referências HTML")
 ```
@@ -57,7 +59,7 @@ variantes `ds-hover:`, `ds-active:` e `ds-focus:`, que também reagem a `data-pr
 |---|---|---|---|
 | `Button` | Pílula de ação. `pill` (areia) para links de projeto e ações secundárias; `accent` (cobalto) para **o** CTA principal da tela. | `pill` · `accent` · `dark` · `ghost`; `sm` · `md` · `lg`; `icon`, `iconRight`; `href` vira `<a>` | hover (sobe 2px, brilho, sombra), active (escala .97), focus (contorno cobalto), disabled, loading (spinner + `aria-busy`), selected (`aria-pressed`, pinta como accent) |
 | `Tag` | Rótulo estático para categoria (Front-end, Landing Page), stack e metadados. Não é clicável. | `cobalt` · `sand` · `glass` · `outline` · `code` (mono); `sm` · `md` · `lg` | estático |
-| `Icon` | Ícone de linha do Lucide em `currentColor`: linhas de contato, setas, navegação. Decorativo (`aria-hidden`). | 12 nomes registrados em `icons.ts`; `size`, `color` | nome não registrado → espaço vazio do mesmo tamanho |
+| `Icon` | Ícone de linha do Lucide em `currentColor`: linhas de contato, setas, navegação. Decorativo (`aria-hidden`). | 18 nomes registrados em `icons.ts`; `size`, `color` | nome não registrado → espaço vazio do mesmo tamanho |
 
 ```tsx
 <Button variant="accent" iconRight={<Icon name="arrow-up-right" />}>Iniciar projeto</Button>
@@ -106,7 +108,33 @@ variantes `ds-hover:`, `ds-active:` e `ds-focus:`, que também reagem a `data-pr
 `localStorage` (`mr-theme`). `ThemeToggle` é um `Button` que alterna os dois. O tema claro troca só os
 aliases semânticos (bloco `.light` em `tokens/colors.css`, grupo `colors.light` no DESIGN.md).
 
-### Template do portfólio
+### Template do site
+
+`templates/site/`: `SiteTemplate`, o site publicado em `/` (SPEC
+[`portfolio-site`](../specs/portfolio-site/SPEC.md)). Uma página com seções de tela inteira ligadas à
+rolagem: Início → Sobre → Sites → Sistemas e aplicativos → Contato, e a página do projeto (`CaseDialog`)
+subindo por cima como diálogo.
+
+**Conteúdo por prop.** Recebe `content` do tipo `SiteContent` (`content.ts`); o site real passa
+`src/content/site.ts`. Regras:
+
+- `projects` ou `systems` vazios = a seção e o item do menu somem, e a numeração ("03 — …") se ajusta.
+- Projeto sem `url` = sem "Ver site no ar". Sem `desktop`/`mobile` = moldura vazia / sem celular.
+- Sistema sem `video` (ou com vídeo que falha) = tela de demonstração animada (`PhoneMock`,
+  `BrowserMock`) e a legenda "Vídeo · em gravação". Com vídeo, ele avança e volta com a rolagem.
+- Sem `photo` = silhueta na pílula. Contato vazio = linha escondida (`contactRows()`, que usa o
+  `contactLinks()` do template antigo).
+
+**Movimento.** Um laço único de `requestAnimationFrame` (`motion/frame.ts`) entrega a cada quadro a
+posição do mouse (suavizada) e a preferência de movimento; cada seção assina com `useFrame` e escreve os
+`transform` direto no DOM (sem re-render). As contas são funções puras e testadas em `motion/math.ts`.
+Com `prefers-reduced-motion`, nada anda sozinho nem segue o mouse, mas a rolagem ainda avança as seções.
+
+**Estilo.** `site.css` (importado pelo `SiteTemplate`) usa só `var(--token)`: tokens `site-*` em
+`colors.css`/`typography.css`, medidas `--site-*` e cores das telas de demonstração `--mock-*` em
+`components.css`. Os aliases `--site-*` de cor trocam com `.light`, como o resto do tema.
+
+### Template antigo (portfólio)
 
 `templates/portfolio/`: `PortfolioTemplate` (Home → Sobre → Stack → Projetos → Case → Contato) e as
 seções avulsas `SiteNav`, `Hero`, `About`, `StackSection`, `ProjectsDivider`, `ProjectsGrid`, `CaseView`
@@ -114,7 +142,7 @@ seções avulsas `SiteNav`, `Hero`, `About`, `StackSection`, `ProjectsDivider`, 
 
 **Conteúdo por prop.** Todas as seções recebem `content` do tipo `PortfolioContent` (`data.ts`). Sem
 `content`, usam o `EXAMPLE_CONTENT` (projetos e contatos fictícios do dump), e é assim que o showcase as
-mostra. O site real passa o próprio conteúdo: `src/content/site.ts`. Regras:
+mostra (é o que aparece em `/design-system`). Regras:
 
 - Lista vazia ou contato vazio = o bloco some (sem projetos, a seção mostra `projectsEmpty`; o filtro só
   aparece a partir de 2 projetos; a pilha de cards da Stack só aparece com projetos). Com experiência,

@@ -25,3 +25,6 @@ dist-ssr
 
 # Saída gerada pelo graphify (mapa do projeto)
 graphify-out/
+
+# Saída do MCP do Playwright (capturas e logs locais)
+.playwright-mcp/

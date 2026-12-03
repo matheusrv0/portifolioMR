@@ -3,6 +3,9 @@
 Status: **aprovado em 2026-12-02** · CA-14 e CA-15 acrescentados a pedido do dono (sem stack nem
 especialidades; só quem ele é e a formação).
 
+> **Nota (2026-12-03):** a [`portfolio-site`](../portfolio-site/SPEC.md) substitui a CA-01, a CA-03, a
+> CA-04/05, a CA-08 e a CA-14. As demais continuam valendo (ver "Relação com as specs anteriores" lá).
+
 ## Objetivo
 
 Trocar a página provisória ("Em construção") pelo portfólio de verdade, montado com o design system.
