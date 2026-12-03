@@ -1,60 +1,121 @@
-import type { PortfolioContent } from '@ds'
+import type { SiteContent } from '@ds'
 
 /*
- * TODO o conteúdo do site fica aqui. Para mudar um texto, um contato ou adicionar um projeto,
- * edite só este arquivo: a página se ajusta sozinha.
+ * TODO o conteúdo do site fica aqui. Para mudar um texto, um contato, a foto, um vídeo ou adicionar
+ * um projeto, edite só este arquivo: a página se ajusta sozinha.
  *
- * - Lista vazia ([]) ou contato vazio = o bloco some da página.
- * - Linhas com "REVISAR" são textos provisórios: confirme ou troque pelos seus.
+ * - Lista vazia ([]) = a seção some da página (e o item do menu também).
+ * - Campo vazio ('') = o bloco some (contato, texto do sistema, botão "Ver site no ar").
+ * - Linhas com "REVISAR" estão esperando um dado seu: confirme ou preencha.
+ * - Tom: o site afirma, não conversa com quem lê (nada de "bem-vindo", "você", "aqui você encontra").
  *
- * Para adicionar um projeto, copie o modelo abaixo para dentro de `projects: [ ... ]`:
+ * Imagens e vídeos: coloque os arquivos em `public/` e use o caminho começando com "/".
+ *   - Prints dos sites: `public/projetos/<nome>-desktop.jpg` (1440 × 900) e `-mobile.jpg` (390 × 844).
+ *   - Vídeos dos sistemas: `public/videos/<nome>.mp4`. Grave a tela e exporte com quadro-chave
+ *     frequente (ex.: a cada 10 quadros), senão o vídeo engasga ao acompanhar a rolagem.
+ *   - Foto: `public/foto.jpg`, em pé (proporção ~129 × 218).
  *
- *   {
- *     id: 'meu-projeto',              // sem espaços nem acentos; precisa ser único
- *     name: 'Meu Projeto',
- *     type: 'Site institucional',     // ou Landing page, E-commerce, App...
- *     stack: ['React', 'TypeScript'],
- *     year: '2026',
- *     text: 'O que é o projeto e o que você fez nele.',
- *     bold: 'Uma frase de resultado, em destaque.',            // opcional
- *     link: 'https://meuprojeto.com',                          // opcional
- *     images: [{ src: '/projetos/meu-projeto.jpg', alt: 'Home do Meu Projeto' }], // opcional
- *   },
- *
- * Imagens: coloque os arquivos em `public/projetos/` e use o caminho começando com /projetos/.
+ * Para adicionar um site, copie um item de `projects` e troque os campos.
  */
-export const SITE: PortfolioContent = {
+export const SITE: SiteContent = {
   name: 'Matheus Rondon',
-  role: 'Desenvolvedor', // REVISAR: aparece no crachá e no botão do menu
-  // Tom: o site afirma, não conversa com quem lê (nada de "bem-vindo", "aqui você encontra"...).
-  hero: { kicker: '', title: 'Portfólio', sticker: '2026' },
+  tagline: 'Sites, sistemas e aplicativos.',
+  photo: '', // REVISAR: ex.: '/foto.jpg'. Vazio = silhueta.
+
   about: {
     title: 'Opa!',
-    // Só quem você é e a sua formação. REVISAR: confira se o texto te representa.
-    paragraphs: [
-      'Matheus Rondon. Formado em Tecnologia da Informação.',
-      'Desenvolvimento de sites, sistemas e aplicativos, com inteligência artificial integrada ao processo de trabalho.',
+    // Trechos entre *asteriscos* ficam na cor de acento.
+    text: 'Matheus Rondon. Formado em *Tecnologia da Informação.* Desenvolvimento de sites, sistemas e aplicativos, com *inteligência artificial* integrada ao processo de trabalho.',
+    facts: [
+      { label: 'Formação', value: 'Tecnologia da Informação' },
+      { label: 'Atuação', value: 'Sites, sistemas e aplicativos' },
+      { label: 'Processo', value: 'Inteligência artificial integrada' },
     ],
+    marquee: 'Sites — Sistemas — Aplicativos —',
   },
+
+  projects: [
+    {
+      name: 'MCR Receptivo',
+      type: 'Site e catálogo de passeios',
+      year: '2026',
+      text: 'Passeios e traslados em Natal/RN. Catálogo com busca por lugar e data, carrinho de compra e painel administrativo.',
+      url: 'https://mcrreceptivo.com.br',
+      desktop: '/projetos/mcr-receptivo-desktop.jpg',
+      mobile: '/projetos/mcr-receptivo-mobile.jpg',
+    },
+    {
+      name: 'MetaNutri',
+      type: 'Software para nutricionistas',
+      year: '2026',
+      text: 'Calcula a adequação de 20 vitaminas e minerais do plano alimentar e sugere os alimentos, em gramas, para completar o que falta. O paciente acompanha pelo celular.',
+      url: 'https://metanutri.com.br',
+      desktop: '/projetos/metanutri-desktop.jpg',
+      mobile: '/projetos/metanutri-mobile.jpg',
+    },
+    {
+      name: 'Sports Hub',
+      type: 'Loja online',
+      year: '2026',
+      text: 'Loja de camisas de time, seleções e tênis, com pronta entrega em Natal e Parnamirim e envio para todo o Brasil.',
+      url: 'https://sports-hub.fly.dev',
+      desktop: '/projetos/sports-hub-desktop.jpg',
+      mobile: '/projetos/sports-hub-mobile.jpg',
+    },
+    {
+      name: 'ROC Natal',
+      type: 'Site institucional',
+      year: '2026',
+      text: 'Site da ROC Radiologia Odontológica: radiografias digitais, tomografia, escaneamento e planejamento 3D. A requisição de exame feita no site chega direto ao portal interno.',
+      url: '', // REVISAR: link quando a nova versão estiver no ar
+      host: 'rocnatal.com.br · nova versão',
+      desktop: '/projetos/roc-natal-desktop.jpg',
+      mobile: '/projetos/roc-natal-mobile.jpg',
+    },
+    {
+      name: 'Designer Brasil Eventos',
+      type: 'Site institucional',
+      year: '2026',
+      status: 'Em desenvolvimento',
+      text: 'Novo site da Designer Brasil Eventos, empresa de decoração e organização de eventos em Natal desde 1988.',
+      url: '',
+      host: 'nova versão · em desenvolvimento',
+      desktop: '/projetos/designer-brasil-desktop.jpg',
+      mobile: '/projetos/designer-brasil-mobile.jpg',
+    },
+  ],
+
+  systems: [
+    {
+      device: 'phone',
+      name: 'Komune',
+      label: 'Aplicativo',
+      text: '', // REVISAR: descrição do Komune (vazio = parágrafo escondido)
+      video: '', // REVISAR: ex.: '/videos/komune.mp4'. Vazio = demonstração animada.
+      panel: 'cobalt',
+    },
+    {
+      device: 'browser',
+      name: 'ROC Natal',
+      label: 'Sistema interno · 2026',
+      text: 'Portal interno da ROC Radiologia Odontológica. As requisições de exame feitas no site chegam direto a ele.',
+      video: '', // REVISAR: ex.: '/videos/portal-roc.mp4'. Vazio = demonstração animada.
+      ghost: 'Portal ROC',
+      demoTitle: 'Requisições de exame',
+      panel: 'green',
+    },
+  ],
+
   contacts: {
+    email: '', // REVISAR: ex.: 'nome@email.com'
+    whatsapp: '', // REVISAR: só números, com 55 e DDD. Ex.: '5584912345678'
+    linkedin: '', // REVISAR: o que vem depois de linkedin.com/in/
     github: 'matheusrv0',
-    email: '', // ex.: 'voce@email.com'
-    whatsapp: '', // só números, com 55 e DDD. Ex.: '5511912345678'
-    linkedin: '', // o que vem depois de linkedin.com/in/
-    instagram: '', // sem @
+    instagram: '', // sem @ (vazio = linha escondida)
   },
-  // Seção "Stack": de propósito vazia (o site não lista linguagens nem especialidades). Com as quatro
-  // listas vazias, a seção e o item "Stack" do menu somem; a formação está no texto do "Sobre".
-  experience: [],
-  stack: [],
-  specialties: [],
-  education: [],
-  projects: [],
-  projectsLabel: 'Selecionados',
-  projectsEmpty: 'Em breve.',
-  closing: {
+  contact: {
     title: 'Contato',
     text: 'Disponível para novos projetos e oportunidades.',
-    cta: 'E-mail',
   },
+  footer: { copyright: '© 2026 Matheus Rondon' },
 }

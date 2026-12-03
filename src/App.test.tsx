@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -13,23 +13,36 @@ afterEach(() => {
   window.history.pushState({}, '', '/')
 })
 
-describe('Home — portfólio (SPEC portfolio-base)', () => {
-  it('CA-01: / mostra o portfólio, com as seções na ordem, e não mais "Em construção"', () => {
+describe('Home — o site (SPEC portfolio-site + o que segue valendo da portfolio-base)', () => {
+  it('S-01: / mostra Início, Sobre, Sites, Sistemas e aplicativos e Contato, nessa ordem', () => {
     const { container } = render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: SITE.hero.title })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Matheus Rondon' })).toBeInTheDocument()
     expect(screen.queryByText('Em construção')).toBeNull()
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
-    expect(ids).toEqual(['home', 'sobre', 'projetos', 'contato'])
+    expect(ids).toEqual(['home', 'sobre', 'projetos', 'sistemas', 'contato'])
   })
 
-  it('CA-14: sem stack, especialidades, experiência e formação, a seção Stack e o item do menu somem', () => {
+  it('S-21: os projetos e os sistemas da página são os do arquivo de conteúdo', () => {
     render(<App />)
-    expect(document.getElementById('stack')).toBeNull()
-    const nav = screen.getByRole('navigation', { name: 'Seções' })
-    expect(within(nav).getAllByRole('button').map((button) => button.textContent)).toEqual(['Sobre', 'Projetos', 'Contato'])
+    const sites = document.getElementById('projetos') as HTMLElement
+    expect(within(sites).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(
+      SITE.projects.map((project) => project.name),
+    )
+    const systems = document.getElementById('sistemas') as HTMLElement
+    expect(within(systems).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(
+      SITE.systems.map((system) => system.name),
+    )
   })
 
-  it('CA-16: nenhum texto conversa com quem lê', () => {
+  it('S-21: todo print citado no conteúdo existe em public/', () => {
+    const images = SITE.projects.flatMap((project) => [project.desktop, project.mobile]).filter(Boolean) as string[]
+    expect(images.length).toBeGreaterThan(0)
+    for (const image of images) {
+      expect(existsSync(path.resolve(process.cwd(), 'public', `.${image}`)), image).toBe(true)
+    }
+  })
+
+  it('CA-16 / S-22: nenhum texto conversa com quem lê', () => {
     const { container } = render(<App />)
     const text = (container.textContent ?? '').toLowerCase()
     for (const phrase of ['bem-vindo', 'você', 'aqui você encontra', 'se acompanhou', 'obrigado', 'volte em breve', 'me chama']) {
@@ -37,7 +50,7 @@ describe('Home — portfólio (SPEC portfolio-base)', () => {
     }
   })
 
-  it('CA-15: o "Sobre" diz quem é e a formação, sem listar linguagens ou ferramentas', () => {
+  it('CA-15 / S-22: o "Sobre" diz quem é e a formação, sem listar linguagens ou ferramentas', () => {
     const { container } = render(<App />)
     const about = document.getElementById('sobre')
     expect(about).toHaveTextContent('Matheus Rondon')
@@ -56,14 +69,23 @@ describe('Home — portfólio (SPEC portfolio-base)', () => {
     }
   })
 
-  it('CA-06/07: só os contatos preenchidos viram links', () => {
+  it('CA-06/07 / S-13: só os contatos preenchidos viram linhas no Contato', () => {
     render(<App />)
     const filled = Object.values(SITE.contacts).filter((value) => value && value.trim()).length
-    const footer = screen.getByRole('contentinfo')
-    expect(within(footer).queryAllByRole('link')).toHaveLength(filled)
+    const contact = document.getElementById('contato') as HTMLElement
+    expect(within(contact).queryAllByRole('link')).toHaveLength(filled)
+    expect(within(contact).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/matheusrv0')
   })
 
-  it('CA-12: "Pular para o conteúdo" aponta para o <main>', () => {
+  it('S-12: o rodapé tem o copyright, a frase e "Voltar ao topo"', () => {
+    render(<App />)
+    const footer = screen.getByRole('contentinfo')
+    expect(footer).toHaveTextContent('© 2026 Matheus Rondon')
+    expect(footer).toHaveTextContent('Sites, sistemas e aplicativos.')
+    expect(within(footer).getByRole('link', { name: 'Voltar ao topo' })).toHaveAttribute('href', '#home')
+  })
+
+  it('CA-12 / S-20: "Pular para o conteúdo" aponta para o <main>', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: 'Pular para o conteúdo' })).toHaveAttribute('href', '#conteudo')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'conteudo')
@@ -81,7 +103,7 @@ describe('Home — portfólio (SPEC portfolio-base)', () => {
 })
 
 describe('App — rotas', () => {
-  it.each(['/design-system', '/design-system/'])('%s mostra o showcase completo', (path) => {
+  it.each(['/design-system', '/design-system/'])('S-23: %s mostra o showcase completo', (path) => {
     window.history.pushState({}, '', path)
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: 'Design system' })).toBeInTheDocument()
