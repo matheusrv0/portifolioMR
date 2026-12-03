@@ -28,7 +28,22 @@ export { ThemeToggle } from './theme/ThemeToggle'
 export { useTheme } from './theme/useTheme'
 export type { ResolvedTheme, Theme } from './theme/context'
 
-// Templates (página completa + seções avulsas para compor outras páginas)
+// Template do site (o portfólio publicado em /)
+export { SiteTemplate, type SiteTemplateProps } from './templates/site/SiteTemplate'
+export {
+  aboutWords,
+  contactRows,
+  formatPhone,
+  hostOf,
+  nameLines,
+  type AboutWord,
+  type ContactRow,
+  type SiteContent,
+  type SiteProject,
+  type SiteSystem,
+} from './templates/site/content'
+
+// Template antigo (página completa + seções avulsas; segue no showcase /design-system)
 export { PortfolioTemplate, type PortfolioTemplateProps } from './templates/portfolio/PortfolioTemplate'
 export { About, type AboutProps } from './templates/portfolio/About'
 export { CaseView, type CaseViewProps } from './templates/portfolio/CaseView'
