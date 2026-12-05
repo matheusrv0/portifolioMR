@@ -14,12 +14,13 @@ afterEach(() => {
 })
 
 describe('Home — o site (SPEC portfolio-site + o que segue valendo da portfolio-base)', () => {
-  it('S-01: / mostra Início, Sobre, Sites, Sistemas e aplicativos e Contato, nessa ordem', () => {
+  it('S-01: / mostra Início, Sobre, Sites, Aplicativo, Melhoria de sites e Contato, nessa ordem', () => {
     const { container } = render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Matheus Rondon' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Matheus R. — Portfólio' })).toBeInTheDocument()
     expect(screen.queryByText('Em construção')).toBeNull()
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
-    expect(ids).toEqual(['home', 'sobre', 'projetos', 'sistemas', 'contato'])
+    expect(ids).toEqual(['home', 'sobre', 'projetos', 'sistemas', 'melhoria', 'contato'])
+    expect(screen.getByRole('heading', { level: 2, name: 'Aplicativo' })).toBeInTheDocument()
   })
 
   it('S-21: os projetos e os sistemas da página são os do arquivo de conteúdo', () => {
@@ -34,9 +35,11 @@ describe('Home — o site (SPEC portfolio-site + o que segue valendo da portfoli
     )
   })
 
-  it('S-21: todo print citado no conteúdo existe em public/', () => {
-    const images = SITE.projects.flatMap((project) => [project.desktop, project.mobile]).filter(Boolean) as string[]
-    expect(images.length).toBeGreaterThan(0)
+  it('S-21: todo print, logo de cliente e vídeo citados no conteúdo existem em public/', () => {
+    const shots = SITE.projects.flatMap((project) => [project.desktop, project.mobile]).filter(Boolean) as string[]
+    const videos = SITE.systems.map((system) => system.video).filter(Boolean) as string[]
+    const images = [...shots, ...SITE.about.clients.map((client) => client.logo), ...videos]
+    expect(shots.length).toBeGreaterThan(0)
     for (const image of images) {
       expect(existsSync(path.resolve(process.cwd(), 'public', `.${image}`)), image).toBe(true)
     }
@@ -77,12 +80,12 @@ describe('Home — o site (SPEC portfolio-site + o que segue valendo da portfoli
     expect(within(contact).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', 'https://github.com/matheusrv0')
   })
 
-  it('S-12: o rodapé tem o copyright, a frase e "Voltar ao topo"', () => {
+  it('S-12: o rodapé tem só o copyright e "Voltar ao topo"', () => {
     render(<App />)
     const footer = screen.getByRole('contentinfo')
     expect(footer).toHaveTextContent('© 2026 Matheus Rondon')
-    expect(footer).toHaveTextContent('Sites, sistemas e aplicativos.')
     expect(within(footer).getByRole('link', { name: 'Voltar ao topo' })).toHaveAttribute('href', '#home')
+    expect(footer).not.toHaveTextContent('Sites, sistemas e aplicativos.')
   })
 
   it('CA-12 / S-20: "Pular para o conteúdo" aponta para o <main>', () => {

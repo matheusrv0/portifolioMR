@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Icon } from '../../components/actions/Icon'
 import { hostOf, type SiteProject } from './content'
 import { useFrame } from './motion/frame'
+import { SiteStats } from './SiteStats'
 
 export interface CaseDialogProps {
   projects: SiteProject[]
@@ -18,8 +19,9 @@ const pad = (value: number) => String(value).padStart(2, '0')
 const ENTER_DELAY = 80
 
 /**
- * Página do projeto (S-08, S-09, S-09b, S-20): sobe por cima do site, como diálogo. O foco entra no
- * botão "Projetos"; Esc ou "Projetos" fecham. Fechada, fica `inert` e escondida dos leitores de tela.
+ * Página do projeto (S-08, S-09, S-09b, S-20): sobe por cima do site, como diálogo, com os números do
+ * projeto em tamanho grande. O foco entra no botão "Projetos"; Esc ou "Projetos" fecham. Fechada, fica
+ * `inert` e escondida dos leitores de tela.
  */
 export function CaseDialog({ projects, index, open, onClose, onNext }: CaseDialogProps) {
   const project = projects[index] ?? projects[0]
@@ -124,6 +126,12 @@ export function CaseDialog({ projects, index, open, onClose, onNext }: CaseDialo
             </div>
           </div>
         </div>
+
+        {project.stats && project.stats.length > 0 ? (
+          <div className="site-case-stats">
+            <SiteStats stats={project.stats} size="lg" />
+          </div>
+        ) : null}
 
         <div className="site-case-media">
           <div ref={frames} className="site-case-frames">

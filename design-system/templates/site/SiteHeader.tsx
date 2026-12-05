@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { Icon } from '../../components/actions/Icon'
-import { useFrame } from './motion/frame'
+import { boxOf, useFrame } from './motion/frame'
 import { ThemeSwitch } from './ThemeSwitch'
 
 export interface SiteSection {
@@ -22,11 +22,11 @@ export function SiteHeader({ sections }: SiteHeaderProps) {
   const [active, setActive] = useState(sections[0]?.id ?? '')
 
   // A seção atual é a última cujo topo já passou da linha de 40% da janela.
-  useFrame(({ viewport }) => {
+  useFrame(({ viewport, scrollY }) => {
     let current = sections[0]?.id ?? ''
     for (const section of sections) {
       const element = document.getElementById(section.id)
-      if (element && element.getBoundingClientRect().top <= viewport * ACTIVE_LINE) current = section.id
+      if (element && boxOf(element).top - scrollY <= viewport * ACTIVE_LINE) current = section.id
     }
     if (current !== active) setActive(current)
   })

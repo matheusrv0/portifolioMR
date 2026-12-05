@@ -2,20 +2,22 @@ import { describe, expect, it } from 'vitest'
 import {
   activeRow,
   barScale,
+  chapterCover,
+  chapterEnter,
+  chapterPose,
   clamp,
+  clientReveal,
   clock,
-  deckCardPose,
-  deckInfoPose,
-  deckJumpProgress,
-  deckPosition,
+  currentChapter,
   easeToward,
-  factReveal,
-  frontIndex,
+  frameStep,
   infoReveal,
   litWords,
   marqueeShift,
   panelClip,
   panelOpen,
+  serviceReveal,
+  servicesProgress,
   smoothstep,
   stickyProgress,
   videoTime,
@@ -43,6 +45,19 @@ describe('básicos', () => {
     expect(easeToward(0.99999, 1, 0.1, false)).toBe(1)
     expect(easeToward(0, 1, 0.1, true)).toBe(1)
   })
+
+  it('easeToward conta tempo: dois meios passos andam o mesmo que um passo inteiro', () => {
+    const twoHalves = easeToward(easeToward(0, 1, 0.12, false, 0.5), 1, 0.12, false, 0.5)
+    expect(twoHalves).toBeCloseTo(easeToward(0, 1, 0.12, false, 1))
+    expect(easeToward(0, 1, 0.12, false, 0)).toBe(0)
+  })
+
+  it('frameStep diz quantos quadros de 60 Hz se passaram e limita saltos grandes', () => {
+    expect(frameStep(1000 / 60)).toBeCloseTo(1)
+    expect(frameStep(1000 / 144)).toBeCloseTo(60 / 144)
+    expect(frameStep(-5)).toBe(0)
+    expect(frameStep(5000)).toBe(4)
+  })
 })
 
 describe('progresso das seções', () => {
@@ -66,67 +81,47 @@ describe('progresso das seções', () => {
   })
 })
 
-describe('pilha de sites (S-05, S-06)', () => {
-  it('deckPosition começa no primeiro e termina no último projeto', () => {
-    expect(deckPosition(0, 5)).toBe(0)
-    expect(deckPosition(1, 5)).toBe(4)
+describe('Sites: capítulos (S-05, S-06)', () => {
+  it('a entrada vai de 0 (topo do capítulo no pé da janela) a 1 (topo no topo da janela)', () => {
+    expect(chapterEnter(900, 900)).toBe(0)
+    expect(chapterEnter(450, 900)).toBe(0.5)
+    expect(chapterEnter(0, 900)).toBe(1)
+    expect(chapterEnter(-300, 900)).toBe(1)
   })
 
-  it('deckPosition sem projetos ou com um só fica em 0', () => {
-    expect(deckPosition(0.7, 0)).toBe(0)
-    expect(deckPosition(0.7, 1)).toBe(0)
+  it('a cobertura segue o próximo capítulo; sem próximo (topo = altura da janela), fica em 0', () => {
+    expect(chapterCover(900, 900)).toBe(0)
+    expect(chapterCover(225, 900)).toBe(0.75)
   })
 
-  it.each([0, 1, 2, 3, 4])('o marcador %i leva a um ponto em que aquele projeto está parado na frente', (index) => {
-    const progress = deckJumpProgress(index, 5)
-    expect(progress).toBeGreaterThanOrEqual(0)
-    expect(progress).toBeLessThanOrEqual(1)
-    expect(deckPosition(progress, 5)).toBeCloseTo(index)
-    expect(frontIndex(deckPosition(progress, 5))).toBe(index)
+  it('o capítulo atual é o último que passou do meio da janela', () => {
+    expect(currentChapter([600, 1500], 900)).toBe(-1)
+    expect(currentChapter([-200, 400, 1300], 900)).toBe(1)
+    expect(currentChapter([-1800, -900, 0], 900)).toBe(2)
   })
 
-  it('deckPosition nunca anda para trás quando o progresso aumenta', () => {
-    let last = 0
-    for (let step = 0; step <= 100; step++) {
-      const position = deckPosition(step / 100, 5)
-      expect(position).toBeGreaterThanOrEqual(last)
-      last = position
-    }
+  it('fora da tela, a moldura está baixa e inclinada e o texto apagado; dentro, tudo assenta', () => {
+    const out = chapterPose(0, 0, 0, 0, 1)
+    expect(out.frame).toBe(`translate3d(${0}px, ${140}px, 0) rotateX(16deg) scale(0.9)`)
+    expect(out.copy).toBe(0)
+    expect(out.count).toBe(0)
+    const shown = chapterPose(1, 0, 0, 0, 1)
+    expect(shown.frame).toBe(`translate3d(${0}px, ${0}px, 0) rotateX(0deg) scale(1)`)
+    expect(shown.shot).toBe('scale(1)')
+    expect(shown.copy).toBe(1)
+    expect(shown.count).toBe(1)
+    expect(shown.dim).toBe(0)
   })
 
-  it('a tela da frente fica reta, opaca e clicável', () => {
-    const pose = deckCardPose(2, 2)
-    expect(pose).toMatchObject({ y: 0, z: 0, rotateX: 0, opacity: 1, shade: 0, interactive: true })
+  it('os capítulos alternam o lado de onde o nome e o celular chegam', () => {
+    expect(chapterPose(0, 0, 0, 0, 1).name).toBe('translate3d(-8vw, 0, 0)')
+    expect(chapterPose(0, 0, 0, 0, -1).name).toBe('translate3d(8vw, 0, 0)')
   })
 
-  it('as telas de trás sobem, recuam e escurecem; a 5ª da fila some', () => {
-    const behind = deckCardPose(3, 2)
-    expect(behind.y).toBe(-30)
-    expect(behind.z).toBe(-110)
-    expect(behind.shade).toBeCloseTo(0.13)
-    expect(behind.interactive).toBe(false)
-    expect(deckCardPose(7, 2).opacity).toBe(0)
-  })
-
-  it('a tela que passou tomba para trás até 90°', () => {
-    expect(deckCardPose(1, 1.5).rotateX).toBe(-45)
-    expect(deckCardPose(1, 2).rotateX).toBe(-90)
-    expect(deckCardPose(0, 2.5).opacity).toBeLessThan(1)
-  })
-
-  it('a tela da frente sobe um pouco com o mouse em cima', () => {
-    expect(deckCardPose(2, 2, true).y).toBe(-10)
-  })
-
-  it('a tela da frente cobre as de trás, e a que está tombando cobre a que ela revela', () => {
-    expect(deckCardPose(2, 2).zIndex).toBeGreaterThan(deckCardPose(3, 2).zIndex)
-    expect(deckCardPose(1, 1.5).zIndex).toBeGreaterThan(deckCardPose(2, 1.5).zIndex)
-  })
-
-  it('só o bloco de informações do projeto da frente aparece', () => {
-    expect(deckInfoPose(2, 2)).toMatchObject({ y: 0, opacity: 1, interactive: true })
-    expect(deckInfoPose(3, 2).opacity).toBe(0)
-    expect(deckInfoPose(3, 2).interactive).toBe(false)
+  it('coberto pelo próximo, o capítulo recua e escurece', () => {
+    const covered = chapterPose(1, 1, 0, 0, 1)
+    expect(covered.inner).toBe('scale(0.94)')
+    expect(covered.dim).toBe(0.6)
   })
 })
 
@@ -139,10 +134,10 @@ describe('Sobre (S-04)', () => {
     expect(wordOpacity(lit, 20)).toBeCloseTo(0.14)
   })
 
-  it('as três informações aparecem depois do texto, uma após a outra', () => {
-    expect(factReveal(0.5, 0)).toBe(0)
-    expect(factReveal(0.8, 0)).toBe(1)
-    expect(factReveal(0.7, 0)).toBeGreaterThan(factReveal(0.7, 2))
+  it('as logos dos clientes aparecem depois do texto, uma após a outra', () => {
+    expect(clientReveal(0.5, 0)).toBe(0)
+    expect(clientReveal(0.66, 0)).toBe(1)
+    expect(clientReveal(0.6, 0)).toBeGreaterThan(clientReveal(0.6, 2))
   })
 
   it('a faixa anda em loop entre 0 e 1', () => {
@@ -150,6 +145,20 @@ describe('Sobre (S-04)', () => {
     const shift = marqueeShift(0.99, 1000, 0.9, 0.018)
     expect(shift).toBeGreaterThanOrEqual(0)
     expect(shift).toBeLessThan(1)
+  })
+})
+
+describe('Melhoria de sites', () => {
+  it('a lista começa com o topo no pé da janela e completa a 70% da janela acima', () => {
+    expect(servicesProgress(900, 900)).toBe(0)
+    expect(servicesProgress(270, 900)).toBeCloseTo(1)
+  })
+
+  it('as linhas entram uma depois da outra', () => {
+    expect(serviceReveal(0, 0)).toBe(0)
+    expect(serviceReveal(0.45, 0)).toBe(1)
+    expect(serviceReveal(0.3, 0)).toBeGreaterThan(serviceReveal(0.3, 1))
+    expect(serviceReveal(0.87, 3)).toBe(1)
   })
 })
 

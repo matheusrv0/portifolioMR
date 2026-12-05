@@ -1,57 +1,52 @@
 import { Fragment, useRef } from 'react'
-import { aboutWords, type SiteContent } from './content'
-import { Marquee } from './Marquee'
-import { useFrame } from './motion/frame'
-import { easeToward, factReveal, litWords, smoothstep, stickyProgress, wordOpacity } from './motion/math'
+import { aboutWords, logoSize, type SiteContent } from './content'
+import { createDescent, descend } from './motion/descent'
+import { boxOf, setStyle, useFrame } from './motion/frame'
+import { clientReveal, litWords, smoothstep, stickyProgress, wordOpacity } from './motion/math'
 
 export interface AboutSectionProps {
   content: SiteContent
-  /** Número da seção no rótulo ("02"). */
-  number: string
 }
 
 /**
- * Sobre (S-04): "Opa!" grande, o texto que acende palavra por palavra com a rolagem, as três
- * informações e a faixa no pé da seção.
+ * Sobre (S-04): "Opa!" grande, o texto que acende palavra por palavra com a rolagem e, embaixo, a faixa
+ * "Clientes" com as logos numa cor só. Tudo anda só na descida.
  */
-export function AboutSection({ content, number }: AboutSectionProps) {
+export function AboutSection({ content }: AboutSectionProps) {
   const words = aboutWords(content.about.text)
-  const progress = useRef(0)
+  const { clients } = content.about
+  const progress = useRef(createDescent())
   const section = useRef<HTMLElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const statement = useRef<HTMLParagraphElement>(null)
-  const facts = useRef<HTMLDivElement>(null)
+  const logos = useRef<HTMLUListElement>(null)
 
-  useFrame(({ viewport, pointerX: px, pointerY: py, reduced }) => {
+  useFrame(({ viewport, scrollY, step, pointerX: px, pointerY: py, reduced }) => {
     if (!section.current) return
-    const rect = section.current.getBoundingClientRect()
-    progress.current = easeToward(progress.current, stickyProgress(rect.top, rect.height, viewport), 0.12, reduced)
-    const so = progress.current
+    const box = boxOf(section.current)
+    const so = descend(progress.current, stickyProgress(box.top - scrollY, box.height, viewport), 0.12, reduced, step)
     if (title.current) {
       const enter = (1 - smoothstep(so * 3.2)) * 60
-      title.current.style.transform = `translate3d(${px * 26 - enter}px, ${py * 16}px, 0) rotate(${px * -2}deg)`
+      setStyle(title.current, 'transform', `translate3d(${px * 14 - enter}px, ${py * 16}px, 0) rotate(${px * -2}deg)`)
     }
     if (statement.current) {
       const spans = statement.current.querySelectorAll<HTMLElement>('.site-word')
       const lit = litWords(so, spans.length)
-      spans.forEach((span, index) => {
-        span.style.opacity = String(wordOpacity(lit, index))
+      spans.forEach((span, index) => setStyle(span, 'opacity', String(wordOpacity(lit, index))))
+    }
+    if (logos.current) {
+      logos.current.querySelectorAll<HTMLElement>('li').forEach((logo, index) => {
+        const shown = clientReveal(so, index)
+        setStyle(logo, 'opacity', String(shown))
+        setStyle(logo, 'transform', `translate3d(0, ${(1 - shown) * 24}px, 0)`)
       })
     }
-    if (facts.current) {
-      facts.current.querySelectorAll<HTMLElement>('.site-fact').forEach((fact, index) => {
-        const shown = factReveal(so, index)
-        fact.style.opacity = String(shown)
-        fact.style.transform = `translate3d(0, ${(1 - shown) * 24}px, 0)`
-      })
-    }
-  })
+  }, section)
 
   return (
     <section id="sobre" ref={section} className="site-about" aria-labelledby="site-sobre-h">
       <div className="site-sticky">
         <div className="site-about-body">
-          <p className="site-eyebrow">{number} — Sobre</p>
           <div className="site-about-grid">
             <h2 id="site-sobre-h" ref={title} className="site-opa">
               {content.about.title}
@@ -67,17 +62,26 @@ export function AboutSection({ content, number }: AboutSectionProps) {
               ))}
             </p>
           </div>
-          <div ref={facts} className="site-facts">
-            {content.about.facts.map((fact) => (
-              <div key={fact.label} className="site-fact">
-                <p className="site-label">{fact.label}</p>
-                <p className="site-fact-value">{fact.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="site-band">
-          <Marquee text={content.about.marquee} variant="outline" progress={progress} rate={0.9} speed={0.018} />
+          {clients.length > 0 ? (
+            <div className="site-clients">
+              <p className="site-label">Clientes</p>
+              <ul ref={logos} className="site-logos">
+                {clients.map((client) => {
+                  const mask = `url("${client.logo}")`
+                  return (
+                    <li key={client.name}>
+                      <span
+                        className="site-logo"
+                        role="img"
+                        aria-label={client.name}
+                        style={{ ...logoSize(client.ratio), maskImage: mask, WebkitMaskImage: mask }}
+                      />
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

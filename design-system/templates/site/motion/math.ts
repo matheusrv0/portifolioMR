@@ -1,7 +1,7 @@
 /*
  * Contas do movimento do site. São funções puras: recebem números (progresso da rolagem, posição do
  * mouse, tempo) e devolvem números ou strings de estilo. Os valores são os do protótipo aprovado
- * (Claude Artifact, 2026-12-03): mexa aqui para ajustar o movimento.
+ * (Claude Artifact, 2026-12-03; Sites, Sobre e Melhoria da versão 2, 2026-12-04): mexa aqui para ajustar o movimento.
  */
 
 /** Prende `x` entre `min` e `max` (padrão 0–1). */
@@ -13,12 +13,20 @@ export function smoothstep(x: number) {
   return c * c * (3 - 2 * c)
 }
 
+/** Duração de um quadro a 60 Hz: as frações de suavização (`k`) foram calibradas nela, no protótipo. */
+const FRAME_MS = 1000 / 60
+/** Maior salto de tempo considerado (em quadros de 60 Hz), para não pular depois de uma aba parada. */
+const MAX_STEP = 4
+
+/** Quantos quadros de 60 Hz cabem em `elapsedMs` (0–4). Deixa a suavização igual em 60 e 144 Hz. */
+export const frameStep = (elapsedMs: number) => clamp(elapsedMs / FRAME_MS, 0, MAX_STEP)
+
 /**
- * Anda uma fração `k` de `current` até `target` (suavização por quadro). Muito perto do alvo,
- * encosta nele. Com menos movimento, vai direto.
+ * Anda de `current` até `target` a fração `k` por quadro de 60 Hz; `step` diz quantos quadros de 60 Hz
+ * se passaram (veja `frameStep`). Muito perto do alvo, encosta nele. Com menos movimento, vai direto.
  */
-export function easeToward(current: number, target: number, k: number, reduced: boolean) {
-  const value = reduced ? target : current + (target - current) * k
+export function easeToward(current: number, target: number, k: number, reduced: boolean, step = 1) {
+  const value = reduced ? target : current + (target - current) * (1 - (1 - k) ** step)
   return Math.abs(target - value) < 0.00005 ? target : value
 }
 
@@ -36,92 +44,59 @@ export function viewportProgress(top: number, height: number, viewport: number) 
   return clamp((viewport - top) / (viewport + height))
 }
 
-// ——— Sites: pilha 3D ———
+// ——— Sites: um capítulo de tela inteira por projeto ———
 
-/** Trecho extra da rolagem: um pouco parado no primeiro e no último projeto. */
-const DECK_SLACK = 0.6
-const DECK_LEAD = 0.3
-/** Parte de cada trecho em que a tela fica parada antes de tombar. */
-const DECK_HOLD = 0.15
-const DECK_TURN = 0.7
+/** Entrada de um capítulo (0–1): 0 com o topo dele no pé da janela, 1 com o topo no topo da janela. */
+export const chapterEnter = (top: number, viewport: number) => clamp(1 - top / viewport)
+
+/** Quanto o próximo capítulo já cobriu este (0–1). O último capítulo nunca é coberto. */
+export const chapterCover = (nextTop: number, viewport: number) => clamp(1 - nextTop / viewport)
+
+/** Capítulo atual: o último cujo topo já passou do meio da janela (−1 se nenhum passou). */
+export function currentChapter(tops: number[], viewport: number) {
+  let current = -1
+  tops.forEach((top, index) => {
+    if (top <= viewport * 0.5) current = index
+  })
+  return current
+}
+
+export interface ChapterPose {
+  /** Moldura do navegador: sobe, endireita e cresce ao entrar. */
+  frame: string
+  /** Print dentro da moldura: começa ampliado e assenta. */
+  shot: string
+  /** Celular: sobe mais rápido que a moldura e gira de leve. */
+  phone: string
+  /** Nome: chega do lado de fora. */
+  name: string
+  /** Texto e botões (opacidade). */
+  copy: number
+  /** Quanto os números já contaram (0–1). */
+  count: number
+  /** Capítulo inteiro: recua um pouco quando o próximo cobre. */
+  inner: string
+  /** Escurecimento por cima quando coberto. */
+  dim: number
+}
 
 /**
- * Posição contínua da pilha (0 … n−1) a partir do progresso da seção: a parte inteira é o projeto
- * da frente, a fração é o quanto ele já tombou.
+ * Pose de um capítulo. `enter` já vem suavizado (0–1), `cover` é o quanto o próximo cobriu, `px`/`py`
+ * é o mouse (−1 a 1) e `side` alterna o lado de onde as coisas chegam (1 nos ímpares, −1 nos pares).
  */
-export function deckPosition(progress: number, count: number) {
-  if (count <= 1) return 0
-  const last = count - 1
-  const raw = clamp(progress * (last + DECK_SLACK) - DECK_LEAD, 0, last)
-  const base = Math.min(Math.floor(raw), last)
-  return base >= last ? last : base + smoothstep((raw - base - DECK_HOLD) / DECK_TURN)
-}
-
-/** Projeto da frente para uma posição da pilha. */
-export const frontIndex = (position: number) => Math.round(position)
-
-/** Progresso da seção em que o projeto `index` fica parado na frente (marcadores, S-06). */
-export function deckJumpProgress(index: number, count: number) {
-  if (count <= 1) return 0
-  return (index + DECK_LEAD + 0.05) / (count - 1 + DECK_SLACK)
-}
-
-export interface CardPose {
-  /** Deslocamento vertical (px). */
-  y: number
-  /** Profundidade (px; negativo = mais longe). */
-  z: number
-  /** Giro em torno da borda de baixo (graus; −90 = deitada para trás). */
-  rotateX: number
-  opacity: number
-  /** Escurecimento por cima da imagem (0–1). */
-  shade: number
-  zIndex: number
-  /** Só a tela da frente recebe clique. */
-  interactive: boolean
-}
-
-/** Pose de cada tela da pilha. `position` vem de `deckPosition`. */
-export function deckCardPose(index: number, position: number, hovered = false): CardPose {
-  const d = index - position
-  const zIndex = 200 - Math.round(d * 20)
-  const interactive = Math.abs(d) < 0.35
-  if (d >= 0) {
-    // Na fila: cada tela de trás sobe 30px, recua 110px e escurece um pouco.
-    const lift = hovered && d < 0.5 ? 10 : 0
-    return {
-      y: 0 - d * 30 - lift,
-      z: 0 - d * 110,
-      rotateX: 0,
-      opacity: clamp(4.2 - d),
-      shade: Math.min(0.5, d * 0.13),
-      zIndex,
-      interactive,
-    }
-  }
-  if (d >= -1) {
-    // Tombando para trás em torno da borda de baixo.
-    const turn = smoothstep(-d)
-    return { y: 0, z: 0, rotateX: -turn * 90, opacity: 1, shade: turn * 0.55, zIndex, interactive }
-  }
-  // Já tombou: desce, recua e some.
-  const gone = -d - 1
+export function chapterPose(enter: number, cover: number, px: number, py: number, side: 1 | -1): ChapterPose {
+  const en = smoothstep(enter)
+  const out = 1 - en
   return {
-    y: gone * 220,
-    z: gone * 140,
-    rotateX: -90,
-    opacity: clamp(1 - gone * 1.4),
-    shade: 0.55,
-    zIndex,
-    interactive,
+    frame: `translate3d(${px * 14}px, ${out * 140 + py * 10}px, 0) rotateX(${out * 16}deg) scale(${1 - out * 0.1})`,
+    shot: `scale(${1 + out * 0.16 + cover * 0.04})`,
+    phone: `translate3d(${px * -22}px, ${out * 340 + py * -14 - cover * 80}px, 0) rotate(${out * 8 * side}deg)`,
+    name: `translate3d(${out * -8 * side}vw, 0, 0)`,
+    copy: smoothstep((en - 0.3) / 0.6),
+    count: smoothstep((en - 0.4) / 0.5),
+    inner: `scale(${1 - cover * 0.06})`,
+    dim: cover * 0.6,
   }
-}
-
-/** Bloco de informações de cada projeto: só o da frente aparece; os vizinhos deslizam. */
-export function deckInfoPose(index: number, position: number) {
-  const dist = index - position
-  const opacity = clamp(1 - Math.abs(dist) * 2.2)
-  return { y: 0 + dist * 40, opacity, interactive: opacity > 0.6 }
 }
 
 // ——— Sobre ———
@@ -132,8 +107,8 @@ export const litWords = (progress: number, count: number) => clamp((progress - 0
 /** Opacidade de cada palavra: apagada (.14) até a vez dela. */
 export const wordOpacity = (lit: number, index: number) => 0.14 + 0.86 * clamp(lit - index)
 
-/** Entrada das três informações do Sobre, uma depois da outra. */
-export const factReveal = (progress: number, index: number) => smoothstep((progress - 0.55 - index * 0.06) / 0.18)
+/** Entrada das logos dos clientes, uma logo depois da outra, quando o texto já acendeu. */
+export const clientReveal = (progress: number, index: number) => smoothstep((progress - 0.5 - index * 0.04) / 0.16)
 
 /**
  * Deslocamento 0–1 de uma faixa em loop: anda com a rolagem (`rate`) e sozinha com o tempo
@@ -142,6 +117,14 @@ export const factReveal = (progress: number, index: number) => smoothstep((progr
 export function marqueeShift(progress: number, time: number, rate: number, speed: number) {
   return (((progress * rate + time * speed) % 1) + 1) % 1
 }
+
+// ——— Melhoria de sites ———
+
+/** Progresso da lista (0–1): começa com o topo dela no pé da janela e termina a 70% da janela acima. */
+export const servicesProgress = (top: number, viewport: number) => clamp((viewport - top) / (viewport * 0.7))
+
+/** Entrada de cada linha, uma depois da outra. */
+export const serviceReveal = (progress: number, index: number) => smoothstep((progress - index * 0.14) / 0.45)
 
 // ——— Sistemas e aplicativos ———
 

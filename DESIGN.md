@@ -273,10 +273,16 @@ typography:
     letterSpacing: -0.06em
   site-opa:
     fontFamily: Instrument Sans
-    fontSize: 300px
+    fontSize: 224px
     fontWeight: 600
     lineHeight: 0.82
     letterSpacing: -0.06em
+  site-index:
+    fontFamily: Instrument Sans
+    fontSize: 248px
+    fontWeight: 700
+    lineHeight: 0.8
+    letterSpacing: -0.065em
   site-marquee-xl:
     fontFamily: Instrument Sans
     fontSize: 240px
@@ -285,7 +291,7 @@ typography:
     letterSpacing: -0.05em
   site-name:
     fontFamily: Instrument Sans
-    fontSize: 232px
+    fontSize: 192px
     fontWeight: 700
     lineHeight: 0.78
     letterSpacing: -0.06em
@@ -301,30 +307,48 @@ typography:
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: -0.05em
-  site-marquee:
-    fontFamily: Instrument Sans
-    fontSize: 112px
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: -0.04em
   site-chapter:
     fontFamily: Instrument Sans
     fontSize: 104px
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: -0.05em
+  site-stat-lg:
+    fontFamily: Instrument Sans
+    fontSize: 96px
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: -0.05em
   site-project:
     fontFamily: Instrument Sans
-    fontSize: 80px
+    fontSize: 92px
     fontWeight: 700
     lineHeight: 0.9
     letterSpacing: -0.05em
   site-statement:
     fontFamily: Instrument Sans
-    fontSize: 44px
+    fontSize: 40px
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: -0.02em
+  site-band:
+    fontFamily: Instrument Sans
+    fontSize: 72px
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: -0.05em
+  site-stat:
+    fontFamily: Instrument Sans
+    fontSize: 60px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.045em
+  site-index-row:
+    fontFamily: Instrument Sans
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.045em
   site-row:
     fontFamily: Instrument Sans
     fontSize: 36px
@@ -342,12 +366,6 @@ typography:
     fontSize: 24px
     fontWeight: 400
     lineHeight: 1.45
-    letterSpacing: -0.01em
-  site-tagline:
-    fontFamily: Instrument Sans
-    fontSize: 23px
-    fontWeight: 400
-    lineHeight: 1.5
     letterSpacing: -0.01em
   site-note:
     fontFamily: Instrument Sans
@@ -559,7 +577,8 @@ Nenhum trabalho, foto ou nome do autor original é reutilizado.
   - Sombras do site:
     - `--shadow-photo`: `0 40px 80px -24px rgba(0,0,0,.7)`, para a foto e o celular do projeto;
     - `--shadow-device`: `0 50px 100px -30px rgba(0,0,0,.8)`, para os aparelhos;
-    - `--shadow-deck`: `0 30px 60px -30px rgba(0,0,0,.8)`, para as telas da pilha;
+    - `--shadow-chapter`: `0 -40px 80px -30px rgba(0,0,0,.55)`, para o capítulo de projeto que sobe
+      por cima do anterior;
     - `--shadow-browser`: `0 50px 100px -40px rgba(0,0,0,.6)`, para a moldura de navegador.
 
 ## Shapes
@@ -607,12 +626,16 @@ ficam em `templates/site/motion/`, e os tokens extras abaixo ficam em `tokens/sp
 
 - **Seções presas na tela** (sticky). Cada uma tem altura de várias telas, e o progresso de 0 a 1 dentro
   dela comanda o efeito:
-  - Início: o nome abre para os lados e a foto cresce.
-  - Sobre: as palavras acendem.
-  - Sites: a pilha 3D tomba uma tela por vez.
-  - Sistemas: o painel abre e o vídeo segue a rolagem.
+  - Início: o nome abre para os lados e a foto cresce de leve.
+  - Sobre: as palavras acendem e as logos dos clientes entram uma a uma.
+  - Sites: cada projeto é um capítulo de tela inteira, e o próximo sobe por cima do anterior; os
+    números contam até o valor.
+  - Aplicativo: o painel abre e o vídeo segue a rolagem.
+- **Só na descida:** fora o Início, o movimento ligado à rolagem anda só para a frente. Subindo, o que
+  já apareceu fica como está; de volta ao Início (a foto cobrindo a tela), tudo volta ao começo para
+  animar de novo na próxima descida. O escurecimento do capítulo coberto acompanha os dois sentidos.
 - **Mouse:** deslocamentos e inclinações pequenos (até ~50px e ~9°), sempre com atraso (fator .07 por
-  quadro). Cursor em anel que vira "Abrir" sobre a tela da frente.
+  quadro). Cursor em anel que vira "Abrir" sobre a tela do projeto.
 - **Entrada:** letras saem do desfoque (12px → 0) com 70ms de intervalo. A página do projeto sobe
   (`--ease-drawer`) e o título é revelado de baixo para cima.
 - **Menos movimento:** sem animação automática, sem mouse e sem suavização; a rolagem ainda avança as
@@ -652,7 +675,7 @@ completo, com props e estados, está em `design-system/README.md`; tudo renderiz
 |---|---|---|
 | Button | pill, accent, dark, ghost · sm, md, lg · icon, iconRight, href | hover, active, focus, disabled, loading, selected |
 | Tag | cobalt, sand, glass, outline, code · sm, md, lg | estático |
-| Icon | 18 ícones registrados · size, color | nome ausente → vazio |
+| Icon | 19 ícones registrados · size, color | nome ausente → vazio |
 | DisplayHeading | hero, display, h1 · center, left · kicker, sticker | — |
 | GlowBackground | dusk, corner, side, light · grain | — |
 | SelectionFrame | dark, light · label cobalt, sand | sem label |

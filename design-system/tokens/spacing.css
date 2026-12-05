@@ -28,7 +28,7 @@
   --shadow-pill: 0 4px 14px rgba(0, 0, 0, .18);
   --shadow-photo: 0 40px 80px -24px rgba(0, 0, 0, .7);
   --shadow-device: 0 50px 100px -30px rgba(0, 0, 0, .8);
-  --shadow-deck: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  --shadow-chapter: 0 -40px 80px -30px rgba(0, 0, 0, .55);
   --shadow-browser: 0 50px 100px -40px rgba(0, 0, 0, .6);
 
   --blur-glass: 14px;

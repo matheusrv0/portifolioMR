@@ -112,13 +112,21 @@ aliases semânticos (bloco `.light` em `tokens/colors.css`, grupo `colors.light`
 
 `templates/site/`: `SiteTemplate`, o site publicado em `/` (SPEC
 [`portfolio-site`](../specs/portfolio-site/SPEC.md)). Uma página com seções de tela inteira ligadas à
-rolagem: Início → Sobre → Sites → Sistemas e aplicativos → Contato, e a página do projeto (`CaseDialog`)
-subindo por cima como diálogo.
+rolagem: Início → Sobre → faixa de palavras → Sites → Sistemas (o título vem de `systemsTitle`) →
+Melhoria de sites → Contato, e a página do projeto (`CaseDialog`) subindo por cima como diálogo. Os
+Sites são um índice seguido de um capítulo de tela inteira por projeto, empilhados com `position:
+sticky`; o próximo cobre o anterior.
 
 **Conteúdo por prop.** Recebe `content` do tipo `SiteContent` (`content.ts`); o site real passa
 `src/content/site.ts`. Regras:
 
-- `projects` ou `systems` vazios = a seção e o item do menu somem, e a numeração ("03 — …") se ajusta.
+- `projects`, `systems` ou `services.items` vazios = a seção e o item do menu somem. `band` vazio = sem
+  a faixa. Um projeto só = sem o trilho lateral.
+- `heroLines` = as duas linhas grandes do Início (sem ele, o nome é quebrado em duas).
+- `about.clients` = a faixa "Clientes", com logos de uma cor só (a imagem vira máscara). `ratio` é
+  largura ÷ altura da logo; `logoSize()` equilibra o tamanho para logos largas e quadradas pesarem igual.
+- `stats` (projeto e sistema) = números de destaque. Com `n`, o número conta até o valor quando o
+  capítulo entra; com `text`, aparece pronto. `statValue()` monta o texto.
 - Projeto sem `url` = sem "Ver site no ar". Sem `desktop`/`mobile` = moldura vazia / sem celular.
 - Sistema sem `video` (ou com vídeo que falha) = tela de demonstração animada (`PhoneMock`,
   `BrowserMock`) e a legenda "Vídeo · em gravação". Com vídeo, ele avança e volta com a rolagem.
@@ -129,6 +137,38 @@ subindo por cima como diálogo.
 posição do mouse (suavizada) e a preferência de movimento; cada seção assina com `useFrame` e escreve os
 `transform` direto no DOM (sem re-render). As contas são funções puras e testadas em `motion/math.ts`.
 Com `prefers-reduced-motion`, nada anda sozinho nem segue o mouse, mas a rolagem ainda avança as seções.
+
+**Só na descida.** A entrada das seções (Sobre, faixa, capítulos, aplicativo, Melhoria, Contato) só anda
+para a frente: subir a página não desfaz o que já apareceu. Use `descend()` (`motion/descent.ts`) no
+lugar de `easeToward()` para isso. Quando o Início volta a cobrir a tela, ele chama `resetDescent()` e
+tudo recomeça do ponto atual, sem animar de volta. O escurecer do capítulo coberto anda nos dois
+sentidos.
+
+**Rolagem lisa.** O `SiteTemplate` chama `useSmoothScroll()`. A roda do mouse deixa de pular ~100 px por
+clique: ela move um alvo, e o laço desliza a página até ele no começo de cada quadro, antes das seções
+(contas em `motion/scroll.ts`). Teclado, barra de rolagem, menu, links e tela de toque ficam com o
+navegador. A roda também fica com o navegador quando:
+- o sistema pede menos movimento;
+- o Ctrl está apertado (zoom);
+- a página está travada (`overflow: hidden` no `html`);
+- o mouse está sobre algo que rola sozinho.
+
+Regras para o movimento continuar leve:
+
+- **Suavização por tempo.** Passe o `step` do quadro para `easeToward(atual, alvo, k, reduced, step)`. Assim o
+  ritmo é o mesmo em telas de 60 e de 144 Hz.
+- **Não meça a cada quadro.** Use `boxOf(seção).top - frame.scrollY` em vez de `getBoundingClientRect()`:
+  `boxOf` mede uma vez e só mede de novo quando a página muda de tamanho. Serve só para elementos que o
+  movimento não desloca (a seção, não o que está dentro dela). Para a altura da página, use `pageHeight()`.
+- **Seção longe da tela não trabalha.** Passe o elemento da seção como segundo argumento de `useFrame`.
+  Quando ela volta para perto da tela, chega com `reduced: true` no primeiro quadro e encosta no alvo
+  de uma vez.
+- **Listas grandes escrevem só o que mudou.** Use `setStyle(elemento, propriedade, valor)`.
+- **O que muda a cada quadro precisa de camada própria.** Dê `will-change: transform` ou `opacity` a
+  esses elementos, senão o navegador repinta o bloco inteiro em volta deles. Confira com uma medição
+  antes e depois.
+- **Animação CSS contínua vai em elemento HTML, com valores fixos nos quadros-chave.** Em `svg` ou com
+  `var()` nos quadros-chave, ela roda no processador principal o tempo todo.
 
 **Estilo.** `site.css` (importado pelo `SiteTemplate`) usa só `var(--token)`: tokens `site-*` em
 `colors.css`/`typography.css`, medidas `--site-*` e cores das telas de demonstração `--mock-*` em

@@ -3,6 +3,11 @@
 Status: **aprovado em 2026-12-03** · Referência visual: protótipo aprovado no Claude Artifact
 (<https://claude.ai/artifact/AN9Uqknfz4KLthEdgzWq9z>, versão `1796270324-3247`, 2026-12-03).
 
+Mudanças pedidas pelo Matheus em 2026-12-03, depois de ver o site:
+- O site fica sem frase de efeito ("Sites, sistemas e aplicativos."): sai do Início (S-02, S-03) e do
+  rodapé (S-12).
+- A rolagem com a roda do mouse passa a deslizar (S-24).
+
 ## Objetivo
 
 Levar para o código o site que foi aprovado no protótipo: uma página única, com seções de tela inteira,
@@ -32,8 +37,8 @@ site. O visual e o movimento do protótipo são a referência; em caso de dúvid
 
 | ID | Dado (Given) | Quando (When) | Então (Then) |
 |---|---|---|---|
-| S-02 | a página abrindo | o Início aparece | o nome MATHEUS / RONDON surge letra a letra, saindo do desfoque. Entre as duas linhas fica a foto em pílula, e dentro dela a linha de cima aparece em contorno. Embaixo aparecem a frase "Sites, sistemas e aplicativos." e uma seta para a próxima seção. |
-| S-03 | o Início na tela | o visitante rola | as duas linhas do nome se afastam para os lados, a foto cresce e a frase e a seta somem. |
+| S-02 | a página abrindo | o Início aparece | o nome MATHEUS / RONDON surge letra a letra, saindo do desfoque. Entre as duas linhas fica a foto em pílula, e dentro dela a linha de cima aparece em contorno. Embaixo aparece uma seta para a próxima seção. Não há frase de efeito. |
+| S-03 | o Início na tela | o visitante rola | as duas linhas do nome se afastam para os lados, a foto cresce e a seta some. |
 | S-02b | nenhuma foto cadastrada | o Início e o Contato aparecem | a pílula mostra uma silhueta neutra, sem texto. |
 
 ### Sobre
@@ -70,7 +75,7 @@ site. O visual e o movimento do protótipo são a referência; em caso de dúvid
 
 | ID | Dado (Given) | Quando (When) | Então (Then) |
 |---|---|---|---|
-| S-12 | o Contato na tela | a seção aparece | o nome corre numa faixa grande. Aparecem o título "Contato" com a foto pequena, a frase "Disponível para novos projetos e oportunidades.", uma linha para cada contato preenchido e o rodapé com "© 2026 Matheus Rondon", "Sites, sistemas e aplicativos." e "Voltar ao topo". |
+| S-12 | o Contato na tela | a seção aparece | o nome corre numa faixa grande. Aparecem o título "Contato" com a foto pequena, a frase "Disponível para novos projetos e oportunidades.", uma linha para cada contato preenchido e o rodapé com "© 2026 Matheus Rondon" e "Voltar ao topo". |
 | S-13 | um contato (e-mail, WhatsApp, LinkedIn, GitHub, Instagram) | está vazio / está preenchido | vazio: a linha não aparece. Preenchido: a linha leva ao destino certo (`mailto:`, `wa.me`, perfis em nova aba). Vale a CA-06/07 da base. |
 
 ### Movimento, acessibilidade e celular
@@ -79,6 +84,7 @@ site. O visual e o movimento do protótipo são a referência; em caso de dúvid
 |---|---|---|---|
 | S-16 | um computador com mouse | o visitante mexe o mouse | o nome, a foto, a pilha de telas e os aparelhos se deslocam e inclinam de leve, seguindo o mouse com atraso suave. Um cursor em anel acompanha o mouse e vira um círculo com "Abrir" sobre a tela da frente da pilha. Em tela de toque, não há cursor próprio. |
 | S-18 | o sistema pedindo menos movimento | o visitante usa o site | não há animações automáticas (faixas correndo, seta pulando, letras saindo do desfoque), nem movimento pelo mouse, nem rolagem suave. Todo o conteúdo continua visível e legível, e a rolagem ainda avança as seções. |
+| S-24 | um computador com mouse de roda ou touchpad | o visitante rola | a página desliza de forma contínua, sem saltos de um clique da roda para o outro, e as seções presas à tela andam junto, sem trancos. Teclado, barra de rolagem, menu e links continuam funcionando como sempre. Com a página do projeto aberta, a roda rola só ela. Em tela de toque, a rolagem é a do próprio aparelho. |
 | S-19 | um celular (360 a 430 px de largura) | o visitante percorre o site e abre um projeto | nada vaza para os lados, as colunas viram uma só, os textos ficam legíveis, o menu cabe na tela e nada essencial fica atrás da barra do navegador. |
 | S-20 | quem navega por teclado ou leitor de tela | usa o site | existe "Pular para o conteúdo"; o foco é visível em tudo que é clicável; o nome tem título legível ("Matheus Rondon") mesmo animado letra a letra; a página do projeto é um diálogo: o foco entra nele, o Tab não volta para o site atrás e o Esc fecha. |
 
@@ -114,5 +120,5 @@ site. O visual e o movimento do protótipo são a referência; em caso de dúvid
   depois, e eles entram só no arquivo de conteúdo.
 - Endereço próprio para cada projeto (link direto para um case).
 - Mostrar o template novo dentro do `/design-system`.
-- Rolagem "amanteigada" da página toda (biblioteca Lenis).
+- Biblioteca de rolagem (Lenis ou parecida): a rolagem lisa da S-24 é feita no próprio código do site.
 - Publicar na internet, domínio, analytics, versão em inglês.

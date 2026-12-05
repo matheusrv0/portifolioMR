@@ -1,157 +1,139 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Icon } from '../../components/actions/Icon'
 import type { SiteProject } from './content'
-import { setCursorLabel, useFrame } from './motion/frame'
-import { deckCardPose, deckInfoPose, deckJumpProgress, deckPosition, easeToward, frontIndex, stickyProgress } from './motion/math'
+import { ProjectChapter } from './ProjectChapter'
+import { ProjectRail } from './ProjectRail'
+import { writeCounts } from './motion/count'
+import { createDescent, descend, type Descent } from './motion/descent'
+import { boxOf, setStyle, useFrame } from './motion/frame'
+import { chapterCover, chapterEnter, chapterPose, easeToward } from './motion/math'
 
 export interface SitesSectionProps {
   projects: SiteProject[]
-  /** Número da seção no rótulo ("03"). */
-  number: string
   /** Abre a página do projeto (S-07). */
   onOpen: (index: number) => void
 }
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
+/** Partes de um capítulo que o movimento mexe, achadas uma vez pelos `data-part`. */
+interface ChapterParts {
+  root: HTMLElement
+  inner: HTMLElement | null
+  copy: HTMLElement | null
+  name: HTMLElement | null
+  frame: HTMLElement | null
+  shot: HTMLElement | null
+  phone: HTMLElement | null
+  dim: HTMLElement | null
+  counts: NodeListOf<HTMLElement>
+}
+
+function partsOf(root: HTMLElement): ChapterParts {
+  const part = (name: string) => root.querySelector<HTMLElement>(`[data-part="${name}"]`)
+  return {
+    root,
+    inner: part('inner'),
+    copy: part('copy'),
+    name: part('name'),
+    frame: part('frame'),
+    shot: part('shot'),
+    phone: part('phone'),
+    dim: part('dim'),
+    counts: root.querySelectorAll<HTMLElement>('[data-count]'),
+  }
+}
+
 /**
- * Sites (S-05, S-06, S-07): pilha 3D de telas; a da frente tomba para trás a cada trecho de rolagem.
- * As telas são só para o mouse (o teclado usa os marcadores e o "Ver projeto" do bloco visível).
+ * Sites (S-05, S-06, S-07): o índice "Sites (06)" com uma linha por projeto e, depois, um capítulo de
+ * tela inteira por projeto; o próximo sobe por cima do anterior, que recua e escurece. A entrada de cada
+ * capítulo anda só na descida; o escurecimento acompanha os dois sentidos.
  */
-export function SitesSection({ projects, number, onOpen }: SitesSectionProps) {
+export function SitesSection({ projects, onOpen }: SitesSectionProps) {
   const count = projects.length
-  const [front, setFront] = useState(0)
-  const progress = useRef(0)
-  const hovered = useRef(-1)
   const section = useRef<HTMLElement>(null)
-  const deck = useRef<HTMLDivElement>(null)
-  const info = useRef<HTMLDivElement>(null)
+  const stack = useRef<HTMLDivElement>(null)
+  const parts = useRef<ChapterParts[]>([])
+  const enters = useRef<Descent[]>([])
+  const covers = useRef<number[]>([])
 
-  useFrame(({ viewport, pointerX: px, pointerY: py, reduced }) => {
-    if (!section.current) return
-    const rect = section.current.getBoundingClientRect()
-    progress.current = easeToward(progress.current, stickyProgress(rect.top, rect.height, viewport), 0.1, reduced)
-    const position = deckPosition(progress.current, count)
-
-    if (deck.current) {
-      deck.current.style.transform = `rotateX(${py * -5}deg) rotateY(${px * 9}deg)`
-      deck.current.querySelectorAll<HTMLElement>('.site-card').forEach((card, index) => {
-        const pose = deckCardPose(index, position, index === hovered.current)
-        card.style.transform = `translate3d(0, ${pose.y}px, ${pose.z}px) rotateX(${pose.rotateX}deg)`
-        card.style.opacity = String(pose.opacity)
-        card.style.zIndex = String(pose.zIndex)
-        card.style.visibility = pose.opacity <= 0.01 ? 'hidden' : 'visible'
-        card.style.pointerEvents = pose.interactive ? 'auto' : 'none'
-        const shade = card.querySelector<HTMLElement>('.site-card-shade')
-        if (shade) shade.style.opacity = String(pose.shade)
-      })
+  useFrame(({ viewport, scrollY, step, pointerX: px, pointerY: py, reduced }) => {
+    const list = stack.current
+    if (!list) return
+    if (parts.current.length !== list.children.length || !parts.current[0]?.root.isConnected) {
+      parts.current = Array.from(list.children, (chapter) => partsOf(chapter as HTMLElement))
     }
-    if (info.current) {
-      info.current.querySelectorAll<HTMLElement>('.site-info').forEach((block, index) => {
-        const pose = deckInfoPose(index, position)
-        block.style.opacity = String(pose.opacity)
-        block.style.transform = `translate3d(0, ${pose.y}px, 0)`
-        block.style.visibility = pose.opacity < 0.02 ? 'hidden' : 'visible'
-        block.style.pointerEvents = pose.interactive ? 'auto' : 'none'
-      })
-    }
-    const next = frontIndex(position)
-    if (next !== front) setFront(next)
-  })
+    const chapters = parts.current
+    const tops = chapters.map((chapter) => boxOf(chapter.root).top - scrollY)
+    chapters.forEach((chapter, index) => {
+      const nextTop = index + 1 < chapters.length ? tops[index + 1] : viewport
+      // Fora da tela (ainda não entrou ou já está todo coberto): nada a fazer.
+      if (tops[index] > viewport || nextTop <= 0) return
+      enters.current[index] ??= createDescent()
+      const enter = descend(enters.current[index], chapterEnter(tops[index], viewport), 0.14, reduced, step)
+      const cover = easeToward(covers.current[index] ?? 0, chapterCover(nextTop, viewport), 0.14, reduced, step)
+      covers.current[index] = cover
+      const pose = chapterPose(enter, cover, px, py, index % 2 ? -1 : 1)
+      if (chapter.inner) setStyle(chapter.inner, 'transform', pose.inner)
+      if (chapter.frame) setStyle(chapter.frame, 'transform', pose.frame)
+      if (chapter.shot) setStyle(chapter.shot, 'transform', pose.shot)
+      if (chapter.phone) setStyle(chapter.phone, 'transform', pose.phone)
+      if (chapter.name) setStyle(chapter.name, 'transform', pose.name)
+      if (chapter.copy) setStyle(chapter.copy, 'opacity', String(pose.copy))
+      if (chapter.dim) setStyle(chapter.dim, 'opacity', String(pose.dim))
+      writeCounts(chapter.counts, projects[index]?.stats ?? [], pose.count)
+    })
+  }, section)
 
-  /** Rola até o ponto em que o projeto `index` fica parado na frente (S-06). */
+  /** Rola até o ponto em que o capítulo do projeto cobre a tela (S-06). */
   const jump = (index: number) => {
-    if (!section.current) return
-    const rect = section.current.getBoundingClientRect()
-    const travel = rect.height - window.innerHeight
+    const chapter = stack.current?.children[index]
+    if (!chapter) return
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     window.scrollTo({
-      top: rect.top + window.scrollY + deckJumpProgress(index, count) * travel,
+      top: chapter.getBoundingClientRect().top + window.scrollY,
       behavior: reduced ? 'auto' : 'smooth',
     })
   }
 
-  const hover = (index: number) => {
-    hovered.current = index
-    setCursorLabel(index >= 0 ? 'Abrir' : '')
-  }
-
   return (
     <section id="projetos" ref={section} className="site-sites" aria-labelledby="site-sites-h">
-      <div className="site-sticky">
-        <div className="site-section-head">
-          <h2 id="site-sites-h" className="site-eyebrow">
-            {number} — Sites
+      <div className="site-index">
+        <div className="site-index-head">
+          <h2 id="site-sites-h" className="site-index-title">
+            Sites
           </h2>
-          {count > 1 ? (
-            <div className="site-ticks">
-              {projects.map((project, index) => (
-                <button
-                  key={`${index}-${project.name}`}
-                  type="button"
-                  className="site-tick"
-                  aria-label={`Ir para ${project.name}`}
-                  aria-current={index === front ? 'true' : undefined}
-                  onClick={() => jump(index)}
-                >
-                  <span />
-                </button>
-              ))}
-              <span className="site-num">
-                {pad(front + 1)} / {pad(count)}
-              </span>
-            </div>
-          ) : null}
+          <span className="site-index-count">({pad(count)})</span>
         </div>
-
-        <div className="site-sites-grid">
-          <div ref={info} className="site-info-stack">
-            {projects.map((project, index) => (
-              <div key={`${index}-${project.name}`} className="site-info">
-                <p className="site-label">
-                  {pad(index + 1)} · {project.type}
-                </p>
-                <h3 className="site-project-name">{project.name}</h3>
-                <p className="site-project-text site-hide-sm">{project.text}</p>
-                <div className="site-info-row">
-                  <span className="site-num">{project.year}</span>
-                  {project.status ? <span className="site-chip">{project.status}</span> : null}
-                </div>
-                <button
-                  type="button"
-                  className="site-btn"
-                  aria-label={`Ver projeto ${project.name}`}
-                  onClick={() => onOpen(index)}
-                >
-                  Ver projeto <Icon name="arrow-right" size={18} />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="site-stage">
-            <div ref={deck} className="site-deck">
-              {projects.map((project, index) => (
-                <div
-                  key={`${index}-${project.name}`}
-                  className="site-card"
-                  aria-hidden="true"
-                  onClick={() => onOpen(index)}
-                  onMouseEnter={() => hover(index)}
-                  onMouseLeave={() => hover(-1)}
-                >
-                  {project.desktop ? (
-                    <img src={project.desktop} alt="" draggable={false} loading="lazy" decoding="async" />
-                  ) : (
-                    <span className="site-cover site-cover--empty" />
-                  )}
-                  <span className="site-card-shade" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ul className="site-index-list" aria-label="Índice dos sites">
+          {projects.map((project, index) => (
+            <li key={`${index}-${project.name}`}>
+              <button
+                type="button"
+                className="site-index-row"
+                aria-label={`Ir para ${project.name}`}
+                onClick={() => jump(index)}
+              >
+                <span className="site-index-sub" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+                <span className="site-index-name">{project.name}</span>
+                <span className="site-index-sub site-hide-sm">{project.type}</span>
+                <span className="site-index-sub site-index-year site-hide-sm">{project.year}</span>
+                <Icon name="arrow-down" size={24} />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <div ref={stack} className="site-stack">
+        {projects.map((project, index) => (
+          <ProjectChapter key={`${index}-${project.name}`} project={project} index={index} onOpen={onOpen} />
+        ))}
+      </div>
+
+      {count > 1 ? <ProjectRail projects={projects} stack={stack} onJump={jump} /> : null}
     </section>
   )
 }

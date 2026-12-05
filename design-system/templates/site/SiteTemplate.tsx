@@ -6,8 +6,10 @@ import { ContactSection } from './ContactSection'
 import type { SiteContent } from './content'
 import { CursorRing } from './CursorRing'
 import { HeroSection } from './HeroSection'
-import { setCursorLabel } from './motion/frame'
+import { setCursorLabel, useSmoothScroll } from './motion/frame'
 import { ScrollProgress } from './ScrollProgress'
+import { ServicesSection } from './ServicesSection'
+import { SiteBand } from './SiteBand'
 import { SiteHeader, type SiteSection } from './SiteHeader'
 import { SitesSection } from './SitesSection'
 import { SystemsSection } from './SystemsSection'
@@ -17,26 +19,29 @@ export interface SiteTemplateProps {
   content: SiteContent
 }
 
-const pad = (value: number) => String(value).padStart(2, '0')
-
 /**
- * O site do portfólio (SPEC `portfolio-site`): Início, Sobre, Sites, Sistemas e aplicativos e
- * Contato, com seções de tela inteira ligadas à rolagem e a página do projeto por cima.
- * Sem projetos (ou sem sistemas), a seção e o item do menu somem.
+ * O site do portfólio (SPEC `portfolio-site`, com o protótipo v2 de 2026-12-04): Início, Sobre, a faixa
+ * de palavras, Sites, Aplicativo (sistemas), Melhoria de sites e Contato, com seções de tela inteira
+ * ligadas à rolagem e a página do projeto por cima. Lista vazia = a seção e o item do menu somem.
  */
 export function SiteTemplate({ content }: SiteTemplateProps) {
   const [caseState, setCaseState] = useState({ open: false, index: 0 })
   const pageRef = useRef<HTMLDivElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
+  // A roda do mouse desliza em vez de saltar (S-24).
+  useSmoothScroll()
 
+  const hasProjects = content.projects.length > 0
+  const hasSystems = content.systems.length > 0
+  const hasServices = content.services.items.length > 0
   const sections: SiteSection[] = [
     { id: 'home', label: 'Início' },
     { id: 'sobre', label: 'Sobre' },
-    ...(content.projects.length > 0 ? [{ id: 'projetos', label: 'Projetos' }] : []),
-    ...(content.systems.length > 0 ? [{ id: 'sistemas', label: 'Sistemas' }] : []),
+    ...(hasProjects ? [{ id: 'projetos', label: 'Projetos' }] : []),
+    ...(hasSystems ? [{ id: 'sistemas', label: content.systemsTitle }] : []),
+    ...(hasServices ? [{ id: 'melhoria', label: content.services.label }] : []),
     { id: 'contato', label: 'Contato' },
   ]
-  const number = (id: string) => pad(sections.findIndex((section) => section.id === id) + 1)
 
   const openCase = useCallback((index: number) => {
     if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
@@ -82,22 +87,27 @@ export function SiteTemplate({ content }: SiteTemplateProps) {
         <SiteHeader sections={sections} />
         <main id="conteudo" tabIndex={-1}>
           <HeroSection content={content} />
-          <AboutSection content={content} number={number('sobre')} />
-          {content.projects.length > 0 ? (
-            <SitesSection projects={content.projects} number={number('projetos')} onOpen={openCase} />
+          <AboutSection content={content} />
+          {content.band.length > 0 ? <SiteBand words={content.band} /> : null}
+          {hasProjects ? <SitesSection projects={content.projects} onOpen={openCase} /> : null}
+          {hasSystems ? (
+            <SystemsSection
+              title={content.systemsTitle}
+              systems={content.systems}
+              owner={{ name: content.name, photo: content.photo }}
+            />
           ) : null}
-          {content.systems.length > 0 ? <SystemsSection systems={content.systems} number={number('sistemas')} /> : null}
-          <ContactSection content={content} number={number('contato')} />
+          {hasServices ? <ServicesSection services={content.services} /> : null}
+          <ContactSection content={content} />
         </main>
         <footer className="site-footer">
           <span>{content.footer.copyright}</span>
-          <span>{content.tagline}</span>
           <a href="#home">
             Voltar ao topo <Icon name="arrow-up" size={16} />
           </a>
         </footer>
       </div>
-      {content.projects.length > 0 ? (
+      {hasProjects ? (
         <CaseDialog
           projects={content.projects}
           index={caseState.index}

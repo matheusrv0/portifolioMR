@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useCursorLabel, useFrame } from './motion/frame'
+import { easeToward } from './motion/math'
 
 /** Quanto o anel anda até o mouse a cada quadro (atraso visível, mas curto). */
 const RING_EASE = 0.18
@@ -13,7 +14,7 @@ export function CursorRing() {
   const position = useRef({ x: 0, y: 0, placed: false })
   const label = useCursorLabel()
 
-  useFrame(({ clientX, clientY, pointerInside, reduced }) => {
+  useFrame(({ clientX, clientY, pointerInside, reduced, step }) => {
     const element = box.current
     if (!element) return
     const p = position.current
@@ -22,8 +23,8 @@ export function CursorRing() {
       p.y = clientY
       p.placed = true
     }
-    p.x += (clientX - p.x) * RING_EASE
-    p.y += (clientY - p.y) * RING_EASE
+    p.x = easeToward(p.x, clientX, RING_EASE, false, step)
+    p.y = easeToward(p.y, clientY, RING_EASE, false, step)
     element.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`
     element.style.opacity = pointerInside && !reduced ? '1' : '0'
   })

@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../components/actions/Icon'
 import { nameLines, type SiteContent } from './content'
-import { useFrame, useReducedMotion } from './motion/frame'
+import { resetDescent } from './motion/descent'
+import { boxOf, useFrame, useReducedMotion } from './motion/frame'
 import { easeToward, smoothstep, stickyProgress } from './motion/math'
 import { PhotoPill } from './PhotoPill'
 
@@ -9,17 +10,22 @@ export interface HeroSectionProps {
   content: SiteContent
 }
 
-/** Atraso entre as letras e o começo de cada linha/frase (ms). */
+/** Atraso entre as letras e o começo da segunda linha (ms). */
 const LETTER_STEP = 70
 const LINE2_START = 160
-const TAGLINE_START = 1000
-const WORD_STEP = 150
 
-/** Letras com o atraso da entrada (cada uma sai do desfoque na sua vez). */
+/** Quanto a foto cresce e quanto cada linha anda para o lado (vw) com a seção toda rolada. */
+const PHOTO_GROWTH = 0.4
+const LINE_SHIFT = 14
+
+/**
+ * Letras com o atraso da entrada (cada uma sai do desfoque na sua vez). O espaço vira espaço que não
+ * quebra: dentro de uma letra em bloco, o espaço comum some.
+ */
 const letters = (text: string, start: number) =>
   [...text].map((char, index) => (
     <span key={index} className="site-reveal" style={{ transitionDelay: `${start + index * LETTER_STEP}ms` }}>
-      {char}
+      {char === ' ' ? '\u00A0' : char}
     </span>
   ))
 
@@ -27,11 +33,14 @@ const letters = (text: string, start: number) =>
 const spacer = (text: string) => <span className="site-line site-line--ghost">{text}</span>
 
 /**
- * Início (S-02, S-03): MATHEUS / RONDON letra a letra, a foto entre as linhas com a linha de cima em
- * contorno dentro dela. Ao rolar, as linhas se afastam e a foto cresce.
+ * Início (S-02, S-03): as duas linhas grandes (ex.: MATHEUS R. / PORTFÓLIO) letra a letra, a foto entre
+ * elas com a linha de cima em contorno dentro dela e, embaixo, a seta para a próxima seção. Ao rolar, as
+ * linhas se afastam, a foto cresce de leve e a seta some. Enquanto o Início cobre a tela, o resto do site
+ * volta ao começo (movimento só na descida).
  */
 export function HeroSection({ content }: HeroSectionProps) {
-  const [first, last] = nameLines(content.name)
+  const [first, last] = content.heroLines ?? nameLines(content.name)
+  const title = content.heroLines ? content.heroLines.join(' — ') : content.name
   const reduced = useReducedMotion()
   const [entered, setEntered] = useState(false)
   const shown = entered || reduced
@@ -44,8 +53,8 @@ export function HeroSection({ content }: HeroSectionProps) {
   const line1bRef = useRef<HTMLSpanElement>(null)
   const line2bRef = useRef<HTMLSpanElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
+  const shadowRef = useRef<HTMLDivElement>(null)
   const outlineRef = useRef<HTMLDivElement>(null)
-  const taglineRef = useRef<HTMLDivElement>(null)
   const chevronRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
@@ -53,19 +62,20 @@ export function HeroSection({ content }: HeroSectionProps) {
     return () => window.clearTimeout(timer)
   }, [])
 
-  useFrame(({ viewport, pointerX: px, pointerY: py, reduced: still }) => {
+  useFrame(({ viewport, scrollY, step, pointerX: px, pointerY: py, reduced: still }) => {
     const section = sectionRef.current
     if (!section) return
-    const rect = section.getBoundingClientRect()
-    eased.current = easeToward(eased.current, stickyProgress(rect.top, rect.height, viewport), 0.12, still)
+    const box = boxOf(section)
+    if (box.top + box.height - scrollY >= viewport - 1) resetDescent()
+    eased.current = easeToward(eased.current, stickyProgress(box.top - scrollY, box.height, viewport), 0.12, still, step)
     const e = smoothstep(eased.current)
     // A foto segue o mouse enquanto o nome está fechado; abrindo, ela se aquieta e cresce.
     const fx = px * 22 * (1 - e)
     const fy = py * 16 * (1 - e)
     const rot = px * 4 * (1 - e)
-    const scale = 1 + e * 2.2
-    const left = `translate3d(${-e * 42}vw, 0, 0)`
-    const right = `translate3d(${e * 42}vw, 0, 0)`
+    const scale = 1 + e * PHOTO_GROWTH
+    const left = `translate3d(${-e * LINE_SHIFT}vw, 0, 0)`
+    const right = `translate3d(${e * LINE_SHIFT}vw, 0, 0)`
     const set = (node: HTMLElement | null, transform: string) => {
       if (node) node.style.transform = transform
     }
@@ -78,11 +88,10 @@ export function HeroSection({ content }: HeroSectionProps) {
     set(photoRef.current, `translate3d(${fx}px, ${fy}px, 0) rotate(${rot}deg) scale(${scale})`)
     // O contorno dentro da foto desfaz o movimento dela, para ficar alinhado com o nome de fora.
     set(outlineRef.current, `scale(${1 / scale}) rotate(${-rot}deg) translate3d(${-fx}px, ${-fy}px, 0)`)
-    if (taglineRef.current) taglineRef.current.style.opacity = String(Math.max(0, 1 - e * 3))
+    // A sombra some enquanto a foto cresce: ampliada, ela pesava e deixava um retângulo escuro.
+    if (shadowRef.current) shadowRef.current.style.opacity = String(Math.max(0, 1 - e * 2))
     if (chevronRef.current) chevronRef.current.style.opacity = String(Math.max(0, 1 - e * 4))
-  })
-
-  const words = content.tagline.split(/\s+/).filter(Boolean)
+  }, sectionRef)
 
   return (
     <section id="home" ref={sectionRef} className="site-hero" data-shown={shown}>
@@ -92,7 +101,7 @@ export function HeroSection({ content }: HeroSectionProps) {
         <div className="site-hero-center">
           <div ref={nameRef} className="site-name">
             <h1 className="site-name-type site-name-fill">
-              <span className="sr-only">{content.name}</span>
+              <span className="sr-only">{title}</span>
               <span ref={line1Ref} className="site-line" aria-hidden="true">
                 {letters(first, 0)}
               </span>
@@ -105,6 +114,7 @@ export function HeroSection({ content }: HeroSectionProps) {
 
             <div className="site-photo-anchor">
               <div ref={photoRef} className="site-photo-in">
+                <div ref={shadowRef} className="site-photo-shadow" aria-hidden="true" />
                 <PhotoPill photo={content.photo} alt={`Foto de ${content.name}`}>
                   <div className="site-outline-anchor" aria-hidden="true">
                     <div ref={outlineRef}>
@@ -127,19 +137,6 @@ export function HeroSection({ content }: HeroSectionProps) {
               </span>
             </div>
           </div>
-        </div>
-
-        <div ref={taglineRef} className="site-tagline">
-          <p>
-            {words.map((word, index) => (
-              <Fragment key={index}>
-                {index > 0 ? ' ' : null}
-                <span className="site-reveal" style={{ transitionDelay: `${TAGLINE_START + index * WORD_STEP}ms` }}>
-                  {word}
-                </span>
-              </Fragment>
-            ))}
-          </p>
         </div>
 
         <a ref={chevronRef} href="#sobre" className="site-chevron" aria-label="Ir para a próxima seção">

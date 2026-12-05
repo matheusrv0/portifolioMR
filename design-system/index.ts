@@ -35,11 +35,16 @@ export {
   contactRows,
   formatPhone,
   hostOf,
+  logoSize,
   nameLines,
+  statValue,
   type AboutWord,
   type ContactRow,
+  type SiteClient,
   type SiteContent,
   type SiteProject,
+  type SiteService,
+  type SiteStat,
   type SiteSystem,
 } from './templates/site/content'
 

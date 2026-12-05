@@ -6,6 +6,22 @@ import type { PortfolioContacts } from '../portfolio/data'
  * (`src/content/site.ts`); aqui ficam só os tipos e as regras de exibição.
  */
 
+/**
+ * Um número de destaque ("10 mil acessos"). Com `n`, ele conta de 0 até o valor quando aparece; com
+ * `text`, aparece como está ("Único").
+ */
+export interface SiteStat {
+  n?: number
+  /** Antes do número, ex.: "+". */
+  pre?: string
+  /** Depois do número, ex.: " mil", " anos". */
+  suf?: string
+  /** Texto no lugar do número (não conta). */
+  text?: string
+  /** Legenda embaixo, ex.: "acessos em novembro de 2026". */
+  label: string
+}
+
 export interface SiteProject {
   name: string
   /** Ex.: "Site institucional", "Loja online". */
@@ -14,6 +30,8 @@ export interface SiteProject {
   /** Etiqueta, ex.: "Em desenvolvimento". Vazio = sem etiqueta. */
   status?: string
   text: string
+  /** Números de destaque. Vazio = sem a linha de números. */
+  stats?: SiteStat[]
   /** Site no ar. Sem link = sem botão "Ver site no ar". */
   url?: string
   /** Endereço na moldura do navegador. Padrão: o domínio do `url`. */
@@ -32,8 +50,15 @@ export interface SiteSystem {
   label: string
   /** Vazio = parágrafo escondido. */
   text?: string
+  /** Números de destaque (o primeiro aparece ao lado do nome). */
+  stats?: SiteStat[]
   /** Vídeo da tela (mp4/webm). Vazio = animação de demonstração. */
   video?: string
+  /**
+   * App clicável no lugar do vídeo (o visitante navega pelo app com dados de exemplo). Hoje só existe
+   * o do Komune. Com `demo`, o `video` é ignorado e a barra de tempo vira a lista de fluxos.
+   */
+  demo?: 'komune'
   /** Título grande em contorno ao fundo. Padrão: o nome. */
   ghost?: string
   /** Título da tela de demonstração do navegador (enquanto não há vídeo). */
@@ -42,26 +67,68 @@ export interface SiteSystem {
   panel: 'cobalt' | 'green'
 }
 
-export interface SiteContent {
-  /** Nome completo: a primeira palavra é a linha de cima do Início, o resto a de baixo. */
+/** Logo de cliente, numa cor só (a do texto). */
+export interface SiteClient {
+  /** Nome lido pelos leitores de tela. */
   name: string
-  /** Frase do Início e do rodapé, ex.: "Sites, sistemas e aplicativos." */
-  tagline: string
+  /** PNG com fundo transparente (só o desenho conta, a cor vem do tema). */
+  logo: string
+  /** Largura ÷ altura do desenho: logos compridas ficam mais baixas, para pesarem parecido. */
+  ratio: number
+}
+
+export interface SiteService {
+  title: string
+  text: string
+}
+
+export interface SiteContent {
+  /** Nome completo (faixa do Contato, textos alternativos). */
+  name: string
+  /** As duas linhas grandes do Início. Padrão: a primeira palavra do nome em cima, o resto embaixo. */
+  heroLines?: [string, string]
   /** Foto (retrato, ~129 × 218). Vazio = silhueta neutra. */
   photo?: string
   about: {
     title: string
     /** Texto que acende palavra por palavra. Trechos entre *asteriscos* ficam na cor de acento. */
     text: string
-    facts: { label: string; value: string }[]
-    /** Texto da faixa que corre no pé da seção. */
-    marquee: string
+    /** Logos na faixa "Clientes". Vazio = sem a faixa. */
+    clients: SiteClient[]
   }
+  /** Palavras da faixa entre o Sobre e os Sites (alternam cheia e vazada). Vazio = sem a faixa. */
+  band: string[]
   projects: SiteProject[]
+  /** Nome da seção dos sistemas no menu e no título, ex.: "Aplicativo". */
+  systemsTitle: string
   systems: SiteSystem[]
+  /**
+   * Serviços para quem já tem site. `label` = item do menu; o título quebra depois da primeira palavra.
+   * Sem itens = a seção some (e o item do menu também).
+   */
+  services: { label: string; title: string; text: string; items: SiteService[] }
   contacts: PortfolioContacts
   contact: { title: string; text: string }
   footer: { copyright: string }
+}
+
+/**
+ * Valor de um número de destaque. `progress` (0–1) é o quanto ele já contou: 0 mostra "+0 mil",
+ * 1 mostra o valor cheio. Texto no lugar do número não conta.
+ */
+export function statValue(stat: SiteStat, progress = 1) {
+  if (stat.text !== undefined || stat.n === undefined) return stat.text ?? ''
+  const shown = Math.round(stat.n * Math.min(1, Math.max(0, progress)))
+  return `${stat.pre ?? ''}${shown}${stat.suf ?? ''}`
+}
+
+/**
+ * Tamanho ótico de uma logo, em `em` da faixa: a altura cai com a proporção (h = 2,9 × r^−0,45), então
+ * a logo quadrada fica alta e a comprida fica baixa, e as duas ocupam área parecida.
+ */
+export function logoSize(ratio: number) {
+  const height = 2.9 * Math.pow(Math.max(0.1, ratio), -0.45)
+  return { width: `${(height * ratio).toFixed(2)}em`, height: `${height.toFixed(2)}em` }
 }
 
 export interface AboutWord {

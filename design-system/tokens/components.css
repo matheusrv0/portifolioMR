@@ -150,7 +150,6 @@
   --site-gutter: clamp(16px, 4vw, 56px);
   --site-max: 1440px;
   --site-header-pad-y: 20px;
-  --site-top-row: 84px;
   --site-pad-top: 92px;
   --site-hairline: 1px;
   --site-stroke-w: 1.5px;
@@ -174,12 +173,9 @@
   --site-eyebrow-gap: 6px;
   --site-section-gap: clamp(20px, 5vh, 56px);
   --site-col-gap: clamp(24px, 4vw, 72px);
-  --site-fact-pad: 14px;
-  --site-marquee-pad: 14px 0 18px;
   --site-focus-w: 2px;
   --site-focus-offset: 3px;
   --site-reveal-blur: 12px;
-  --site-bob: 6px;
   --site-rise: 24px;
   --site-rise-lg: 60px;
   --site-footer-h: 85px;
@@ -189,23 +185,68 @@
   --site-photo-ratio: 129 / 218;
   --site-halo-w: clamp(130px, 17vw, 260px);
   --site-halo-blur: 40px;
-  --site-tagline-bottom: clamp(88px, 15vh, 140px);
 
-  /* Sites (pilha 3D) */
-  --site-sites-pad-top: 150px;
-  --site-sites-pad-bottom: 40px;
-  --site-sites-gap: clamp(16px, 3vw, 48px);
-  --site-tick-w: 32px;
-  --site-tick-h: 3px;
-  --site-tick-off: 12px;
-  --site-tick-on: 28px;
-  --site-perspective: 1700px;
-  --site-stage-pad-bottom: 16vh;
-  --site-deck-w: min(50vw, 860px);
-  --site-deck-w-sm: 86vw;
-  --site-deck-radius: 14px;
-  --site-deck-bg: var(--cursor-fill);
-  --site-deck-shade: #0B0B0B;
+  /* Sobre: o itálico do "Opa!" passa da caixa da palavra; esta folga entra na largura da coluna. */
+  --site-italic-overhang: .1em;
+  --site-about-gap: clamp(20px, 3vh, 32px) clamp(32px, 5vw, 96px);
+  --site-clients-gap: clamp(18px, 3vh, 28px);
+  --site-clients-pad: clamp(20px, 3.4vh, 32px);
+  --site-logos-gap: clamp(18px, 3vh, 30px) clamp(32px, 4vw, 64px);
+  /* Base em que as logos são medidas (em): a altura de cada uma sai de `logoSize()`. */
+  --site-logo-base: clamp(14px, 1.3vw, 19px);
+  --site-logo-dim: .72;
+
+  /* Faixa entre o Sobre e os Sites */
+  --site-band-pad: clamp(14px, 2.6vh, 28px) 0;
+
+  /* Sites: índice */
+  --site-index-pad: clamp(40px, 8vh, 96px) var(--site-gutter) clamp(56px, 12vh, 140px);
+  --site-index-title-gap: clamp(8px, 1vw, 16px);
+  --site-index-list-gap: clamp(36px, 7vh, 80px);
+  --site-index-cols: 56px minmax(0, 1.5fr) minmax(0, 1fr) 72px 28px;
+  --site-index-cols-sm: 36px minmax(0, 1fr) 24px;
+  --site-index-row-pad: 22px 12px;
+  --site-index-row-pad-sm: 18px 8px;
+
+  /* Sites: um capítulo de tela inteira por projeto */
+  --site-chapter-radius: 28px;
+  --site-chapter-pad: 104px clamp(56px, 6vw, 96px) clamp(28px, 6vh, 64px) var(--site-gutter);
+  --site-chapter-pad-sm: 88px 16px 32px;
+  --site-chapter-gap-sm: 28px;
+  --site-copy-gap: 18px;
+  --site-frame-radius: 14px;
+  --site-frame-bar: 36px;
+  --site-frame-dot: 9px;
+  --site-frame-perspective: 1600px;
+  --site-mob-w: clamp(84px, 12vw, 190px);
+  --site-mob-w-sm: 92px;
+  --site-mob-radius: 28px;
+  --site-mob-pad: 6px;
+  --site-mob-screen-radius: 22px;
+  --site-stats-gap: 20px 28px;
+  --site-stats-w: 540px;
+  --site-stats-pad: 18px;
+  --site-stats-pad-lg: 24px;
+  --site-stats-col: 240px;
+  --site-stats-top: clamp(40px, 7vh, 80px);
+  --site-actions-gap: 8px 24px;
+  --site-dim: #0B0B0B;
+
+  /* Trilho dos projetos (lateral direita) */
+  --site-rail-right: clamp(8px, 1.6vw, 24px);
+  --site-rail-btn-h: 26px;
+  --site-rail-bar-w: 3px;
+  --site-rail-bar: 10px;
+  --site-rail-bar-on: 26px;
+
+  /* Melhoria de sites */
+  --site-services-pad: clamp(96px, 16vh, 180px) 0 clamp(64px, 10vh, 120px);
+  --site-services-head-gap: 20px 48px;
+  --site-services-list-gap: clamp(40px, 8vh, 88px);
+  --site-services-cols: 56px minmax(0, 1fr) minmax(0, 1.15fr);
+  --site-services-cols-sm: 32px minmax(0, 1fr);
+  --site-services-row-gap: 12px 24px;
+  --site-services-row-pad: clamp(20px, 3.4vh, 32px) 0;
 
   /* Sistemas e aplicativos */
   --site-phone-h: min(68vh, 640px);
@@ -223,9 +264,6 @@
   /* Contato */
   --site-contact-gap: clamp(32px, 5vw, 96px);
   --site-contact-pad-y: clamp(32px, 7vh, 80px);
-  --site-contact-photo-gap: clamp(16px, 2vw, 32px);
-  --site-photo-sm: clamp(56px, 6vw, 96px);
-  --site-photo-sm-blur: 30px;
   --site-row-pad: 20px 12px;
   --site-footer-gap: 12px 24px;
 
@@ -251,10 +289,17 @@
 
   /*
    * Painéis dos sistemas e aparelhos de demonstração. São CONTEÚDO provisório (até os vídeos
-   * chegarem), não cor de marca: por isso moram aqui e não no DESIGN.md. O verde é o da ROC.
+   * chegarem), não cor de marca: por isso moram aqui e não no DESIGN.md. O painel verde é o do
+   * Komune; o verde da ROC (`--mock-roc-*`) fica na tela de navegador de demonstração.
    */
   --panel-cobalt: radial-gradient(ellipse 60% 70% at 50% 40%, var(--cobalt-400) 0%, var(--mock-cobalt-deep) 45%, #0E1330 100%);
-  --panel-green: radial-gradient(ellipse 70% 70% at 50% 40%, var(--mock-roc-600) 0%, var(--mock-roc-800) 55%, var(--mock-roc-900) 100%);
+  --panel-green: radial-gradient(ellipse 60% 70% at 50% 40%, var(--mock-komune-500) 0%, var(--mock-komune-700) 45%, var(--mock-komune-950) 100%);
+  --mock-komune-400: #46B877;
+  --mock-komune-500: #2F9E5E;
+  --mock-komune-600: #3C7A55;
+  --mock-komune-700: #1A6B3E;
+  --mock-komune-800: #1F5E3B;
+  --mock-komune-950: #0B2716;
   --mock-cobalt-deep: #1B2A8A;
   --mock-sand-deep: #8F7F5A;
   --mock-phone-body: #0C0C0E;
@@ -279,7 +324,6 @@
   --mock-line-h: 8px;
   --mock-title-h: 14px;
   --mock-feed-top: 60px;
-  --mock-roc-900: #0A2421;
   --mock-roc-800: #0F3B36;
   --mock-roc-600: #1C5A52;
   --mock-roc-page: #F4F6F5;
@@ -305,4 +349,146 @@
   --mock-title-fs: clamp(11px, 1.1vw, 15px);
   --mock-chip-w: 90px;
   --mock-chip-h: 22px;
+
+  /*
+   * Komune clicável (capítulo Aplicativo, `templates/site/komune`). Reproduz o visual do app (claro,
+   * verde e laranja) numa tela desenhada com 360 px de largura: as medidas abaixo são px dessa tela, e
+   * o `zoom` encaixa tudo no aparelho. Conteúdo de demonstração, não cor de marca do site.
+   */
+  --site-phone-h-demo: min(82vh, 760px);
+  --site-phone-h-demo-sm: min(66vh, 150vw);
+  /* No celular, o app clicável fica entre o cabeçalho e o texto do capítulo (sem nada por cima). */
+  --site-demo-top-sm: 76px;
+  --site-demo-bottom-sm: 256px;
+  --kmn-w: 360px;
+  --kmn-h: 780px;
+  --kmn-page: #F4F5F3;
+  --kmn-card: #FFFFFF;
+  --kmn-ink: #17201B;
+  --kmn-ink-soft: #3B4540;
+  --kmn-muted: #6F7873;
+  --kmn-faint: #A3ABA6;
+  --kmn-line: #E3E7E4;
+  --kmn-field: #ECEFEC;
+  --kmn-green: #1D6B4A;
+  --kmn-green-deep: #124532;
+  --kmn-green-bright: #2E9A62;
+  --kmn-green-soft: #DDEFE5;
+  --kmn-green-tint: #EFF7F2;
+  --kmn-orange: #F29A2E;
+  --kmn-orange-deep: #E07F12;
+  --kmn-red: #E5484D;
+  --kmn-gold: #F2B53A;
+  --kmn-white-80: rgba(255, 255, 255, .8);
+  --kmn-white-24: rgba(255, 255, 255, .24);
+  --kmn-scrim: rgba(12, 18, 15, .46);
+  --kmn-shade-top: linear-gradient(rgba(10, 12, 20, .42), rgba(10, 12, 20, 0));
+  --kmn-shade-poster: linear-gradient(rgba(10, 12, 20, 0) 40%, rgba(10, 12, 20, .5));
+  --kmn-agenda: linear-gradient(120deg, #2F8A60, #1D6B4A 70%);
+  --kmn-orb: radial-gradient(circle at 35% 30%, #6FD39C, #2E9A62 45%, #145238 100%);
+  --kmn-intro: radial-gradient(ellipse 90% 70% at 70% 10%, #FFB65C, #F29A2E 55%, #E07F12 100%);
+  --kmn-shadow-card: 0 1px 2px rgba(16, 24, 20, .06), 0 8px 20px -10px rgba(16, 24, 20, .22);
+  --kmn-shadow-sheet: 0 -16px 40px -12px rgba(12, 18, 15, .4);
+  --kmn-shadow-fab: 0 8px 18px -6px rgba(46, 154, 98, .7);
+  --kmn-shadow-toast: 0 10px 24px -8px rgba(12, 18, 15, .45);
+  --kmn-art-sun: #FFB23F;
+  --kmn-art-coral: #FF6A4D;
+  --kmn-art-rose: #F0507F;
+  --kmn-art-violet: #6B45D8;
+  --kmn-art-indigo: #2A2470;
+  --kmn-art-night: #120F24;
+  --kmn-art-lime: #C8F25A;
+  --kmn-art-sky: #7CCFF5;
+  --kmn-art-sea: #1E8F98;
+  --kmn-art-cream: #FFF3DC;
+  --kmn-art-sand: #F2D2A2;
+  --kmn-art-cocoa: #5A3424;
+  --kmn-art-mint: #9FE3C1;
+  --kmn-art-forest: #0F4A35;
+  --kmn-fs-hero: 27px;
+  --kmn-fs-title: 21px;
+  --kmn-fs-h: 16px;
+  --kmn-fs-body: 14px;
+  --kmn-fs-small: 12.5px;
+  --kmn-fs-micro: 11px;
+  --kmn-fs-tab: 10.5px;
+  --kmn-fs-poster: 30px;
+  --kmn-fs-poster-lg: 54px;
+  --kmn-lh: 1.35;
+  --kmn-pad: 18px;
+  --kmn-status: 48px;
+  --kmn-island-w: 98px;
+  --kmn-island-h: 28px;
+  --kmn-tabbar: 82px;
+  --kmn-fab: 50px;
+  --kmn-hit: 40px;
+  --kmn-icon: 20px;
+  --kmn-icon-sm: 15px;
+  --kmn-r-card: 16px;
+  --kmn-r-art: 14px;
+  --kmn-r-sheet: 26px;
+  --kmn-r-field: 14px;
+  --kmn-card-w: 150px;
+  --kmn-art-h: 168px;
+  --kmn-hero-h: 300px;
+  --kmn-hero-h-sm: 230px;
+  --kmn-banner-h: 168px;
+  --kmn-grid-art-h: 150px;
+  --kmn-actionbar: 92px;
+  --kmn-composer: 156px;
+  --kmn-orb-size: 92px;
+  --kmn-orb-sm: 38px;
+  --kmn-qr: 92px;
+  --kmn-photo: 64px;
+  --kmn-mini-art: 44px;
+  --kmn-dot: 7px;
+  --kmn-badge: 17px;
+  --kmn-indicator-w: 124px;
+  --kmn-indicator-h: 5px;
+  --kmn-check: 64px;
+  --kmn-logo-mark: 92px;
+  --kmn-fs-logo: 34px;
+  --kmn-ring-w: 2px;
+  --kmn-tour-check: 18px;
+  --kmn-gap-xxs: 2px;
+  --kmn-gap-xs: 3px;
+  --kmn-gap-s: 6px;
+  --kmn-border: 1.5px;
+  --kmn-focus-halo: 3px;
+  --kmn-fab-ring: 4px;
+  --kmn-blur: 8px;
+  --kmn-ls-caps: .06em;
+  --kmn-fs-badge: 10px;
+  --kmn-icon-xs: 13px;
+  --kmn-icon-md: 17px;
+  --kmn-h-chip: 34px;
+  --kmn-h-btn: 48px;
+  --kmn-h-field: 46px;
+  --kmn-h-like: 26px;
+  --kmn-step: 32px;
+  --kmn-radio: 18px;
+  --kmn-avatar: 40px;
+  --kmn-verified: 22px;
+  --kmn-suggest-icon: 34px;
+  --kmn-suggest-go: 22px;
+  --kmn-escrow-dot: 20px;
+  --kmn-shield: 64px;
+  --kmn-grabber-w: 40px;
+  --kmn-grabber-h: 5px;
+  --kmn-scard-art-h: 120px;
+  --kmn-ticket-art-h: 84px;
+  --kmn-hero-shade-h: 110px;
+  --kmn-intro-h: 250px;
+  --kmn-r-sm: 10px;
+  --kmn-r-toast: 14px;
+  --kmn-r-intro: 22px;
+  --kmn-r-bubble: 18px;
+  --kmn-r-tail: 6px;
+  --kmn-logo-stroke: 1.4;
+  --kmn-shade-side: linear-gradient(90deg, rgba(10, 12, 20, .5), rgba(10, 12, 20, 0) 80%);
+  --kmn-fade-up: linear-gradient(rgba(244, 245, 243, 0), #F4F5F3 35%);
+  --kmn-toast-dur: 2.6s;
+  --kmn-spin-dur: .8s;
+  --kmn-blink-dur: 1.1s;
+  --kmn-breathe-dur: 3.2s;
 }

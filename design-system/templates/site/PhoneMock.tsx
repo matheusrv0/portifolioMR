@@ -1,5 +1,5 @@
 import { useRef, type MutableRefObject } from 'react'
-import { useFrame } from './motion/frame'
+import { setStyle, useFrame } from './motion/frame'
 
 export interface PhoneMockProps {
   /** Nome no topo da tela. */
@@ -35,8 +35,8 @@ export function PhoneMock({ title, progress }: PhoneMockProps) {
   const feed = useRef<HTMLDivElement>(null)
 
   useFrame(() => {
-    if (feed.current) feed.current.style.transform = `translate3d(0, ${-progress.current * 60}%, 0)`
-  })
+    if (feed.current) setStyle(feed.current, 'transform', `translate3d(0, ${-progress.current * 60}%, 0)`)
+  }, feed)
 
   return (
     <div aria-hidden="true">

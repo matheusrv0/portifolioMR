@@ -1,5 +1,5 @@
 import { useRef, type MutableRefObject } from 'react'
-import { useFrame } from './motion/frame'
+import { setStyle, useFrame } from './motion/frame'
 import { activeRow, barScale } from './motion/math'
 
 export interface BrowserMockProps {
@@ -47,13 +47,14 @@ export function BrowserMock({ title, progress }: BrowserMockProps) {
   useFrame(() => {
     const ap = progress.current
     chart.current?.querySelectorAll<HTMLElement>('span').forEach((bar, index) => {
-      bar.style.transform = `scaleY(${barScale(ap, index)})`
+      setStyle(bar, 'transform', `scaleY(${barScale(ap, index)})`)
     })
     const active = activeRow(ap, ROWS.length)
     rows.current?.querySelectorAll<HTMLElement>('.mock-row').forEach((row, index) => {
-      row.dataset.active = String(index === active)
+      const value = String(index === active)
+      if (row.dataset.active !== value) row.dataset.active = value
     })
-  })
+  }, chart)
 
   return (
     <div className="mock-browser" aria-hidden="true">

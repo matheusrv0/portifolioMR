@@ -56,29 +56,34 @@
 
   /* Site (templates/site). O DESIGN.md guarda o máximo de cada clamp. */
   --fs-site-ghost: clamp(96px, 30vw, 640px);
-  --fs-site-opa: clamp(96px, 17vw, 300px);
+  --fs-site-index: clamp(76px, 15vw, 248px);
+  --fs-site-opa: clamp(88px, 13vw, 224px);
   --fs-site-marquee-xl: clamp(72px, 15vw, 240px);
-  --fs-site-name: clamp(60px, 15vw, 232px);
+  --fs-site-name: clamp(50px, 12.4vw, 192px);
   --fs-site-case: clamp(52px, 9.5vw, 164px);
   --fs-site-contact: clamp(56px, 8vw, 136px);
-  --fs-site-marquee: clamp(44px, 7vw, 112px);
   --fs-site-chapter: clamp(36px, 6vw, 104px);
-  --fs-site-project: clamp(36px, 4.6vw, 80px);
-  --fs-site-statement: clamp(22px, 2.7vw, 44px);
+  --fs-site-stat-lg: clamp(44px, 6vw, 96px);
+  --fs-site-project: clamp(40px, 5.2vw, 92px);
+  --fs-site-band: clamp(30px, 4.4vw, 72px);
+  --fs-site-stat: clamp(34px, 3.6vw, 60px);
+  --fs-site-index-row: clamp(24px, 3.4vw, 56px);
+  --fs-site-statement: clamp(22px, 2.4vw, 40px);
   --fs-site-row: clamp(22px, 2.4vw, 36px);
   --fs-site-mark: 30px;
   --fs-site-lead: clamp(18px, 1.6vw, 24px);
-  --fs-site-tagline: clamp(16px, 1.6vw, 23px);
   --fs-site-note: clamp(16px, 1.4vw, 20px);
   --fs-site-text: clamp(15px, 1.15vw, 18px);
 
+  --lh-site-index: .8;
   --lh-site-name: .78;
   --lh-site-opa: .82;
   --lh-site-display: .9;
   --lh-site-lead: 1.45;
   --ls-site-tight: -.06em;
   --ls-site-display: -.05em;
-  --ls-site-marquee: -.04em;
+  --ls-site-index: -.065em;
+  --ls-site-figure: -.045em;
   --ls-site-eyebrow: .14em;
   --ls-site-chip: .08em;
   --ls-site-button: .01em;

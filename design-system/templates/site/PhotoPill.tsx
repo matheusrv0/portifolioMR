@@ -5,16 +5,14 @@ export interface PhotoPillProps {
   photo?: string
   /** Texto alternativo da foto. Vazio = decorativa. */
   alt?: string
-  /** `sm` = a pílula pequena do Contato. */
-  size?: 'lg' | 'sm'
   /** Camadas por cima da foto (o nome em contorno, no Início). */
   children?: ReactNode
 }
 
 /** Foto em pílula, em preto e branco com véu azulado; ganha cor no hover. */
-export function PhotoPill({ photo, alt = '', size = 'lg', children }: PhotoPillProps) {
+export function PhotoPill({ photo, alt = '', children }: PhotoPillProps) {
   return (
-    <div className={size === 'sm' ? 'site-pill site-pill--sm' : 'site-pill'}>
+    <div className="site-pill">
       {photo ? (
         <img className="site-shot" src={photo} alt={alt} />
       ) : (
