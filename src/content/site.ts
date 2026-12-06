@@ -103,8 +103,8 @@ export const SITE: SiteContent = {
       type: 'Site institucional',
       year: '2026',
       status: 'Em desenvolvimento',
-      // REVISAR: "a maior de Natal". Anos: a empresa é de 1988 (38 em 2026); "+35" segue verdadeiro nos próximos anos.
-      text: 'A maior empresa de decoração e organização de eventos de Natal: casamentos, formaturas e eventos corporativos, do planejamento à montagem, com acervo próprio para locação.',
+      // Anos: a empresa é de 1988 (38 em 2026); "+35" segue verdadeiro nos próximos anos.
+      text: 'Referência em decoração e organização de eventos em Natal: casamentos, formaturas e eventos corporativos, do planejamento à montagem, com acervo próprio para locação.',
       stats: [
         { n: 35, pre: '+', suf: ' anos', label: 'no mercado de eventos' },
         { n: 4, pre: '+', suf: ' mil', label: 'eventos realizados' },
