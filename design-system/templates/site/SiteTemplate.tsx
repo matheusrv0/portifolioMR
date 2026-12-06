@@ -28,6 +28,8 @@ export function SiteTemplate({ content }: SiteTemplateProps) {
   const [caseState, setCaseState] = useState({ open: false, index: 0 })
   const pageRef = useRef<HTMLDivElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
+  /** Seção dos sistemas: com sites antes, ela continua a pilha deles (o app sobe por cima do último site). */
+  const systemsRef = useRef<HTMLElement>(null)
   // A roda do mouse desliza em vez de saltar (S-24).
   useSmoothScroll()
 
@@ -89,12 +91,16 @@ export function SiteTemplate({ content }: SiteTemplateProps) {
           <HeroSection content={content} />
           <AboutSection content={content} />
           {content.band.length > 0 ? <SiteBand words={content.band} /> : null}
-          {hasProjects ? <SitesSection projects={content.projects} onOpen={openCase} /> : null}
+          {hasProjects ? (
+            <SitesSection projects={content.projects} onOpen={openCase} next={hasSystems ? systemsRef : undefined} />
+          ) : null}
           {hasSystems ? (
             <SystemsSection
               title={content.systemsTitle}
               systems={content.systems}
               owner={{ name: content.name, photo: content.photo }}
+              continues={hasProjects}
+              sectionRef={systemsRef}
             />
           ) : null}
           {hasServices ? <ServicesSection services={content.services} /> : null}

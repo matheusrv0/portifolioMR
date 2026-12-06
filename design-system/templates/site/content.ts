@@ -59,11 +59,9 @@ export interface SiteSystem {
    * o do Komune. Com `demo`, o `video` é ignorado e a barra de tempo vira a lista de fluxos.
    */
   demo?: 'komune'
-  /** Título grande em contorno ao fundo. Padrão: o nome. */
-  ghost?: string
   /** Título da tela de demonstração do navegador (enquanto não há vídeo). */
   demoTitle?: string
-  /** Cor do painel. */
+  /** Cor da demonstração no aparelho, enquanto não há vídeo (`green` = o verde do Komune). */
   panel: 'cobalt' | 'green'
 }
 
@@ -189,11 +187,30 @@ export interface ContactRow {
 /** Ordem das linhas no Contato (a do protótipo). */
 const ROW_ORDER: (keyof PortfolioContacts)[] = ['email', 'whatsapp', 'linkedin', 'github', 'instagram']
 
-/** Valor ao lado do nome: o endereço, o número formatado ou o usuário. */
+/** Partículas que ficam minúsculas no meio do nome ("Ana da Silva"). */
+const NAME_PARTICLES = new Set(['da', 'das', 'de', 'do', 'dos', 'e'])
+
+/**
+ * Nome legível a partir do endereço do LinkedIn: `matheus-rondon-160221201` → `Matheus Rondon`. Tira o
+ * código que o LinkedIn põe no fim (com algum número) e começa cada palavra com maiúscula.
+ */
+export function linkedinName(slug: string) {
+  return slug
+    .replace(/-(?=[0-9a-f]*\d)[0-9a-f]{4,}$/i, '')
+    .split('-')
+    .filter(Boolean)
+    .map((word, index) =>
+      index > 0 && NAME_PARTICLES.has(word.toLowerCase()) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ')
+}
+
+/** Valor ao lado do nome: o endereço, o número formatado, o usuário ou o nome no LinkedIn. */
 function rowValue(kind: keyof PortfolioContacts, contacts: PortfolioContacts) {
   const raw = contacts[kind]?.trim() ?? ''
   if (kind === 'whatsapp') return formatPhone(raw.replace(/\D/g, ''))
   if (kind === 'instagram') return `@${raw.replace(/^@/, '')}`
+  if (kind === 'linkedin') return linkedinName(raw)
   return raw
 }
 

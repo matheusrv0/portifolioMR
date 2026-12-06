@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react'
 import { useFrame, useReducedMotion } from '../motion/frame'
-import { panelOpen } from '../motion/math'
 import { useKomune } from './context'
 import type { KomuneOwner } from './data'
 import { KomuneScreen } from './KomuneScreen'
@@ -12,7 +11,7 @@ import { currentRoute, type Route } from './state'
 import './komune.css'
 
 export interface KomuneAppProps {
-  /** Progresso do capítulo (0–1): a abertura toca quando o painel abre. */
+  /** Entrada do capítulo (0–1): a abertura toca quando o cartão chega à tela. */
   progress: MutableRefObject<number>
   /** Dono da conta (nome e foto do Perfil). */
   owner: KomuneOwner
@@ -20,8 +19,8 @@ export interface KomuneAppProps {
 
 /** Largura da tela desenhada (px). O `zoom` encaixa essa tela na largura real do aparelho. */
 const CANVAS_WIDTH = 360
-/** Quanto o painel precisa estar aberto para a abertura tocar. */
-const SPLASH_AT = 0.6
+/** Quanto o cartão do capítulo precisa ter entrado para a abertura tocar. */
+const SPLASH_AT = 0.8
 const TOAST_MS = 2600
 
 const routeId = (route: Route) => ('id' in route ? `${route.name}:${route.id}` : route.name)
@@ -65,10 +64,10 @@ export function KomuneApp({ progress, owner }: KomuneAppProps) {
     return () => observer.disconnect()
   }, [])
 
-  // A abertura toca uma vez, quando o painel do capítulo abre (com menos movimento, pula direto).
+  // A abertura toca uma vez, quando o cartão do capítulo chega (com menos movimento, pula direto).
   // A preferência vem do sistema: o `reduced` do quadro também vale no primeiro quadro, por outro motivo.
   useFrame(() => {
-    if (state.booted || playing || panelOpen(progress.current) < SPLASH_AT) return
+    if (state.booted || playing || progress.current < SPLASH_AT) return
     if (reduced) dispatch({ type: 'boot' })
     else setPlaying(true)
   }, root)

@@ -143,10 +143,10 @@ export const SITE: SiteContent = {
 
   contacts: {
     email: '', // REVISAR: ex.: 'nome@email.com'
-    whatsapp: '', // REVISAR: só números, com 55 e DDD. Ex.: '5584912345678'
-    linkedin: '', // REVISAR: o que vem depois de linkedin.com/in/
+    whatsapp: '5584987915279',
+    linkedin: 'matheus-rondon-160221201',
     github: 'matheusrv0',
-    instagram: '', // sem @ (vazio = linha escondida)
+    instagram: 'matheus_rondon',
   },
   contact: {
     title: 'Contato',

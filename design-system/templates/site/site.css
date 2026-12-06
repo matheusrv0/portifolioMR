@@ -819,6 +819,11 @@
   height: 170vh;
 }
 
+/* Com o app depois, o último site fica preso enquanto o cartão do app sobe por cima dele. */
+.site-stack[data-continued="true"] > .site-chap:last-child {
+  height: 230vh;
+}
+
 .site-chap-card {
   position: sticky;
   top: 0;
@@ -841,14 +846,6 @@
   box-sizing: border-box;
   transform-origin: 50% 0;
   will-change: transform;
-}
-
-.site-chap[data-flip="true"] .site-chap-inner {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.site-chap[data-flip="true"] .site-chap-copy {
-  order: 2;
 }
 
 .site-chap-copy {
@@ -994,11 +991,6 @@
   will-change: transform;
 }
 
-.site-chap[data-flip="true"] .site-chap-phone {
-  right: auto;
-  left: -4%;
-}
-
 .site-chap-phone img {
   display: block;
   width: 100%;
@@ -1121,51 +1113,73 @@
   transition: background-color var(--dur-theme);
 }
 
-.site-chapter {
-  position: relative;
-  height: 280vh;
+/* Continua a pilha dos sites: começa uma tela antes, por cima do último site, como mais um capítulo. */
+.site-systems[data-continues="true"] {
+  margin-top: -100vh;
+  background: transparent;
 }
 
-.site-ghost {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  margin-top: -.5em;
-  white-space: nowrap;
-  font-size: var(--fs-site-ghost);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-none);
-  letter-spacing: var(--ls-site-tight);
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: var(--site-stroke-w) var(--site-line-strong);
-  will-change: transform;
+/* O celular é estreito: a coluna do texto do app fica mais larga que a dos sites (o lado é o mesmo). */
+.site-system-inner[data-device="phone"] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
-.site-panel {
-  position: absolute;
-  inset: 0;
-  will-change: clip-path;
-}
-
-.site-panel[data-panel="cobalt"] {
-  background: var(--panel-cobalt);
-}
-
-.site-panel[data-panel="green"] {
-  background: var(--panel-green);
-}
-
-.site-panel-center {
-  position: absolute;
-  inset: 0;
+/*
+ * Rótulo, nome e texto com a largura toda; embaixo, numa linha só, o número de um lado e a lista de
+ * fluxos (ou a barra de tempo) do outro. A linha fina de cima dos dois é contínua: sem espaço entre
+ * as colunas, o respiro fica dentro do número.
+ */
+.site-system-copy {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: var(--site-copy-gap) 0;
+  align-items: start;
 }
 
-.site-panel-center[data-device="browser"] {
-  padding-bottom: var(--site-screen-pad-bottom);
+.site-system-copy .site-chap-head {
+  display: contents;
+}
+
+.site-system-copy .site-label,
+.site-system-copy .site-project-name,
+.site-system-copy .site-project-text {
+  grid-column: 1 / -1;
+}
+
+.site-system-copy .site-project-name {
+  font-size: var(--fs-site-case);
+}
+
+.site-system-copy .site-project-text {
+  max-width: var(--site-system-text-w);
+  font-size: var(--fs-site-lead);
+  line-height: var(--lh-site-lead);
+}
+
+.site-system-copy .site-stats {
   box-sizing: border-box;
+  padding-right: var(--site-col-gap);
+}
+
+.site-system-copy .site-time {
+  width: auto;
+}
+
+/* O aparelho fica no centro da coluna dele. */
+.site-device-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-device-media .site-screen {
+  width: 100%;
+  box-shadow: var(--shadow-browser);
+}
+
+/* A mesma sombra da moldura dos sites: mais curta, para não ser cortada em linha reta no pé do cartão. */
+.site-device-media .site-phone {
+  box-shadow: var(--shadow-browser), inset 0 0 0 var(--site-stroke-w) var(--mock-phone-ring);
 }
 
 .site-phone {
@@ -1214,68 +1228,9 @@
   object-fit: cover;
 }
 
-.site-chapter-info {
-  position: absolute;
-  left: var(--site-gutter);
-  bottom: var(--site-info-bottom);
-  max-width: var(--site-info-w);
-  color: var(--cream-100);
-  opacity: 0;
-  /* Camada própria: aparecer não repinta o painel inteiro. */
-  will-change: opacity;
-}
-
-.site-chapter-info .site-label {
-  margin-bottom: var(--space-3);
-  color: inherit;
-  opacity: .75;
-}
-
-.site-chapter-name {
-  margin: 0;
-  font-size: var(--fs-site-chapter);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-site-display);
-  letter-spacing: var(--ls-site-display);
-  text-transform: uppercase;
-}
-
-.site-chapter-stat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: var(--site-hairline) solid var(--cream-alpha-22);
-}
-
-.site-chapter-stat .site-stat-value {
-  color: inherit;
-}
-
-.site-chapter-stat .site-stat-label {
-  max-width: 22ch;
-  margin: 0;
-  color: inherit;
-  opacity: .85;
-}
-
-.site-chapter-text {
-  margin: var(--space-4) 0 0;
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  opacity: .85;
-}
-
 .site-time {
-  position: absolute;
-  right: var(--site-gutter);
-  bottom: var(--site-info-bottom);
   width: var(--site-time-w);
-  color: var(--cream-100);
-  opacity: 0;
-  will-change: opacity;
+  color: var(--site-fg);
 }
 
 .site-time-row {
@@ -1288,12 +1243,12 @@
 .site-time-track {
   height: var(--site-bar-h);
   margin-top: var(--space-2);
-  background: var(--cream-alpha-22);
+  background: var(--site-line);
 }
 
 .site-time-fill {
   height: 100%;
-  background: var(--cream-100);
+  background: var(--site-fg);
   transform: scaleX(0);
   transform-origin: 0 50%;
   will-change: transform;
@@ -1410,32 +1365,32 @@
   background: linear-gradient(160deg, var(--navy-500), var(--ink-900));
 }
 
-/* No painel verde (Komune), a demonstração usa o verde do app no lugar do cobalto. */
-.site-panel[data-panel="green"] [data-tone="cobalt"] {
+/* Com a cor verde (Komune), a demonstração usa o verde do app no lugar do cobalto. */
+[data-panel="green"] [data-tone="cobalt"] {
   background: var(--mock-komune-400);
 }
 
-.site-panel[data-panel="green"] [data-tone="navy"] {
+[data-panel="green"] [data-tone="navy"] {
   background: var(--mock-komune-800);
 }
 
-.site-panel[data-panel="green"] [data-tone="navy-light"] {
+[data-panel="green"] [data-tone="navy-light"] {
   background: var(--mock-komune-600);
 }
 
-.site-panel[data-panel="green"] [data-tone="grad-cobalt"] {
+[data-panel="green"] [data-tone="grad-cobalt"] {
   background: linear-gradient(135deg, var(--mock-komune-500), var(--mock-komune-800));
 }
 
-.site-panel[data-panel="green"] [data-tone="grad-deep"] {
+[data-panel="green"] [data-tone="grad-deep"] {
   background: linear-gradient(135deg, var(--mock-komune-700), var(--mock-komune-400));
 }
 
-.site-panel[data-panel="green"] [data-tone="grad-night"] {
+[data-panel="green"] [data-tone="grad-night"] {
   background: linear-gradient(160deg, var(--mock-komune-600), var(--ink-900));
 }
 
-.site-panel[data-panel="green"] .mock-bar-dot {
+[data-panel="green"] .mock-bar-dot {
   background: var(--mock-komune-500);
 }
 
@@ -1833,7 +1788,8 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto var(--site-icon-md);
+  /* O nome nunca encolhe; um valor comprido quebra linha no espaço que sobra. */
+  grid-template-columns: auto minmax(0, 1fr) var(--site-icon-md);
   align-items: center;
   gap: var(--space-4);
   padding: var(--site-row-pad);
@@ -1870,6 +1826,7 @@
 
 .site-row-value {
   font-size: var(--fs-label);
+  text-align: right;
   color: var(--site-muted);
   overflow-wrap: anywhere;
   transition: color var(--dur-hover);
@@ -2176,22 +2133,15 @@
     padding: var(--site-index-row-pad-sm);
   }
 
-  .site-chap-inner,
-  .site-chap[data-flip="true"] .site-chap-inner {
+  .site-chap-inner {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: var(--site-chapter-gap-sm);
     padding: var(--site-chapter-pad-sm);
   }
 
-  .site-chap[data-flip="true"] .site-chap-copy {
-    order: 0;
-  }
-
-  .site-chap-phone,
-  .site-chap[data-flip="true"] .site-chap-phone {
+  .site-chap-phone {
     right: -2%;
-    left: auto;
     width: var(--site-mob-w-sm);
   }
 
@@ -2211,12 +2161,50 @@
     height: var(--site-phone-h-sm);
   }
 
-  .site-panel-center[data-demo="true"] {
-    padding: var(--site-demo-top-sm) 0 var(--site-demo-bottom-sm);
-    box-sizing: border-box;
+  /* O app: texto em cima (nome e número de um lado, a lista de fluxos do outro), o celular no resto. */
+  .site-system-inner {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
   }
 
-  .site-phone[data-demo="true"] {
+  /* No celular o texto encolhe para sobrar altura para o aparelho; a lista vira só a barra de progresso. */
+  .site-system-inner[data-device="phone"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-system-copy {
+    grid-template-columns: minmax(0, 1fr) var(--site-time-w-sm);
+  }
+
+  .site-system-copy .site-project-name {
+    font-size: var(--fs-site-project);
+  }
+
+  .site-system-copy .site-stats {
+    padding-top: var(--site-stats-pad);
+    padding-right: var(--space-4);
+  }
+
+  .site-system-copy .site-stats .site-stat-value {
+    font-size: var(--fs-site-stat);
+  }
+
+  .site-system-copy .site-stats .site-stat-label {
+    margin-top: var(--space-2);
+    font-size: var(--fs-label);
+  }
+
+  /* Altura definida, para a altura do celular em % (o que sobra embaixo do texto) valer. */
+  .site-device-media {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .site-device-media .site-phone {
+    height: min(var(--site-phone-h-sm), 100%);
+  }
+
+  .site-device-media .site-phone[data-demo="true"] {
     height: min(var(--site-phone-h-demo-sm), 100%);
   }
 

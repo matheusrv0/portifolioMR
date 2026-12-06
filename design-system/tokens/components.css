@@ -252,14 +252,15 @@
   --site-phone-h: min(68vh, 640px);
   --site-phone-h-sm: 50vh;
   --site-screen-w-sm: 92vw;
-  --site-screen-pad-bottom: 6vh;
   --site-phone-radius: 44px;
   --site-phone-pad: 10px;
   --site-phone-screen-radius: 34px;
   --site-screen-w: min(70vw, 1080px);
-  --site-info-w: min(440px, 44vw);
   --site-info-bottom: clamp(24px, 6vh, 64px);
   --site-time-w: min(240px, 38vw);
+  --site-time-w-sm: 40vw;
+  /* Texto do capítulo do app, que tem a coluna mais larga. */
+  --site-system-text-w: 44ch;
 
   /* Contato */
   --site-contact-gap: clamp(32px, 5vw, 96px);
@@ -288,18 +289,15 @@
   --site-next-icon: 48px;
 
   /*
-   * Painéis dos sistemas e aparelhos de demonstração. São CONTEÚDO provisório (até os vídeos
-   * chegarem), não cor de marca: por isso moram aqui e não no DESIGN.md. O painel verde é o do
-   * Komune; o verde da ROC (`--mock-roc-*`) fica na tela de navegador de demonstração.
+   * Aparelhos de demonstração dos sistemas. São CONTEÚDO provisório (até os vídeos chegarem), não
+   * cor de marca: por isso moram aqui e não no DESIGN.md. O verde é o do Komune; o verde da ROC
+   * (`--mock-roc-*`) fica na tela de navegador de demonstração.
    */
-  --panel-cobalt: radial-gradient(ellipse 60% 70% at 50% 40%, var(--cobalt-400) 0%, var(--mock-cobalt-deep) 45%, #0E1330 100%);
-  --panel-green: radial-gradient(ellipse 60% 70% at 50% 40%, var(--mock-komune-500) 0%, var(--mock-komune-700) 45%, var(--mock-komune-950) 100%);
   --mock-komune-400: #46B877;
   --mock-komune-500: #2F9E5E;
   --mock-komune-600: #3C7A55;
   --mock-komune-700: #1A6B3E;
   --mock-komune-800: #1F5E3B;
-  --mock-komune-950: #0B2716;
   --mock-cobalt-deep: #1B2A8A;
   --mock-sand-deep: #8F7F5A;
   --mock-phone-body: #0C0C0E;
@@ -355,11 +353,9 @@
    * verde e laranja) numa tela desenhada com 360 px de largura: as medidas abaixo são px dessa tela, e
    * o `zoom` encaixa tudo no aparelho. Conteúdo de demonstração, não cor de marca do site.
    */
-  --site-phone-h-demo: min(82vh, 760px);
+  /* O app clicável no cartão do capítulo: cabe entre o cabeçalho e o pé da tela. */
+  --site-phone-h-demo: min(76vh, 720px);
   --site-phone-h-demo-sm: min(66vh, 150vw);
-  /* No celular, o app clicável fica entre o cabeçalho e o texto do capítulo (sem nada por cima). */
-  --site-demo-top-sm: 76px;
-  --site-demo-bottom-sm: 256px;
   --kmn-w: 360px;
   --kmn-h: 780px;
   --kmn-page: #F4F5F3;
@@ -449,7 +445,7 @@
   --kmn-logo-mark: 92px;
   --kmn-fs-logo: 34px;
   --kmn-ring-w: 2px;
-  --kmn-tour-check: 18px;
+  --kmn-tour-check: 24px;
   --kmn-gap-xxs: 2px;
   --kmn-gap-xs: 3px;
   --kmn-gap-s: 6px;

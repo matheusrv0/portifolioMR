@@ -2,7 +2,7 @@ import { statValue, type SiteStat } from './content'
 
 export interface SiteStatsProps {
   stats: SiteStat[]
-  /** `md` = no capítulo do projeto · `lg` = na página do projeto. */
+  /** `md` = no capítulo do projeto · `lg` = na página do projeto e no capítulo do app. */
   size?: 'md' | 'lg'
   /**
    * Os números contam de 0 até o valor (o laço de animação da seção escreve o texto). Cada valor que

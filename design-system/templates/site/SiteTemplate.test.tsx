@@ -61,7 +61,6 @@ const SYSTEMS: SiteSystem[] = [
     label: 'Sistema interno · 2026',
     text: 'Texto do portal.',
     video: '/videos/portal.mp4',
-    ghost: 'Portal',
     demoTitle: 'Pedidos',
     panel: 'green',
   },
@@ -347,8 +346,35 @@ describe('SiteTemplate — Sistemas e aplicativos', () => {
     expect(within(systems).getByText('Sistema interno · 2026')).toBeInTheDocument()
     expect(within(systems).getByText('Texto do portal.')).toBeInTheDocument()
     expect(within(systems).getByText('usuários no celular')).toBeInTheDocument()
-    expect(systems.querySelectorAll('.site-chapter-stat')).toHaveLength(1)
+    expect(systems.querySelectorAll('.site-stats')).toHaveLength(1)
     expect(systems.querySelectorAll('.site-time-track')).toHaveLength(2)
+  })
+
+  it('continua a pilha dos sites: cada sistema é um cartão que sobe por cima do último site', () => {
+    site()
+    const sites = document.getElementById('projetos') as HTMLElement
+    const systems = document.getElementById('sistemas') as HTMLElement
+    expect(sites.querySelector('.site-stack')).toHaveAttribute('data-continued', 'true')
+    expect(systems).toHaveAttribute('data-continues', 'true')
+    expect(systems.querySelectorAll('.site-chap-card')).toHaveLength(2)
+  })
+
+  it('sites e apps no mesmo padrão: texto à esquerda e mídia à direita em todos, sem inverter', () => {
+    const { container } = site()
+    const chapters = Array.from(container.querySelectorAll('.site-chap'))
+    expect(chapters).toHaveLength(PROJECTS.length + SYSTEMS.length)
+    for (const chapter of chapters) {
+      expect(chapter).not.toHaveAttribute('data-flip')
+      const [first, second] = Array.from(chapter.querySelector('.site-chap-inner')?.children ?? [])
+      expect(first).toHaveClass('site-chap-copy')
+      expect(second).toHaveClass('site-chap-media')
+    }
+  })
+
+  it('sem sites antes, a seção de sistemas começa a própria pilha', () => {
+    site({ projects: [] })
+    const systems = document.getElementById('sistemas') as HTMLElement
+    expect(systems).not.toHaveAttribute('data-continues')
   })
 
   it('S-11: com vídeo, o aparelho mostra o vídeo (sem a legenda "em gravação")', () => {

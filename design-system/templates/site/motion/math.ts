@@ -82,16 +82,17 @@ export interface ChapterPose {
 
 /**
  * Pose de um capítulo. `enter` já vem suavizado (0–1), `cover` é o quanto o próximo cobriu, `px`/`py`
- * é o mouse (−1 a 1) e `side` alterna o lado de onde as coisas chegam (1 nos ímpares, −1 nos pares).
+ * é o mouse (−1 a 1). Todos os capítulos têm o texto à esquerda: o nome chega da esquerda e o celular
+ * gira para o mesmo lado.
  */
-export function chapterPose(enter: number, cover: number, px: number, py: number, side: 1 | -1): ChapterPose {
+export function chapterPose(enter: number, cover: number, px: number, py: number): ChapterPose {
   const en = smoothstep(enter)
   const out = 1 - en
   return {
     frame: `translate3d(${px * 14}px, ${out * 140 + py * 10}px, 0) rotateX(${out * 16}deg) scale(${1 - out * 0.1})`,
     shot: `scale(${1 + out * 0.16 + cover * 0.04})`,
-    phone: `translate3d(${px * -22}px, ${out * 340 + py * -14 - cover * 80}px, 0) rotate(${out * 8 * side}deg)`,
-    name: `translate3d(${out * -8 * side}vw, 0, 0)`,
+    phone: `translate3d(${px * -22}px, ${out * 340 + py * -14 - cover * 80}px, 0) rotate(${out * 8}deg)`,
+    name: `translate3d(${out * -8}vw, 0, 0)`,
     copy: smoothstep((en - 0.3) / 0.6),
     count: smoothstep((en - 0.4) / 0.5),
     inner: `scale(${1 - cover * 0.06})`,
@@ -127,24 +128,6 @@ export const servicesProgress = (top: number, viewport: number) => clamp((viewpo
 export const serviceReveal = (progress: number, index: number) => smoothstep((progress - index * 0.14) / 0.45)
 
 // ——— Sistemas e aplicativos ———
-
-const PANEL_INSET_Y = 15
-const PANEL_INSET_X = 21
-const PANEL_RADIUS = 36
-
-/** Abertura do painel (0 fechado, 1 tela cheia): completa em 38% do capítulo. */
-export const panelOpen = (progress: number) => smoothstep(progress / 0.38)
-
-/** Recorte do painel: retângulo arredondado no centro → tela cheia. */
-export function panelClip(open: number) {
-  const y = (1 - open) * PANEL_INSET_Y
-  const x = (1 - open) * PANEL_INSET_X
-  const r = (1 - open) * PANEL_RADIUS
-  return `inset(${y}% ${x}% ${y}% ${x}% round ${r}px)`
-}
-
-/** Entrada do texto e da barra de tempo: só com o painel quase aberto. */
-export const infoReveal = (open: number) => smoothstep((open - 0.55) / 0.45)
 
 /** Tempo do vídeo para um progresso, sem encostar no último quadro. */
 export const videoTime = (progress: number, duration: number) => progress * Math.max(0, duration - 0.05)

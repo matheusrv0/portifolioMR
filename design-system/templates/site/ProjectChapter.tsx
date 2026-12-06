@@ -14,15 +14,15 @@ const pad = (value: number) => String(value).padStart(2, '0')
 
 /**
  * Um projeto em tela inteira (S-05): texto, números, botões, a moldura do navegador com o print e o
- * celular por cima. Presa na tela enquanto o próximo capítulo sobe por cima dela. Os capítulos pares
- * invertem os lados. O movimento é escrito pela `SitesSection`, que acha as partes pelos `data-*`.
+ * celular por cima. Presa na tela enquanto o próximo capítulo sobe por cima dela. Todos têm o texto à
+ * esquerda e a mídia à direita, como os capítulos de app. O movimento é escrito pela `SitesSection`, que acha as partes pelos `data-*`.
  */
 export function ProjectChapter({ project, index, onOpen }: ProjectChapterProps) {
   const host = project.host ?? (project.url ? hostOf(project.url) : '')
   const stats = project.stats ?? []
 
   return (
-    <div className="site-chap" data-flip={index % 2 === 1 || undefined}>
+    <div className="site-chap">
       <article className="site-chap-card">
         <div className="site-chap-inner" data-part="inner">
           <div className="site-chap-copy" data-part="copy">

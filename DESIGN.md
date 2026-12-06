@@ -265,12 +265,6 @@ typography:
     fontWeight: 500
     lineHeight: 1
     letterSpacing: 0em
-  site-ghost:
-    fontFamily: Instrument Sans
-    fontSize: 640px
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: -0.06em
   site-opa:
     fontFamily: Instrument Sans
     fontSize: 224px

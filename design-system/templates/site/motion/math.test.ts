@@ -11,11 +11,8 @@ import {
   currentChapter,
   easeToward,
   frameStep,
-  infoReveal,
   litWords,
   marqueeShift,
-  panelClip,
-  panelOpen,
   serviceReveal,
   servicesProgress,
   smoothstep,
@@ -101,11 +98,11 @@ describe('Sites: capítulos (S-05, S-06)', () => {
   })
 
   it('fora da tela, a moldura está baixa e inclinada e o texto apagado; dentro, tudo assenta', () => {
-    const out = chapterPose(0, 0, 0, 0, 1)
+    const out = chapterPose(0, 0, 0, 0)
     expect(out.frame).toBe(`translate3d(${0}px, ${140}px, 0) rotateX(16deg) scale(0.9)`)
     expect(out.copy).toBe(0)
     expect(out.count).toBe(0)
-    const shown = chapterPose(1, 0, 0, 0, 1)
+    const shown = chapterPose(1, 0, 0, 0)
     expect(shown.frame).toBe(`translate3d(${0}px, ${0}px, 0) rotateX(0deg) scale(1)`)
     expect(shown.shot).toBe('scale(1)')
     expect(shown.copy).toBe(1)
@@ -113,13 +110,13 @@ describe('Sites: capítulos (S-05, S-06)', () => {
     expect(shown.dim).toBe(0)
   })
 
-  it('os capítulos alternam o lado de onde o nome e o celular chegam', () => {
-    expect(chapterPose(0, 0, 0, 0, 1).name).toBe('translate3d(-8vw, 0, 0)')
-    expect(chapterPose(0, 0, 0, 0, -1).name).toBe('translate3d(8vw, 0, 0)')
+  it('o nome chega sempre da esquerda, o lado do texto em todos os capítulos', () => {
+    expect(chapterPose(0, 0, 0, 0).name).toBe('translate3d(-8vw, 0, 0)')
+    expect(chapterPose(1, 0, 0, 0).name).toBe('translate3d(0vw, 0, 0)')
   })
 
   it('coberto pelo próximo, o capítulo recua e escurece', () => {
-    const covered = chapterPose(1, 1, 0, 0, 1)
+    const covered = chapterPose(1, 1, 0, 0)
     expect(covered.inner).toBe('scale(0.94)')
     expect(covered.dim).toBe(0.6)
   })
@@ -163,23 +160,6 @@ describe('Melhoria de sites', () => {
 })
 
 describe('Sistemas e aplicativos (S-10, S-11)', () => {
-  it('o painel está fechado no começo e aberto a partir de 38% do capítulo', () => {
-    expect(panelOpen(0)).toBe(0)
-    expect(panelOpen(0.38)).toBe(1)
-    expect(panelOpen(0.9)).toBe(1)
-  })
-
-  it('o recorte do painel vai do retângulo arredondado central à tela cheia', () => {
-    const closedRadius = 36
-    expect(panelClip(0)).toBe(`inset(15% 21% 15% 21% round ${closedRadius}px)`)
-    expect(panelClip(1)).toBe(`inset(0% 0% 0% 0% round ${0}px)`)
-  })
-
-  it('as informações aparecem só com o painel quase aberto', () => {
-    expect(infoReveal(0.5)).toBe(0)
-    expect(infoReveal(1)).toBe(1)
-  })
-
   it('o tempo do vídeo segue o progresso e não passa do fim', () => {
     expect(videoTime(0, 10)).toBe(0)
     expect(videoTime(0.5, 10)).toBeCloseTo(4.975)

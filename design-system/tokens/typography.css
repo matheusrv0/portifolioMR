@@ -55,7 +55,6 @@
   --ls-about-title: -.04em;
 
   /* Site (templates/site). O DESIGN.md guarda o máximo de cada clamp. */
-  --fs-site-ghost: clamp(96px, 30vw, 640px);
   --fs-site-index: clamp(76px, 15vw, 248px);
   --fs-site-opa: clamp(88px, 13vw, 224px);
   --fs-site-marquee-xl: clamp(72px, 15vw, 240px);

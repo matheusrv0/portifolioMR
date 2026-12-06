@@ -7,6 +7,8 @@ export interface ProjectRailProps {
   projects: SiteProject[]
   /** Elemento com os capítulos, um filho por projeto. */
   stack: RefObject<HTMLDivElement | null>
+  /** O que continua a pilha depois dos sites: com ele no meio da tela, o trilho some. */
+  after?: RefObject<HTMLElement | null>
   /** Rola até o capítulo do projeto (S-06). */
   onJump: (index: number) => void
 }
@@ -17,7 +19,7 @@ const pad = (value: number) => String(value).padStart(2, '0')
  * Trilho na lateral direita enquanto os capítulos ocupam a tela: uma barra por projeto (a atual mais
  * alta) e o contador. Atalho só para o mouse; o teclado usa o índice no topo da seção. Some no celular.
  */
-export function ProjectRail({ projects, stack, onJump }: ProjectRailProps) {
+export function ProjectRail({ projects, stack, after, onJump }: ProjectRailProps) {
   const [current, setCurrent] = useState(0)
   const rail = useRef<HTMLDivElement>(null)
 
@@ -28,7 +30,8 @@ export function ProjectRail({ projects, stack, onJump }: ProjectRailProps) {
     if (!list || !node) return
     const box = boxOf(list)
     const middle = viewport * 0.5
-    const inside = box.top - scrollY < middle && box.top + box.height - scrollY > middle
+    const covered = after?.current ? boxOf(after.current).top - scrollY < middle : false
+    const inside = box.top - scrollY < middle && box.top + box.height - scrollY > middle && !covered
     setStyle(node, 'opacity', inside ? '1' : '0')
     setStyle(node, 'pointerEvents', inside ? 'auto' : 'none')
     if (!inside) return
