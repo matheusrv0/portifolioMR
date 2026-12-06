@@ -11,6 +11,7 @@ import {
   currentChapter,
   easeToward,
   frameStep,
+  heroExit,
   litWords,
   marqueeShift,
   serviceReveal,
@@ -119,6 +120,19 @@ describe('Sites: capítulos (S-05, S-06)', () => {
     const covered = chapterPose(1, 1, 0, 0)
     expect(covered.inner).toBe('scale(0.94)')
     expect(covered.dim).toBe(0.6)
+  })
+})
+
+describe('Início — saída (S-03)', () => {
+  it('o nome e a foto ficam inteiros enquanto o Início prende a tela', () => {
+    expect(heroExit(800, 800)).toEqual({ fade: 0, lift: 0 })
+    expect(heroExit(1200, 800)).toEqual({ fade: 0, lift: 0 })
+  })
+
+  it('na saída, apagam em 30% de uma tela rolada e sobem na metade da velocidade: somem antes do cabeçalho', () => {
+    expect(heroExit(800 - 120, 800)).toEqual({ fade: 0.5, lift: 60 })
+    expect(heroExit(800 - 240, 800)).toEqual({ fade: 1, lift: 120 })
+    expect(heroExit(-100, 800).fade).toBe(1)
   })
 })
 

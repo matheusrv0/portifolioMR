@@ -39,6 +39,20 @@ export function stickyProgress(top: number, height: number, viewport: number) {
   return travel > 0 ? clamp(-top / travel) : 0
 }
 
+/** Fração de uma tela de rolagem que a saída do Início leva para apagar o nome e a foto. */
+const HERO_EXIT = 0.3
+
+/**
+ * Saída do Início (S-03). `bottom` é o fim da seção medido do topo da janela. Enquanto ele não sobe do
+ * fim da janela, a tela está presa e nada muda. Depois, o nome e a foto apagam (`fade` 0→1) em 30% de
+ * uma tela e descem `lift` px, para subir na metade da velocidade da página: somem antes de chegar ao
+ * cabeçalho fixo, em vez de passar por baixo dele.
+ */
+export function heroExit(bottom: number, viewport: number) {
+  const out = Math.max(0, viewport - bottom)
+  return { fade: smoothstep(out / (viewport * HERO_EXIT)), lift: out * 0.5 }
+}
+
 /** Progresso 0–1 de uma seção que atravessa a janela: 0 entrando por baixo, 1 saindo por cima. */
 export function viewportProgress(top: number, height: number, viewport: number) {
   return clamp((viewport - top) / (viewport + height))

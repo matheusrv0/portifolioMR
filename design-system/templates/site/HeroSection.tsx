@@ -3,7 +3,7 @@ import { Icon } from '../../components/actions/Icon'
 import { nameLines, type SiteContent } from './content'
 import { resetDescent } from './motion/descent'
 import { boxOf, useFrame, useReducedMotion } from './motion/frame'
-import { easeToward, smoothstep, stickyProgress } from './motion/math'
+import { easeToward, heroExit, smoothstep, stickyProgress } from './motion/math'
 import { PhotoPill } from './PhotoPill'
 
 export interface HeroSectionProps {
@@ -35,8 +35,8 @@ const spacer = (text: string) => <span className="site-line site-line--ghost">{t
 /**
  * Início (S-02, S-03): as duas linhas grandes (ex.: MATHEUS R. / PORTFÓLIO) letra a letra, a foto entre
  * elas com a linha de cima em contorno dentro dela e, embaixo, a seta para a próxima seção. Ao rolar, as
- * linhas se afastam, a foto cresce de leve e a seta some. Enquanto o Início cobre a tela, o resto do site
- * volta ao começo (movimento só na descida).
+ * linhas se afastam, a foto cresce de leve e a seta some. Na saída, nome e foto apagam antes de chegar ao
+ * cabeçalho. Enquanto o Início cobre a tela, o resto do site volta ao começo (movimento só na descida).
  */
 export function HeroSection({ content }: HeroSectionProps) {
   const [first, last] = content.heroLines ?? nameLines(content.name)
@@ -47,6 +47,7 @@ export function HeroSection({ content }: HeroSectionProps) {
   const eased = useRef(0)
   const sectionRef = useRef<HTMLElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
+  const centerRef = useRef<HTMLDivElement>(null)
   const nameRef = useRef<HTMLDivElement>(null)
   const line1Ref = useRef<HTMLSpanElement>(null)
   const line2Ref = useRef<HTMLSpanElement>(null)
@@ -91,6 +92,10 @@ export function HeroSection({ content }: HeroSectionProps) {
     // A sombra some enquanto a foto cresce: ampliada, ela pesava e deixava um retângulo escuro.
     if (shadowRef.current) shadowRef.current.style.opacity = String(Math.max(0, 1 - e * 2))
     if (chevronRef.current) chevronRef.current.style.opacity = String(Math.max(0, 1 - e * 4))
+    // Saída: sem isso o nome subia junto com a página e passava por baixo do menu, do MR e do tema.
+    const exit = heroExit(box.top + box.height - scrollY, viewport)
+    set(centerRef.current, `translate3d(0, ${exit.lift}px, 0)`)
+    if (centerRef.current) centerRef.current.style.opacity = String(1 - exit.fade)
   }, sectionRef)
 
   return (
@@ -98,7 +103,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       <div className="site-sticky">
         <div ref={glowRef} className="site-glow" aria-hidden="true" />
 
-        <div className="site-hero-center">
+        <div ref={centerRef} className="site-hero-center">
           <div ref={nameRef} className="site-name">
             <h1 className="site-name-type site-name-fill">
               <span className="sr-only">{title}</span>
