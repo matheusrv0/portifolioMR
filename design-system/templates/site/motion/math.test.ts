@@ -14,6 +14,7 @@ import {
   heroExit,
   litWords,
   marqueeShift,
+  opaPose,
   serviceReveal,
   servicesProgress,
   smoothstep,
@@ -137,6 +138,16 @@ describe('Início — saída (S-03)', () => {
 })
 
 describe('Sobre (S-04)', () => {
+  it('o "Opa!" entra da esquerda sem passar da margem da tela', () => {
+    // Começa uma margem lateral inteira para a esquerda (encostado na borda) e assenta no lugar. A
+    // entrada antiga era de 60px fixos: no celular, com margem de 16px, cortava o "O" na borda.
+    const edge = '-1 * var(--site-gutter)'
+    expect(opaPose(0, 0, 0)).toBe(`translate3d(max(${0}px - 1 * var(--site-gutter), ${edge}), ${0}px, 0) rotate(0deg)`)
+    expect(opaPose(0.4, 0, 0)).toBe(`translate3d(max(${0}px - 0 * var(--site-gutter), ${edge}), ${0}px, 0) rotate(0deg)`)
+    // O mouse empurrando para a esquerda também esbarra na margem.
+    expect(opaPose(0, -1, 0)).toContain(`max(${-14}px - 1 * var(--site-gutter), ${edge})`)
+  })
+
   it('as palavras acendem em ordem com a rolagem', () => {
     expect(litWords(0, 21)).toBe(0)
     expect(litWords(0.64, 21)).toBe(21)

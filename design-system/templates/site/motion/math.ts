@@ -116,6 +116,18 @@ export function chapterPose(enter: number, cover: number, px: number, py: number
 
 // ——— Sobre ———
 
+/**
+ * Pose do "Opa!" (S-04). Entra deslizando da esquerda por uma margem lateral inteira (`--site-gutter`,
+ * 16px no celular, 56px no computador) e assenta no primeiro terço da rolagem presa; o mouse o empurra
+ * ±14px. O `max()` segura o deslocamento na margem: a letra pode encostar na borda da tela, nunca sair
+ * dela (a seção corta o que passa da tela).
+ */
+export function opaPose(progress: number, px: number, py: number) {
+  const enter = Number((1 - smoothstep(progress * 3.2)).toFixed(4))
+  const x = `max(${px * 14}px - ${enter} * var(--site-gutter), -1 * var(--site-gutter))`
+  return `translate3d(${x}, ${py * 16}px, 0) rotate(${px * -2}deg)`
+}
+
 /** Quantas palavras já acenderam (contínuo, 0 … count). */
 export const litWords = (progress: number, count: number) => clamp((progress - 0.04) / 0.6) * count
 

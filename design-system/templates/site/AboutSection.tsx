@@ -2,7 +2,7 @@ import { Fragment, useRef } from 'react'
 import { aboutWords, logoSize, type SiteContent } from './content'
 import { createDescent, descend } from './motion/descent'
 import { boxOf, setStyle, useFrame } from './motion/frame'
-import { clientReveal, litWords, smoothstep, stickyProgress, wordOpacity } from './motion/math'
+import { clientReveal, litWords, opaPose, stickyProgress, wordOpacity } from './motion/math'
 
 export interface AboutSectionProps {
   content: SiteContent
@@ -25,10 +25,7 @@ export function AboutSection({ content }: AboutSectionProps) {
     if (!section.current) return
     const box = boxOf(section.current)
     const so = descend(progress.current, stickyProgress(box.top - scrollY, box.height, viewport), 0.12, reduced, step)
-    if (title.current) {
-      const enter = (1 - smoothstep(so * 3.2)) * 60
-      setStyle(title.current, 'transform', `translate3d(${px * 14 - enter}px, ${py * 16}px, 0) rotate(${px * -2}deg)`)
-    }
+    if (title.current) setStyle(title.current, 'transform', opaPose(so, px, py))
     if (statement.current) {
       const spans = statement.current.querySelectorAll<HTMLElement>('.site-word')
       const lit = litWords(so, spans.length)
