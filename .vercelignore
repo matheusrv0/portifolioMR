@@ -1,0 +1,8 @@
+# O que não sobe para a Vercel no `vercel deploy` (a Vercel instala e gera o build sozinha).
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+graphify-out/
+.playwright-mcp/

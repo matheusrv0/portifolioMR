@@ -28,3 +28,6 @@ graphify-out/
 
 # Saída do MCP do Playwright (capturas e logs locais)
 .playwright-mcp/
+
+.vercel
+.env*
