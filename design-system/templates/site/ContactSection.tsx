@@ -13,7 +13,8 @@ export interface ContactSectionProps {
 
 /**
  * Contato (S-12, S-13): o nome corre numa faixa grande (só na descida), o título segue o mouse e cada
- * contato preenchido vira uma linha que enche de cor no hover. Contato vazio não aparece.
+ * contato preenchido vira uma linha (nome e ícone da rede) que enche de cor no hover. Contato vazio não
+ * aparece.
  */
 export function ContactSection({ content }: ContactSectionProps) {
   const rows = contactRows(content.contacts)
@@ -48,7 +49,7 @@ export function ContactSection({ content }: ContactSectionProps) {
             {rows.map((row) => (
               <a key={row.kind} className="site-row" href={row.href} {...externalProps(row.external)}>
                 <span className="site-row-name">{row.name}</span>
-                <span className="site-row-value">{row.value}</span>
+                <Icon name={row.icon} className="site-row-icon" />
                 <Icon name="arrow-up-right" size={24} />
               </a>
             ))}

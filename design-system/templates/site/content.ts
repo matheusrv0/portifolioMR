@@ -1,3 +1,4 @@
+import type { IconName } from '../../components/actions/icons'
 import { contactLinks } from '../portfolio/contacts'
 import type { PortfolioContacts } from '../portfolio/data'
 
@@ -177,8 +178,8 @@ export interface ContactRow {
   kind: keyof PortfolioContacts
   /** Nome da linha: "E-mail", "WhatsApp"… */
   name: string
-  /** Valor ao lado: o endereço, o número ou o usuário. */
-  value: string
+  /** Ícone da rede, no lugar do endereço ou do número (eles ficam só no link). */
+  icon: IconName
   href: string
   /** Rede social: abre em nova aba. */
   external: boolean
@@ -187,45 +188,13 @@ export interface ContactRow {
 /** Ordem das linhas no Contato (a do protótipo). */
 const ROW_ORDER: (keyof PortfolioContacts)[] = ['email', 'whatsapp', 'linkedin', 'github', 'instagram']
 
-/** Partículas que ficam minúsculas no meio do nome ("Ana da Silva"). */
-const NAME_PARTICLES = new Set(['da', 'das', 'de', 'do', 'dos', 'e'])
-
 /**
- * Nome legível a partir do endereço do LinkedIn: `matheus-rondon-160221201` → `Matheus Rondon`. Tira o
- * código que o LinkedIn põe no fim (com algum número) e começa cada palavra com maiúscula.
- */
-export function linkedinName(slug: string) {
-  return slug
-    .replace(/-(?=[0-9a-f]*\d)[0-9a-f]{4,}$/i, '')
-    .split('-')
-    .filter(Boolean)
-    .map((word, index) =>
-      index > 0 && NAME_PARTICLES.has(word.toLowerCase()) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1),
-    )
-    .join(' ')
-}
-
-/** Valor ao lado do nome: o endereço, o número formatado, o usuário ou o nome no LinkedIn. */
-function rowValue(kind: keyof PortfolioContacts, contacts: PortfolioContacts) {
-  const raw = contacts[kind]?.trim() ?? ''
-  if (kind === 'whatsapp') return formatPhone(raw.replace(/\D/g, ''))
-  if (kind === 'instagram') return `@${raw.replace(/^@/, '')}`
-  if (kind === 'linkedin') return linkedinName(raw)
-  return raw
-}
-
-/**
- * Linhas do Contato. Os destinos e a regra de "vazio não aparece" vêm do `contactLinks()` do template
- * antigo (CA-06/07); aqui só muda a ordem e o valor mostrado (S-13).
+ * Linhas do Contato. Os destinos, os ícones e a regra de "vazio não aparece" vêm do `contactLinks()` do
+ * template antigo (CA-06/07); aqui só muda a ordem (S-13). A linha mostra o nome e o ícone, sem o
+ * número, o @ ou o endereço.
  */
 export function contactRows(contacts: PortfolioContacts): ContactRow[] {
   return contactLinks(contacts)
-    .map((link) => ({
-      kind: link.kind,
-      name: link.name,
-      value: rowValue(link.kind, contacts),
-      href: link.href,
-      external: link.external,
-    }))
+    .map((link) => ({ kind: link.kind, name: link.name, icon: link.icon, href: link.href, external: link.external }))
     .sort((a, b) => ROW_ORDER.indexOf(a.kind) - ROW_ORDER.indexOf(b.kind))
 }

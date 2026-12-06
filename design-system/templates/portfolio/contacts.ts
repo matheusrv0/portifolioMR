@@ -31,7 +31,7 @@ export function contactLinks(contacts: PortfolioContacts): ContactLink[] {
       label: 'WhatsApp',
       name: 'WhatsApp',
       href: `https://wa.me/${whatsapp}`,
-      icon: 'message-circle',
+      icon: 'whatsapp',
       external: true,
     })
   }

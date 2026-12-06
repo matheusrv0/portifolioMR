@@ -59,7 +59,7 @@ variantes `ds-hover:`, `ds-active:` e `ds-focus:`, que também reagem a `data-pr
 |---|---|---|---|
 | `Button` | Pílula de ação. `pill` (areia) para links de projeto e ações secundárias; `accent` (cobalto) para **o** CTA principal da tela. | `pill` · `accent` · `dark` · `ghost`; `sm` · `md` · `lg`; `icon`, `iconRight`; `href` vira `<a>` | hover (sobe 2px, brilho, sombra), active (escala .97), focus (contorno cobalto), disabled, loading (spinner + `aria-busy`), selected (`aria-pressed`, pinta como accent) |
 | `Tag` | Rótulo estático para categoria (Front-end, Landing Page), stack e metadados. Não é clicável. | `cobalt` · `sand` · `glass` · `outline` · `code` (mono); `sm` · `md` · `lg` | estático |
-| `Icon` | Ícone de linha do Lucide em `currentColor`: linhas de contato, setas, navegação. Decorativo (`aria-hidden`). | 18 nomes registrados em `icons.ts`; `size`, `color` | nome não registrado → espaço vazio do mesmo tamanho |
+| `Icon` | Ícone de linha do Lucide em `currentColor`: linhas de contato, setas, navegação. Decorativo (`aria-hidden`). | 52 nomes registrados em `icons.ts` (marcas: GitHub, Instagram, LinkedIn, WhatsApp); `size`, `color` | nome não registrado → espaço vazio do mesmo tamanho |
 
 ```tsx
 <Button variant="accent" iconRight={<Icon name="arrow-up-right" />}>Iniciar projeto</Button>

@@ -142,7 +142,7 @@ export const SITE: SiteContent = {
   },
 
   contacts: {
-    email: '', // REVISAR: ex.: 'nome@email.com'
+    email: 'rondonfamiliav@gmail.com',
     whatsapp: '5584987915279',
     linkedin: 'matheus-rondon-160221201',
     github: 'matheusrv0',

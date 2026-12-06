@@ -444,9 +444,24 @@ describe('SiteTemplate — Contato e rodapé', () => {
     const contact = document.getElementById('contato') as HTMLElement
     const links = within(contact).getAllByRole('link')
     expect(links).toHaveLength(1)
-    expect(links[0]).toHaveTextContent('GitHubfulana')
     expect(links[0]).toHaveAttribute('href', 'https://github.com/fulana')
     expect(links[0]).toHaveAttribute('target', '_blank')
+  })
+
+  it('S-13: a linha mostra o nome e o ícone da rede, sem o usuário, o número ou o endereço', () => {
+    site({ contacts: { email: 'fulana@exemplo.com', whatsapp: '5584912345678', github: 'fulana', instagram: 'fulana' } })
+    const contact = document.getElementById('contato') as HTMLElement
+    const links = within(contact).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual(['E-mail', 'WhatsApp', 'GitHub', 'Instagram'])
+    expect(links.map((link) => link.querySelector('.site-row-icon')?.getAttribute('data-icon'))).toEqual([
+      'mail',
+      'whatsapp',
+      'github',
+      'instagram',
+    ])
+    expect(links[0]).toHaveAttribute('href', 'mailto:fulana@exemplo.com')
+    expect(contact).not.toHaveTextContent('fulana')
+    expect(contact).not.toHaveTextContent('91234')
   })
 })
 

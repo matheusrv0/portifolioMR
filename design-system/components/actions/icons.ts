@@ -78,6 +78,15 @@ const Linkedin = createLucideIcon('linkedin', [
   ['circle', { cx: '4', cy: '4', r: '2', key: 'in-3' }],
 ])
 
+/*
+ * O Lucide nunca teve o WhatsApp. Desenho de linha do Tabler Icons (`brand-whatsapp`, licença MIT),
+ * na mesma grade 24×24 e traço 2 dos outros.
+ */
+const Whatsapp = createLucideIcon('whatsapp', [
+  ['path', { d: 'M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9', key: 'wa-1' }],
+  ['path', { d: 'M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1', key: 'wa-2' }],
+])
+
 /**
  * Registro de ícones do sistema. Para adicionar um ícone: importe do `lucide-react`
  * e acrescente aqui com o nome kebab-case do Lucide. Só nomes registrados são aceitos pelo <Icon>.
@@ -132,6 +141,7 @@ export const ICONS = {
   ticket: Ticket,
   user: User,
   wallet: Wallet,
+  whatsapp: Whatsapp,
   wifi: Wifi,
   x: X,
 } satisfies Record<string, LucideIcon>

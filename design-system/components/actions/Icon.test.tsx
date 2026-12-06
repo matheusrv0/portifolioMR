@@ -6,9 +6,10 @@ import { ICONS, type IconName } from './icons'
 const NAMES = Object.keys(ICONS) as IconName[]
 
 describe('Icon', () => {
-  it('registra os 51 ícones usados pelo sistema', () => {
-    expect(NAMES).toHaveLength(51)
-    expect(NAMES).toContain('linkedin')
+  it('registra os 52 ícones usados pelo sistema', () => {
+    expect(NAMES).toHaveLength(52)
+    // Marcas das linhas de contato (desenhadas à parte: o Lucide não traz ícones de marca).
+    for (const name of ['github', 'instagram', 'linkedin', 'whatsapp'] as const) expect(NAMES).toContain(name)
     // Usados pelo site (templates/site): setas, menu e fechar.
     for (const name of ['arrow-right', 'arrow-up', 'arrow-down', 'chevron-down', 'menu', 'x'] as const) expect(NAMES).toContain(name)
   })

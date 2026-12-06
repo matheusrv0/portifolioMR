@@ -264,6 +264,8 @@
 
   /* Contato */
   --site-contact-gap: clamp(32px, 5vw, 96px);
+  /* Teto do título do Contato pela largura da coluna dele: "CONTATO" ocupa ~0,95 da coluna e não invade as linhas. */
+  --site-contact-title-fit: 21cqi;
   --site-contact-pad-y: clamp(32px, 7vh, 80px);
   --site-row-pad: 20px 12px;
   --site-footer-gap: 12px 24px;

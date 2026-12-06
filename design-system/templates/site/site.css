@@ -1756,15 +1756,17 @@
   box-sizing: border-box;
 }
 
+/* A coluna é o contêiner do título: ele cresce com a tela, mas nunca passa da largura dela. */
 .site-contact-intro {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  container-type: inline-size;
 }
 
 .site-contact-title {
   margin: 0;
-  font-size: var(--fs-site-contact);
+  font-size: min(var(--fs-site-contact), var(--site-contact-title-fit));
   font-weight: var(--fw-bold);
   line-height: var(--lh-site-display);
   letter-spacing: var(--ls-site-display);
@@ -1788,8 +1790,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  /* O nome nunca encolhe; um valor comprido quebra linha no espaço que sobra. */
-  grid-template-columns: auto minmax(0, 1fr) var(--site-icon-md);
+  grid-template-columns: minmax(0, 1fr) var(--site-icon-lg) var(--site-icon-md);
   align-items: center;
   gap: var(--space-4);
   padding: var(--site-row-pad);
@@ -1824,15 +1825,15 @@
   letter-spacing: var(--ls-heading);
 }
 
-.site-row-value {
-  font-size: var(--fs-label);
-  text-align: right;
+/* Ícone da rede no lugar do endereço: um pouco mais apagado que o nome, como o valor era. */
+.site-row .site-row-icon {
+  width: var(--site-icon-lg);
+  height: var(--site-icon-lg);
   color: var(--site-muted);
-  overflow-wrap: anywhere;
   transition: color var(--dur-hover);
 }
 
-.site-row:hover .site-row-value {
+.site-row:hover .site-row-icon {
   color: var(--site-bg);
 }
 

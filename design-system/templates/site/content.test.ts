@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aboutWords, contactRows, formatPhone, hostOf, linkedinName, logoSize, nameLines, statValue } from './content'
+import { aboutWords, contactRows, formatPhone, hostOf, logoSize, nameLines, statValue } from './content'
 
 describe('conteúdo do site', () => {
   it('aboutWords marca em acento só o que está entre asteriscos (S-04)', () => {
@@ -44,12 +44,6 @@ describe('conteúdo do site', () => {
     expect(formatPhone('123')).toBe('+123')
   })
 
-  it('linkedinName mostra o nome, sem o código do fim do endereço', () => {
-    expect(linkedinName('matheus-rondon-160221201')).toBe('Matheus Rondon')
-    expect(linkedinName('ana-da-silva-8a7b6c5d')).toBe('Ana da Silva')
-    expect(linkedinName('joaosouza')).toBe('Joaosouza')
-  })
-
   it('S-13: contato vazio não vira linha; preenchido leva ao destino certo', () => {
     expect(contactRows({ email: ' ', github: '' })).toEqual([])
     const rows = contactRows({
@@ -59,12 +53,13 @@ describe('conteúdo do site', () => {
       github: 'matheusrv0',
       instagram: '@eu',
     })
-    expect(rows.map((row) => [row.name, row.value, row.href, row.external])).toEqual([
-      ['E-mail', 'eu@exemplo.com', 'mailto:eu@exemplo.com', false],
-      ['WhatsApp', '+55 84 91234-5678', 'https://wa.me/5584912345678', true],
-      ['LinkedIn', 'Eu', 'https://www.linkedin.com/in/eu', true],
-      ['GitHub', 'matheusrv0', 'https://github.com/matheusrv0', true],
-      ['Instagram', '@eu', 'https://www.instagram.com/eu', true],
+    // A linha mostra o nome e o ícone da rede; o endereço, o número e o @ ficam só no link.
+    expect(rows.map((row) => [row.name, row.icon, row.href, row.external])).toEqual([
+      ['E-mail', 'mail', 'mailto:eu@exemplo.com', false],
+      ['WhatsApp', 'whatsapp', 'https://wa.me/5584912345678', true],
+      ['LinkedIn', 'linkedin', 'https://www.linkedin.com/in/eu', true],
+      ['GitHub', 'github', 'https://github.com/matheusrv0', true],
+      ['Instagram', 'instagram', 'https://www.instagram.com/eu', true],
     ])
   })
 })
